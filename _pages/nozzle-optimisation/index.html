@@ -1,0 +1,156 @@
+<!--meta
+{
+  "assets": ["labs.css", "labs.js"],
+  "out": "nozzle-optimisation/index.html",
+  "title": "Efficient Hybrid Methods for Supersonic Nozzle Optimisation (GPPS 2026) — Rory Millard",
+  "desc": "Peer-reviewed Oxford & JAXA research (GPPS Montreal 2026, GPPS-TC-2026-0094): parameterising wall-angle deviations around a Method of Characteristics baseline cuts supersonic nozzle exit non-uniformity by 25–66%, depending on the comparison design and Mach number, in one-third as many viscous RANS evaluations",
+  "active": "work",
+  "layout": "note",
+  "maths": true,
+  "crumb": "<a href=\"../projects.html\">Work</a> / GPPS 2026",
+  "kicker": "Peer-Reviewed Research · GPPS Montreal 2026 · GPPS-TC-2026-0094",
+  "h1": "Efficient Hybrid Methods for Supersonic Nozzle Optimisation",
+  "dek": "Why optimising deviations around an analytical Method of Characteristics contour makes viscous RANS-in-the-loop optimisation tractable—cutting exit Mach non-uniformity by 25–66% (depending on the comparison design and Mach number) in a third as many CFD evaluations.",
+  "meta": "<span>R. Millard (Oxford), H. Ogawa (JAXA), T. Povey (Oxford)</span><span>GPPS Montreal · 9–11 Sep 2026</span><span>CC BY 4.0</span>"
+}
+-->
+
+<div class="paper-cite">
+  <div class="pc-k">Published Conference Paper · GPPS-TC-2026-0094 · ISSN 2504-4400</div>
+  <p><strong>Rory Millard</strong> (University of Oxford), <strong>Hideaki Ogawa</strong> (Japan Aerospace Exploration Agency, JAXA), &amp; <strong>Thomas Povey</strong> (University of Oxford). <em>Efficient Hybrid Methods for Supersonic Nozzle Optimisation.</em> Proceedings of the Global Power and Propulsion Society (GPPS Montreal26), 9–11 September 2026. Licensed under CC BY 4.0.</p>
+</div>
+
+<p class="lead">Designing a supersonic wind-tunnel or probe-calibration nozzle sounds like a solved textbook problem: march a Method of Characteristics wave-cancellation net from the throat, add an integral boundary-layer displacement thickness, and machine the wall. In real viscous flow, that textbook recipe leaves stubborn Mach ripples right across the test jet—and trying to eliminate them with brute-force viscous CFD inside a genetic algorithm is usually too slow to afford.</p>
+
+<p>In my Oxford Master's research with Hideaki Ogawa (JAXA) and Thomas Povey (Oxford), we asked a simpler geometric question: <strong>instead of asking an optimiser to rediscover a supersonic nozzle from scratch, what happens if you let the analytical Method of Characteristics do the heavy lifting and spend every optimisation degree of freedom purely on smooth angular deviations around it?</strong></p>
+
+<p>Tested across Mach 1.5 and Mach 2.5 uniform-flow nozzles against three conventional design pipelines, the resulting hybrid method (Method 4) puts full viscous RANS CFD directly inside the genetic algorithm loop, converges in <strong>3 to 7 generations</strong> instead of 10 to 30, uses <strong>one-third as many CFD evaluations</strong>, finishes in <strong>less total wall-clock time</strong> than inviscid-plus-correction adaptive optimisation, and lowers total exit-plane Mach non-uniformity by <strong>63–64% at Mach 1.5</strong> and by <strong>66% (against M2) and 25% (against M3) at Mach 2.5</strong>. The margin over M3 at Mach 2.5 is the smallest result in the paper.</p>
+
+<h2 id="why-blc-fails" data-toc="01 · Why out-of-loop viscous correction breaks">01 · The viscous trap: why out-of-loop boundary-layer corrections leak waves</h2>
+
+<p>Calibration jets for supersonic aerodynamic probes place unforgiving demands on exit-flow quality: the test core needs parallel streamlines at a uniform Mach number and uniform total pressure. Because real walls grow a viscous boundary layer whose displacement thickness \(\delta^*(x)\) shrinks the effective core area and alters the local wall slope, designers routinely use a two-step workflow—design an inviscid contour first, then push the wall outward by \(r(x) = r_{\text{inv}}(x) + \delta^*(x)\).</p>
+
+<p>That out-of-loop correction fixes the <em>area-averaged</em> Mach number accurately, yet still degrades exit uniformity for two physical reasons:</p>
+
+<ul>
+  <li><strong>Characteristic waves refract instead of cancelling cleanly.</strong> A Method of Characteristics (MOC) contour cancels every expansion wave generated upstream by placing the exact opposing compression turn at the exact axial station where each \(C_+\) characteristic hits the wall. Shifting the wall outward after the fact alters both the local wall slope and the path length through the boundary layer, so reflected \(C_-\) waves miss their cancellation points and echo straight down into the exit plane.</li>
+  <li><strong>Pressure field and laminar-to-turbulent transition are two-way coupled.</strong> In our Mach 1.5 and Mach 2.5 nozzles, the acceleration parameter \(K = (\nu / U^2)(dU/dx)\) reaches \(2 \times 10^{-7}\) and \(3 \times 10^{-7}\)—below strict relaminarisation (\(3 \times 10^{-6}\)), yet high enough to suppress turbulence production and delay transition. Modifying the contour changes the pressure gradient, which shifts transition, which changes \(\delta^*(x)\)—a feedback loop that an out-of-loop correction never closes.</li>
+</ul>
+
+<div class="xlab">
+  <p class="xl-k">Try it · a nozzle drawn by waves</p>
+  <h3>Cancel every wave, then let the boundary layer in</h3>
+  <p style="font-size:16px;line-height:1.55;margin:0 0 12px">A minimum-length nozzle is a wall bent so that each expansion wave from the throat corner is cancelled exactly where it reaches the wall, leaving parallel, uniform flow. The lines are the characteristics (Mach waves); the colour is Mach number. Check the exit height against the isentropic area ratio: with enough characteristics they agree. Then turn the wall inward by a fraction of a degree, as a growing boundary layer does, and see how large a Mach error that small misfit sends into the exit plane.</p>
+  <div data-xlab="moc"></div>
+  <p class="xl-note">Planar flow of a perfect gas, γ = 1.4, sharp throat corner, standard unit processes. The misfit estimate is the linearised Prandtl–Meyer relation ΔM ≈ M(1 + 0.2M²)/√(M² − 1) · Δθ for a single wave; it shows the scale of the effect and is not the paper’s viscous RANS result. The paper’s nozzles are axisymmetric and optimised, not minimum-length.</p>
+</div>
+
+<figure class="paper-plate">
+  <img src="../assets/nozzle/fig05-bl-characteristic-reflection.png" width="2066" height="608" alt="Three-panel figure from GPPS-TC-2026-0094 showing fractional area reduction due to the boundary layer, Mach sensitivity coefficient sigma, and characteristic-line reflection mismatch between inviscid and viscous-corrected walls.">
+  <figcaption><strong>Figure 1 (Paper Fig. 5) — Why out-of-loop correction degrades exit uniformity.</strong> Left &amp; centre: boundary-layer area reduction \(F(\%)\) grows from 1.1% at \(M=1.2\) to 6.0% at \(M=3.0\), while Mach sensitivity \(\sigma\) remains modest (\(-0.015\) to \(-0.034\)). Right: shifting the wall outward by \(\delta^*\) after design moves the characteristic reflection point, leaving uncancelled \(C_-\) pressure waves across the exit jet.</figcaption>
+</figure>
+
+<h2 id="four-methods" data-toc="02 · Four design methods compared">02 · Four ways to parameterise a supersonic nozzle</h2>
+
+<p>To isolate the effect of both geometric parameterisation and viscous coupling, we benchmarked four distinct design pipelines on identical axisymmetric Mach 1.5 and Mach 2.5 uniform-flow nozzles:</p>
+
+<div class="paper-table-wrap">
+  <table class="paper-table">
+    <thead>
+      <tr><th>Method</th><th>Geometry Definition</th><th>Design Variable</th><th>Viscous Coupling</th><th>Design Space</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M1</strong></td><td>Semi-analytical (Sivells inverse MOC)</td><td>None (analytical + root-found length)</td><td>Single-step integral von Kármán BLC</td><td>Single baseline point</td></tr>
+      <tr><td><strong>M2</strong></td><td>Adaptive parametric (7th-order Bézier)</td><td>Wall radius \(r(x)\)</td><td>Inviscid GA + out-of-loop CFD BLC</td><td>Unconditioned, unconstrained</td></tr>
+      <tr><td><strong>M3</strong></td><td>Adaptive parametric (5th-order Bézier)</td><td>Wall angle \(\theta(x)\) + scale closure \(\Lambda\)</td><td>Inviscid GA + out-of-loop CFD BLC</td><td>Physically conditioned, unconstrained</td></tr>
+      <tr><td><strong>M4 (Hybrid)</strong></td><td><strong>Adaptive hybrid (6th-order Bézier)</strong></td><td><strong>Angular deviation \(\Delta\theta(x)\) from M1</strong></td><td><strong>Viscous RANS CFD directly in loop</strong></td><td><strong>Physically conditioned &amp; compact</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The mathematical trick behind <strong>Method 4</strong> is intentionally simple. Starting from the viscous-corrected Method of Characteristics contour \(\theta_{\text{MOC}}(x)\) (Method 1), we express the wall slope as \(\theta(x) = \theta_{\text{MOC}}(x) + \Delta\theta(x)\), where \(\Delta\theta(x)\) is a 6th-order Bézier curve defined by seven equally spaced control points \(\mathbf{p}_{\Delta\theta} = [P_0, P_1, \dots, P_6]\):</p>
+
+<div class="eq">
+\[ \theta(x) \;=\; \theta_{\text{MOC}}(x) + \Delta\theta(x), \qquad P_0 = P_6 = 0, \qquad P_5 = -(P_1 + P_2 + P_3 + P_4). \]
+</div>
+
+<p>Those three boundary constraints do two crucial jobs at once. Setting \(P_0 = P_6 = 0\) preserves smooth tangency at the throat and parallel flow at the exit. Enforcing \(\sum P_i = 0\) leverages the integral property of Bézier curves so \(\int_0^{l_n} \Delta\theta(x)\,dx = 0\) identically—guaranteeing to first order that the exit radius stays pinned to the target Mach area ratio without needing a separate global rescaling loop. Bounding the four free control points to \(|P_i| \le 1.7^\circ\) (Mach 1.5) and \(|P_i| \le 2.9^\circ\) (Mach 2.5) shrinks the search volume into a thin, well-conditioned ribbon densely packed with physically viable nozzles.</p>
+
+<figure class="paper-plate">
+  <img src="../assets/nozzle/fig01-bezier-parameterisations.png" width="2062" height="645" alt="Schematics of Bezier curve parameterisations comparing Method 2 wall radius, Method 3 wall angle, and Method 4 angular deviation from baseline.">
+  <figcaption><strong>Figure 2 (Paper Fig. 1) — Contrasting the three adaptive parameterisations.</strong> Method 2 varies wall radius \(r(x)\) directly; Method 3 varies wall slope \(\theta(x)\) and integrates to obtain radius; Method 4 varies only the zero-integral angular perturbation \(\Delta\theta(x)\) around the Method of Characteristics contour.</figcaption>
+</figure>
+
+<figure class="paper-plate">
+  <img src="../assets/nozzle/fig02-method4-geometry.png" width="1979" height="554" alt="Schematic of Method 4 geometry definition showing wall-angle superposition, resulting radial deviation, and the tight search envelope around the MOC contour.">
+  <figcaption><strong>Figure 3 (Paper Fig. 2) — Method 4 geometry construction and compact search envelope.</strong> Every candidate sits inside a narrow physical band around the MOC baseline, allowing viscous RANS CFD to run directly inside the genetic algorithm loop without wasting evaluations on separated or shocked geometries.</figcaption>
+</figure>
+
+<h2 id="cfd-setup" data-toc="03 · Viscous RANS CFD &amp; mesh verification">03 · Solver fidelity and mesh independence</h2>
+
+<p>All CFD evaluations were executed in axisymmetric steady-state ANSYS Fluent on structured Gmsh grids, using the four-equation <strong>Langtry–Menter Transition SST</strong> turbulence model for every viscous run so delayed laminar-to-turbulent transition under strong favourable pressure gradients is captured explicitly. To prevent outlet reflections, the viscous domain expands into a stepped downstream plenum (\(10\,r_e\) long by \(3\,r_e\) high).</p>
+
+<p>A three-level Richardson extrapolation and Grid Convergence Index study (coarse \(h = 2.4\), nominal \(h = 1.2\), fine \(h = 1.0\)) confirmed formal discretisation error below <strong>0.3%</strong> in both domains—\(\text{GCI}_{\text{fine}} = 0.18\%\) inviscid (\(71.0\text{k}\) nominal cells) and \(\text{GCI}_{\text{fine}} = 0.26\%\) viscous (\(103.4\text{k}\) nominal cells). Exit flow quality is scored by combined root-mean-square axial and radial Mach non-uniformity across the core flow outside the boundary layer:</p>
+
+<div class="eq">
+\[ \Delta M \;=\; \sqrt{\Delta M_a^2 + \Delta M_r^2}. \]
+</div>
+
+<figure class="paper-plate">
+  <img src="../assets/nozzle/fig03-cfd-domains.png" width="2112" height="587" alt="Inviscid (71k cells) and viscous (103k cells with stepped downstream plenum) structured Gmsh computational domains for the Mach 2.5 nozzle.">
+  <figcaption><strong>Figure 4 (Paper Fig. 3) — Inviscid and viscous computational domains (\(M = 2.5\)).</strong> Left: adiabatic slip-wall inviscid mesh (71k cells, used by M2/M3 GA loops). Right: adiabatic no-slip viscous mesh with four-equation Transition SST and stepped plenum (103k cells, used directly inside M4).</figcaption>
+</figure>
+
+<h2 id="results" data-toc="04 · Results: lower non-uniformity at a third of the evaluations">04 · Results: better viscous flow in less wall-clock time</h2>
+
+<p>The payoff shows up in both flow uniformity and wall-clock time. On paper, inviscid optimisers M2 and M3 look extraordinarily sharp inside their own inviscid worlds (\(\Delta M = 0.17 \times 10^{-3}\) and \(0.30 \times 10^{-3}\) at Mach 1.5). The moment those inviscid optima are evaluated in real viscous RANS flow—even after applying a full CFD-derived boundary-layer displacement correction—their non-uniformity rebounds by an order of magnitude to \(3.50\text{–}3.51 \times 10^{-3}\) at Mach 1.5 and up to \(6.94 \times 10^{-3}\) at Mach 2.5.</p>
+
+<p>By contrast, <strong>Method 4</strong> keeps viscous physics inside the optimisation loop from generation one. Even though each viscous CFD call is more expensive than an inviscid call (\(3.02\text{ hr/gen}\) vs \(2.14\text{ hr/gen}\) at Mach 1.5), M4 starts from a strong basin and converges in just <strong>3 generations</strong> at Mach 1.5 and <strong>7 generations</strong> at Mach 2.5 (running 10 generations total vs 30 for M2/M3)—cutting total wall-clock time while producing dramatically flatter exit Mach profiles.</p>
+
+<figure class="plate">
+  {{INCLUDE:_svg/fig-nozzle.svg}}
+  <figcaption><b>Where the gain is large and where it is not.</b> Total exit-plane Mach non-uniformity of the four designs, each re-evaluated in viscous RANS (values from Table 5 of the paper, redrawn here). Method 4 is lowest in both cases. Against M3 at Mach 2.5 the margin is 25%, not 66%; the headline reductions are against M2.</figcaption>
+</figure>
+
+<div class="paper-table-wrap">
+  <table class="paper-table">
+    <thead>
+      <tr><th>Method (Final Viscous Evaluation)</th><th>\(\Delta M_a\) (\(\times 10^{-3}\)) M 1.5 / 2.5</th><th>\(\Delta M_r\) (\(\times 10^{-3}\)) M 1.5 / 2.5</th><th>Total \(\Delta M\) (\(\times 10^{-3}\)) M 1.5 / 2.5</th><th>Generations (Converged)</th><th>Wall-Clock Cost (hr) M 1.5 / 2.5</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>M1</strong> · MOC + integral BLC</td><td class="num">2.30 / 2.38</td><td class="num">4.04 / 5.86</td><td class="num">4.65 / 6.33</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td><strong>M2</strong> · Inviscid \(r(x)\) GA + CFD BLC</td><td class="num">1.67 / 3.32</td><td class="num">3.08 / 6.10</td><td class="num">3.50 / 6.94</td><td class="num">30 (10 / ≥30)</td><td class="num">64.1 / 26.4</td></tr>
+      <tr><td><strong>M3</strong> · Inviscid \(\theta(x)\) GA + CFD BLC</td><td class="num">1.70 / 1.70</td><td class="num">3.07 / 2.64</td><td class="num">3.51 / 3.14</td><td class="num">30 (15 / ≥30)</td><td class="num">63.6 / 27.5</td></tr>
+      <tr class="hi"><td><strong>M4</strong> · Hybrid \(\Delta\theta(x)\) + viscous RANS</td><td class="num"><strong>0.74 / 0.39</strong></td><td class="num"><strong>1.04 / 2.31</strong></td><td class="num"><strong>1.28 / 2.34</strong></td><td class="num"><strong>10 (3 / 7)</strong></td><td class="num"><strong>30.2 / 22.6</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<figure class="paper-plate">
+  <img src="../assets/nozzle/fig10-exit-mach-profiles.png" width="2075" height="645" alt="Radial exit-plane Mach profiles and axial, radial, and total non-uniformity bars comparing M1, M2, M3, and M4 at Mach 1.5 and Mach 2.5.">
+  <figcaption><strong>Figure 5 (Paper Fig. 10) — Exit-plane radial Mach profiles and non-uniformity breakdown.</strong> Left: Mach 1.5. Right: Mach 2.5. Method 4 (dotted profile, rightmost bars) delivers the flattest exit core across the entire radius, reducing total \(\Delta M\) by 63% and 64% relative to M2 and M3 at Mach 1.5, and by 66% relative to M2 but only 25% relative to M3 at Mach 2.5 (paper, Table 5).</figcaption>
+</figure>
+
+<h2 id="sensitivity" data-toc="05 · Why M4 works: Sobol sensitivity &amp; PCP geometry">05 · Inside the search space: why M2 wastes variables and M4 uses all of them</h2>
+
+<p>To understand <em>why</em> the hybrid parameterisation converges so quickly rather than treating it as a black box, we fitted second-order polynomial surrogates (\(R^2 = 0.803\text{–}0.978\)) to the GA evaluation histories and computed variance-based global <strong>Sobol sensitivity indices</strong> alongside <strong>Parallel Coordinate Plots (PCP)</strong> for all three adaptive methods:</p>
+
+<ul>
+  <li><strong>In M2 (wall radius),</strong> almost the entire variance sits on a single downstream control point (\(P_4\)), while optimal designs jam themselves against the upper geometric bounds—the radius parameterisation gives the genetic algorithm far too much unproductive freedom.</li>
+  <li><strong>In M3 (wall angle),</strong> enforcing the exit-area constraint via a global scaling factor \(\Lambda\) couples every control point together. Good local wall features get diluted whenever genetic crossover rescales the whole contour.</li>
+  <li><strong>In M4 (angular deviation),</strong> optimal traces oscillate gently across the zero-deviation line (\(P_i \approx 0.5\) normalised) with balanced Sobol sensitivity across all four variables. The M1 baseline is already macroscopically right, so every single degree of freedom goes directly into cancelling residual viscous pressure waves.</li>
+</ul>
+
+<figure class="paper-plate">
+  <img src="../assets/nozzle/fig13-parallel-coordinates.png" width="2054" height="833" alt="Parallel Coordinate Plots for Methods 2, 3, and 4 at Mach 1.5 and Mach 2.5 showing design variable distributions coloured by log10 Mach non-uniformity.">
+  <figcaption><strong>Figure 6 (Paper Fig. 13) — Parallel Coordinate Plots across M2, M3, and M4.</strong> Blue traces represent the lowest-\(\Delta M\) designs. While M2 and M3 slam parameters into boundary walls, M4 explores clean interior oscillations around the zero-deviation MOC baseline.</figcaption>
+</figure>
+
+<h2 id="takeaway" data-toc="06 · Broader takeaway">06 · Transferable lesson for computational design</h2>
+
+<p>The broader principle extends well beyond uniform-flow wind-tunnel nozzles (including fixed-length and maximum-thrust rocket bells). Whenever a mature analytical or semi-analytical theory captures 95% of the physics, throwing it away in favour of a tabula rasa spline optimiser forces expensive CFD solvers to spend most of their budget relearning basic gas dynamics. Anchoring the geometry to the analytical baseline and spending the optimiser's budget strictly on bounded, physically conditioned deviations turns an intractable viscous-in-the-loop problem into a 3-to-7 generation refinement.</p>
+
+<div class="paper-foot">
+  <a href="../projects.html">← All research programmes</a>
+  <a href="../about.html#cv">Academic background &amp; CV →</a>
+</div>

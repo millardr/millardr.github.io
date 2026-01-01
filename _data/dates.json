@@ -1,0 +1,162 @@
+{
+ "_pages/404.html": {
+  "modified": "2026-11-23",
+  "published": "2026-11-23",
+  "sha": "26080aee72e2c9de"
+ },
+ "_pages/about.html": {
+  "modified": "2026-12-15",
+  "published": "2026-11-21",
+  "sha": "d9d60a81518e0384"
+ },
+ "_pages/abyssal/engines.html": {
+  "modified": "2026-11-23",
+  "published": "2026-11-22",
+  "sha": "55483ea745117f60"
+ },
+ "_pages/abyssal/evidence.html": {
+  "modified": "2026-11-23",
+  "published": "2026-11-23",
+  "sha": "977c462c9ef2e69b"
+ },
+ "_pages/abyssal/mh370-case-study.html": {
+  "modified": "2026-11-24",
+  "published": "2026-11-24",
+  "sha": "224146354613068e"
+ },
+ "_pages/contact.html": {
+  "modified": "2026-12-15",
+  "published": "2026-11-21",
+  "sha": "b7fdfda8213393d7"
+ },
+ "_pages/index.html": {
+  "modified": "2026-12-15",
+  "published": "2026-11-21",
+  "sha": "614c97b080da8b6f"
+ },
+ "_pages/methodology.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-14",
+  "sha": "f7c149178748edef"
+ },
+ "_pages/notes/the-fifth-miss.html": {
+  "modified": "2026-11-21",
+  "published": "2026-11-21",
+  "sha": "8d1baf960b22d3ba"
+ },
+ "_pages/notes/the-inertia-deficit.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15",
+  "sha": "f7264542eb45811e"
+ },
+ "_pages/nozzle-optimisation/index.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15",
+  "sha": "214b8b69d59cc005"
+ },
+ "_pages/orbital/01-million-sat-globe.html": {
+  "modified": "2026-12-14",
+  "published": "2026-12-14",
+  "sha": "c83c20c07998e884"
+ },
+ "_pages/orbital/01-starlink-military.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-14",
+  "sha": "ebaa2352dcc09eb7"
+ },
+ "_pages/orbital/02-asat-kessler-sandbox.html": {
+  "modified": "2026-12-14",
+  "published": "2026-12-14",
+  "sha": "b18d4db758b812bc"
+ },
+ "_pages/orbital/02-where-space-breaks.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-14",
+  "sha": "8c39cb213e420952"
+ },
+ "_pages/orbital/03-bullets-of-steel-and-ice.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-14",
+  "sha": "4b8d12143e571c0f"
+ },
+ "_pages/orbital/03-killweb-theatre-map.html": {
+  "modified": "2026-12-14",
+  "published": "2026-12-14",
+  "sha": "79f79b943d52d300"
+ },
+ "_pages/orbital/04-ice-bullets.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15",
+  "sha": "3d2099dd21b349db"
+ },
+ "_pages/orbital/index.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-14",
+  "sha": "752afe169d8db953"
+ },
+ "_pages/projects.html": {
+  "modified": "2026-12-15",
+  "published": "2026-11-21",
+  "sha": "21cbcd2939264317"
+ },
+ "_pages/propulsion-mdo/index.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-14",
+  "sha": "3e74989ab204fd5b"
+ },
+ "_pages/writing.html": {
+  "modified": "2026-12-15",
+  "published": "2026-11-21",
+  "sha": "5d3a9fac87ebc748"
+ },
+ "_series/01-a-tour.html": {
+  "modified": "2026-11-23",
+  "published": "2026-11-21",
+  "sha": "f0ce5bd5754b983f"
+ },
+ "_series/02-a-map-that-refuses-to-lie.html": {
+  "modified": "2026-11-22",
+  "published": "2026-11-21",
+  "sha": "ebbe2e32cfbbf216"
+ },
+ "_series/03-the-arithmetic-of-not-finding.html": {
+  "modified": "2026-11-23",
+  "published": "2026-11-21",
+  "sha": "e40a9163edc3265d"
+ },
+ "_series/04-five-echoes-one-witness.html": {
+  "modified": "2026-11-21",
+  "published": "2026-11-21",
+  "sha": "fd2d70f44a3ee3e5"
+ },
+ "_series/05-where-next-and-when-to-stop.html": {
+  "modified": "2026-11-21",
+  "published": "2026-11-21",
+  "sha": "eda834a0c54ac6a7"
+ },
+ "_series/06-signals-from-the-deep.html": {
+  "modified": "2026-11-22",
+  "published": "2026-11-21",
+  "sha": "aa4c7c63420caf0e"
+ },
+ "_series/07-the-operating-picture.html": {
+  "modified": "2026-11-22",
+  "published": "2026-11-21",
+  "sha": "730cc86eb669ee3f"
+ },
+ "_series/08-three-cases-two-refusals.html": {
+  "modified": "2026-11-24",
+  "published": "2026-11-21",
+  "sha": "898fd487724fc28d"
+ },
+ "_series/09-building-it-honestly.html": {
+  "modified": "2026-11-23",
+  "published": "2026-11-21",
+  "sha": "b118e95daf5e1cf8"
+ },
+ "_series/index.html": {
+  "modified": "2026-11-23",
+  "published": "2026-11-21",
+  "sha": "2ab3ccbac4f07272"
+ }
+}

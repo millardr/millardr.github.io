@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#818cf8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#080d14" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="760" fill="#080d14"/>
+  <rect width="900" height="760" fill="url(#g1)"/>
+  <g stroke="#1b2a3d" stroke-width="1">
+    <path d="M0 190 H900 M0 380 H900 M0 570 H900 M225 0 V760 M450 0 V760 M675 0 V760"/>
+  </g>
+  <circle cx="450" cy="430" r="145" fill="#0b1523" stroke="#1e3a5f" stroke-width="2"/>
+  <circle cx="450" cy="430" r="215" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="450" cy="430" r="275" fill="none" stroke="#818cf8" stroke-opacity="0.4" stroke-width="1.8"/>
+  <circle cx="450" cy="430" r="335" fill="none" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.8" stroke-dasharray="4 8"/>
+  <ellipse cx="450" cy="430" rx="310" ry="120" transform="rotate(-24 450 430)" fill="none" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.72"/>
+  <line x1="255" y1="215" x2="465" y2="570" stroke="#10b981" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <circle cx="255" cy="215" r="7" fill="#38bdf8"/>
+  <circle cx="670" cy="315" r="7" fill="#f43f5e"/>
+  <circle cx="600" cy="190" r="6" fill="#818cf8"/>
+  <g fill="#cfe6fb" font-family="ui-monospace, Menlo, monospace" font-size="16">
+    <text x="52" y="64" fill="#38bdf8">ORBITAL WARFARE // 3-PART INVESTIGATION</text>
+    <text x="52" y="92" fill="#88a4c2" font-size="14">SAR BACKHAUL · BABINET SHADOWS · KESSLER B_cat=0.05 · ICE &amp; SVD</text>
+    <text x="480" y="138" fill="#f43f5e" font-size="14">850–1,200 km SUPERCRITICAL</text>
+    <text x="52" y="704" fill="#10b981" font-size="14">550 km SOLAR MIN FLIP: N_crit = 3,507 | FCC ANCHOR: 1.02x</text>
+  </g>
+</svg>

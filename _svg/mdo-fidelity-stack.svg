@@ -1,0 +1,80 @@
+<svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multi-fidelity simulation architecture from Level 0 analytical closure through 3-DOF flight mechanics, 1D Cantera reacting-flow propulsion, and Pareto trade-space filtering">
+  <style>
+    .box { fill: var(--bg); stroke: var(--line-strong); stroke-width: 1.2; }
+    .box-hi { fill: var(--bg); stroke: var(--accent); stroke-width: 1.6; }
+    .box-t { fill: var(--bg); stroke: var(--accent-2); stroke-width: 1.6; }
+    .k { font: 600 10px "JetBrains Mono", monospace; fill: var(--accent); letter-spacing: 1.2px; }
+    .kt { font: 600 10px "JetBrains Mono", monospace; fill: var(--accent-2); letter-spacing: 1.2px; }
+    .h { font: 700 13.5px "Inter Tight", "Inter", sans-serif; fill: var(--ink); }
+    .p { font: 400 11px "Inter", sans-serif; fill: var(--muted); }
+    .m { font: 500 10px "JetBrains Mono", monospace; fill: var(--ink-2); }
+    .arr { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
+    .arr-hi { fill: none; stroke: var(--accent-2); stroke-width: 1.6; stroke-dasharray: 5 4; }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--line-strong)"/>
+    </marker>
+    <marker id="aht" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent-2)"/>
+    </marker>
+  </defs>
+
+  <!-- L0 -->
+  <rect x="12" y="20" width="184" height="170" class="box"/>
+  <text x="24" y="42" class="k">LEVEL 0 · ~0.4 MS</text>
+  <text x="24" y="64" class="h">Envelope &amp; Sizing</text>
+  <text x="24" y="86" class="p">• Tube volume closure</text>
+  <text x="24" y="104" class="p">• Lamé wall &amp; buckling</text>
+  <text x="24" y="122" class="p">• Cold-launch gas dyn.</text>
+  <text x="24" y="140" class="p">• 11 propulsion cycles</text>
+  <text x="24" y="158" class="p">• Bottom-up BOM floor</text>
+  <text x="24" y="179" class="m">Outputs: m(t), PMF, CG</text>
+
+  <line x1="196" y1="105" x2="226" y2="105" class="arr" marker-end="url(#ah)"/>
+
+  <!-- L1 -->
+  <rect x="228" y="20" width="194" height="170" class="box-hi"/>
+  <text x="240" y="42" class="k">LEVEL 1 · ~18 MS</text>
+  <text x="240" y="64" class="h">3-DOF Flight &amp; GNC</text>
+  <text x="240" y="86" class="p">• ISA-76 + jet-stream wind</text>
+  <text x="240" y="104" class="p">• DATCOM / Hoerner drag</text>
+  <text x="240" y="122" class="p">• RK45 / fast-RK4 kinetics</text>
+  <text x="240" y="140" class="p">• IMU drift + EO capture</text>
+  <text x="240" y="158" class="p">• Radar horizon &amp; dogleg</text>
+  <text x="240" y="179" class="m">Outputs: R, V̄, q max, CEP</text>
+
+  <line x1="422" y1="105" x2="452" y2="105" class="arr" marker-end="url(#ah)"/>
+
+  <!-- L2 -->
+  <rect x="454" y="20" width="194" height="170" class="box-t"/>
+  <text x="466" y="42" class="kt">LEVEL 2 · ~240 MS</text>
+  <text x="466" y="64" class="h">1D Reacting Propulsion</text>
+  <text x="466" y="86" class="p">• Oblique-shock inlet</text>
+  <text x="466" y="104" class="p">• Cantera equilibrium cycle</text>
+  <text x="466" y="122" class="p">• WSR + PFR combustor</text>
+  <text x="466" y="140" class="p">• Bartz + 1D wall thermal</text>
+  <text x="466" y="158" class="p">• Surrogate table export</text>
+  <text x="466" y="179" class="m">Outputs: T(M,z,φ), T wall(t)</text>
+
+  <line x1="648" y1="105" x2="678" y2="105" class="arr" marker-end="url(#ah)"/>
+
+  <!-- L3 -->
+  <rect x="680" y="20" width="168" height="170" class="box"/>
+  <text x="692" y="42" class="k">LEVEL 3 · MDO / CFD</text>
+  <text x="692" y="64" class="h">Pareto &amp; Geometry</text>
+  <text x="692" y="86" class="p">• LHS trade-space sweep</text>
+  <text x="692" y="104" class="p">• Exact Pareto filtering</text>
+  <text x="692" y="122" class="p">• TOPSIS doctrine weights</text>
+  <text x="692" y="140" class="p">• Axisymmetric wall CSV</text>
+  <text x="692" y="158" class="p">• Gmsh / SU2 CFD mesh</text>
+  <text x="692" y="179" class="m">Outputs: Pareto Frontier</text>
+
+  <!-- Feedback loop from L2 back into L1 -->
+  <path d="M 551 190 L 551 236 L 325 236 L 325 192" class="arr-hi" marker-end="url(#aht)"/>
+  <text x="438" y="254" text-anchor="middle" class="kt">PORTABLE 1D PROPULSION CHARACTERISTIC TABLE T(M, z, φ) COUPLED BACK INTO 3-DOF FLIGHT</text>
+
+  <!-- Outer MDO loop from L3 back to L0 -->
+  <path d="M 764 190 L 764 286 L 104 286 L 104 192" class="arr" marker-end="url(#ah)"/>
+  <text x="438" y="304" text-anchor="middle" class="m">LATIN HYPERCUBE SAMPLING &amp; PARETO FRONTIER FILTERING (D, L, PAYLOAD, ELEVATION, PROPULSION)</text>
+</svg>

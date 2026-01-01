@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" class="site">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Inertia Deficit — Rory Millard</title>
+  <meta name="description" content="Physical grid fragility as the most underpriced macro tail risk to 2030—and why concentrating national AI compute behind private power nodes mirrors the correlated fragility of orbital compute.">
+  <link rel="canonical" href="https://millardr.github.io/notes/the-inertia-deficit.html">
+  <meta name="author" content="Rory Millard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:site_name" content="Rory Millard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://millardr.github.io/notes/the-inertia-deficit.html">
+  <meta property="og:title" content="The Inertia Deficit — Rory Millard">
+  <meta property="og:description" content="Physical grid fragility as the most underpriced macro tail risk to 2030—and why concentrating national AI compute behind private power nodes mirrors the correlated fragility of orbital compute.">
+  <meta property="og:image" content="https://millardr.github.io/assets/cards/notes-the-inertia-deficit.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Inertia Deficit: Rory Millard">
+  <meta property="article:published_time" content="2026-12-15">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta property="article:author" content="https://millardr.github.io/about.html">
+  <meta property="article:tag" content="Bayesian search">
+  <meta property="article:tag" content="probability of detection">
+  <meta property="article:tag" content="search theory">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Inertia Deficit — Rory Millard">
+  <meta name="twitter:description" content="Physical grid fragility as the most underpriced macro tail risk to 2030—and why concentrating national AI compute behind private power nodes mirrors the correlated fragility of orbital compute.">
+  <meta name="twitter:image" content="https://millardr.github.io/assets/cards/notes-the-inertia-deficit.jpg">
+  <meta name="twitter:image:alt" content="The Inertia Deficit: Rory Millard">
+  <link rel="alternate" type="application/rss+xml" title="Rory Millard — writing" href="https://millardr.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://millardr.github.io/notes/the-inertia-deficit.html#webpage","url":"https://millardr.github.io/notes/the-inertia-deficit.html","name":"The Inertia Deficit — Rory Millard","isPartOf":{"@id":"https://millardr.github.io/#website"},"breadcrumb":{"@id":"https://millardr.github.io/notes/the-inertia-deficit.html#breadcrumb"},"inLanguage":"en-GB"},{"@type":"TechArticle","@id":"https://millardr.github.io/notes/the-inertia-deficit.html#article","headline":"The Inertia Deficit","name":"The Inertia Deficit","description":"Physical grid fragility as the most underpriced macro tail risk to 2030—and why concentrating national AI compute behind private power nodes mirrors the correlated fragility of orbital compute.","url":"https://millardr.github.io/notes/the-inertia-deficit.html","mainEntityOfPage":{"@id":"https://millardr.github.io/notes/the-inertia-deficit.html#webpage"},"image":["https://millardr.github.io/assets/cards/notes-the-inertia-deficit.jpg"],"datePublished":"2026-12-15","dateModified":"2026-12-15","author":[{"@type":"Person","@id":"https://millardr.github.io/#person","name":"Rory Millard","url":"https://millardr.github.io/about.html"}],"publisher":{"@id":"https://millardr.github.io/#person"},"inLanguage":"en-GB","isAccessibleForFree":true,"keywords":["Bayesian search","probability of detection","search theory"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rory Millard","item":"https://millardr.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://millardr.github.io/writing.html"},{"@type":"ListItem","position":3,"name":"The Inertia Deficit"}],"@id":"https://millardr.github.io/notes/the-inertia-deficit.html#breadcrumb"}]}</script>
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/rm.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme-main');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preload" href="../assets/fonts/inter-normal-latin-6ab57b19.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-normal-latin-f24c3215.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-italic-latin-97c9a2c1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  
+  <link rel="stylesheet" href="../assets/series.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/research-map.css">
+  <link rel="stylesheet" href="../assets/labs.css">
+  <script defer src="../assets/series.js"></script>
+  <script defer src="../assets/research-map.js"></script>
+  <script defer src="../assets/labs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="topbar">
+    <div class="in">
+      <a class="brand" href="../index.html">Rory Millard</a>
+      <span class="crumb"><a href="../writing.html">Writing</a> / 002</span>
+      <nav aria-label="Main navigation" id="site-nav"><a href="../projects.html">Work</a><a href="../writing.html" aria-current="page">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+      <button class="map-btn" type="button" data-open-map aria-label="Open interactive research map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="7" cy="7" r="2.2"/><path d="M8 16.5 16 7.5M9 7.5 16 16.5M8.2 18h7.6"/></svg>Map<span class="kbd">⌘K</span></button>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="mast">
+    <div class="in">
+      <div class="label">Working Note · 002 · Infrastructure &amp; Correlated Risk</div>
+      <h1>The Inertia Deficit</h1>
+      <p class="dek">Physical grid fragility as the most underpriced macro tail risk to 2030—and why both terrestrial behind-the-meter power and orbital compute share the same correlated failure mode.</p>
+      
+      
+    </div>
+  </section>
+  <main class="page" id="main">
+    <div class="article-grid">
+      <aside class="toc" aria-label="On this page"></aside>
+      <article class="prose">
+<p class="lead">If frontier AI is a strategic asset, its binding input is electricity, and electricity cannot be shipped to where it is scarce. The usual way round a slow public grid is private, dedicated generation. That works, and it also changes what a single failure can take down. The same logic applies in orbit, where the proposed escape from the grid is a million solar-powered satellites sharing one atmospheric and collision environment (<a href="../orbital/02-where-space-breaks.html">The Kessler Premium</a>).</p>
+
+
+<p>A Chinese move on Taiwan, the closure of the Strait of Hormuz or Malacca, an escalation across the Middle East — these are the risks that markets rehearse. They are legible: the timing is uncertain, but the transmission mechanisms are routinely modelled and hedged. Markets misjudge the probability of such events, but seldom fail to recognise them as risks. However, risks rooted in engineering constraints, industrial policy, and infrastructure do not arrive as a discrete shock; they accumulate through creeping structural change until they bind. Because they build slowly and lack a familiar geopolitical context, they are often filed as operational matters, the concern of engineers and regulators, rather than macro vulnerabilities.</p>
+
+<p>The most underpriced geopolitical risk to 2030 lives in that blind spot. As frontier AI becomes a strategic national asset, its binding constraint is no longer the semiconductor, but the electricity to run it; electricity, unlike chips, cannot be traded across a border to where it is scarce. The Western response to that constraint is itself the risk: to bypass a slow public grid, hyperscalers are building private, dedicated power, concentrating the decade’s most strategic technology behind a handful of physical nodes. Markets have capitalised the demand this creates, but they have not priced the fragility of the workaround.</p>
+
+<h2 id="power-bottleneck" data-toc="01 · The behind-the-meter workaround">01 · Power breaks the symmetry</h2>
+
+<p>Frontier AI is now treated as a strategic capability, not merely a commercial one. Leadership in AI is expected to shape economic growth, military power and scientific discovery for decades, regardless of the strongest AGI claims. This mandates a contest over physical inputs: chips, capital, land, and above all electricity. Capital is abundant for the leading firms, and semiconductors (though constrained) are globally tradable, so a chip shortage can be bid away. Electricity cannot. The demand is not marginal: the Electric Power Research Institute (EPRI) projects US data centres could consume 9–17% of national electricity by 2030, from roughly 4% in 2023.</p>
+
+<figure class="plate">
+  <svg class="fig" viewBox="0 0 520 270" role="img" aria-labelledby="f70807t f70807d" xmlns="http://www.w3.org/2000/svg"><title id="f70807t">Two clocks: building the load, and connecting it</title><desc id="f70807d">Horizontal bars in years. A large data centre takes 12 to 18 months to build; a large power transformer has a lead time of about 143 weeks; the median wait from grid request to operation is over five years; PJM projects that came online in 2025 waited eight years on average.</desc><line x1="20" x2="20" y1="34" y2="236" class="fs-grid"/><text x="20" y="256" text-anchor="middle" class="fg-mute" style="font-size:13px;" >0</text><line x1="112.5" x2="112.5" y1="34" y2="236" class="fs-grid"/><text x="112.5" y="256" text-anchor="middle" class="fg-mute" style="font-size:13px;" >2y</text><line x1="205" x2="205" y1="34" y2="236" class="fs-grid"/><text x="205" y="256" text-anchor="middle" class="fg-mute" style="font-size:13px;" >4y</text><line x1="297.5" x2="297.5" y1="34" y2="236" class="fs-grid"/><text x="297.5" y="256" text-anchor="middle" class="fg-mute" style="font-size:13px;" >6y</text><line x1="390" x2="390" y1="34" y2="236" class="fs-grid"/><text x="390" y="256" text-anchor="middle" class="fg-mute" style="font-size:13px;" >8y</text><text x="20" y="40" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:500;" >Build a large data centre</text><rect x="20" y="50" width="46.2" height="20" class="fg-mute2"/><rect x="66.2" y="50" width="23.1" height="20" class="fg-acc"/><text x="99.4" y="66" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:600;" >12–18 months</text><text x="20" y="96" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:500;" >Large power transformer, lead time</text><rect x="20" y="106" width="127.2" height="20" class="fg-mute2"/><text x="157.2" y="122" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:600;" >~143 weeks</text><text x="20" y="152" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:500;" >Median wait, grid request to operation</text><rect x="20" y="162" width="231.2" height="20" class="fg-mute2"/><path d="M251.2 162 l10 10 l-10 10" class="fs-ink thin" fill="none"/><text x="271.2" y="178" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:600;" >over 5 years</text><text x="20" y="208" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:500;" >PJM projects that came online in 2025, average</text><rect x="20" y="218" width="370" height="20" class="fg-mute2"/><text x="400" y="234" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:600;" >8 years</text></svg>
+
+  <figcaption><b>Two clocks.</b> Building the load takes months; connecting it takes years. Sources as listed in the author’s workbook: build time from Bessemer Venture Partners; median queue-to-operation from Berkeley Lab’s interconnection-queue study; PJM’s 2025 completions from RMI; large-transformer lead time (about 143 weeks, drawn as 33 months) from Wood Mackenzie. The first bar is a range because the essay’s 18-month figure and the workbook’s 12-month figure differ.</figcaption>
+</figure>
+
+<p>Supply cannot match this pace. The median time to attach new load or generation to the public grid now exceeds five years, while the largest data centres are built in less than 18 months. The bottleneck isn’t total demand. It is the sheer speed required to get power to the site, forcing hyperscalers toward “behind-the-meter” (BTM) generation: dedicated gas plants are built on-site to power a single campus. National frontier compute is thereby concentrated behind a small number of power nodes with little redundancy.</p>
+
+<p>The North American grid runs at a synchronised 60 Hz; when generation falls short of load, frequency drops, and if it drops too far or too fast, automatic protection systems shed load and generation to save equipment, a violent failure mode that can cascade in seconds. The natural buffer against this is grid inertia, where the kinetic energy stored in the spinning masses of conventional generators resists sudden frequency moves and buys time for controls and reserves to respond.</p>
+
+<p><div class="xlab">
+  <p class="xl-k">Try it · what inertia buys</p>
+  <h3>The same sudden loss, on a continent and on an island</h3>
+  <div data-xlab="swing"></div>
+  <p class="xl-note">A single-machine swing equation, 2H·d(Δf)/dt = ΔP<sub>mech</sub> − ΔP<sub>event</sub> − DΔf, with a first-order governor (5% droop, 6 s lag) and unit load damping. There are no networks, no inverter-based resources and no load shedding, and the ±0.5 Hz band is illustrative, not a protection setting. The 10 July 2024 Virginia event was a load drop of about 1.5 GW on an interconnection of several hundred GW: set the size to 700 GW and you will barely see it. A 2 GW island is outside the range where this linear model is trustworthy, which is the point: it leaves the band almost at once.</p>
+</div>
+
+BTM generation solves the speed-to-power problem but at the cost of extra fragility. A dedicated plant has some local inertia and protection, but it no longer draws on the depth of the public system, where loads benefit from distributed generation, transmission redundancy, and reserve capacity. On the public grid, a generator tripping and a data centre going dark are usually separate events. Behind a dedicated node they become one. A fuel interruption, a transformer fault, a cooling or control-system failure can take the compute load down. The load side already behaves as one unit. On 10 July 2024 a fault on a 230 kV line in northern Virginia was followed by roughly 1,500 MW of data-centre load disconnecting itself across dozens of sites, a customer-initiated response that NERC reviewed as a grid-reliability concern in its own right. That was the public grid absorbing it. Behind a private node there is no one to absorb it. The BTM workaround concentrates the bottleneck: it converts electricity from a shared, buffered constraint into a single point of failure. Disrupting a frontier training run may now mean compromising a small set of physical assets, lowering the bar from a peer adversary to a domestic saboteur or proxy.</p>
+
+<h2 id="asymmetry" data-toc="02 · Geopolitical asymmetry">02 · A unilateral vulnerability</h2>
+
+<p>This fragility becomes geopolitical because it creates an asymmetry in the US–China AI race. The contest was previously framed around shared scarce inputs (GPUs, talent, capital) which bind both sides roughly symmetrically, because—barring sanctions—these inputs are tradeable. Power breaks that symmetry because the two responses produce different architectures. China is building ahead of demand inside the public system: roughly 429 GW of new capacity in 2024 alongside ~$85bn of transmission investment. The US, unable to expand the public grid fast enough, is routing frontier compute through a private workaround of BTM plants, concentrating strategic compute behind narrow physical nodes. China’s model does not construct this failure mode.</p>
+
+<figure class="plate">
+  <svg class="fig" viewBox="0 0 520 270" role="img" aria-labelledby="f61588t f61588d" xmlns="http://www.w3.org/2000/svg"><title id="f61588t">Capacity and transmission built in 2024: United States and China</title><desc id="f61588d">Two bar panels. Power capacity added in 2024: United States 51 gigawatts, China 429. Grid transmission investment per year: United States 30 billion dollars, China 85.</desc><text x="20" y="24" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:500;" >Capacity added, 2024</text><text x="20" y="42" text-anchor="start" class="fg-mute" style="font-size:13px;" >GW</text><rect x="40" y="192.2" width="64" height="17.8" class="fg-mute2"/><text x="72" y="186.2" text-anchor="middle" class="fg-ink" style="font-size:17px;font-weight:600;" >51</text><text x="72" y="232" text-anchor="middle" class="fg-mute" style="font-size:14px;" >US</text><rect x="135" y="60" width="64" height="150" class="fg-acc"/><text x="167" y="54" text-anchor="middle" class="fg-ink" style="font-size:17px;font-weight:600;" >429</text><text x="167" y="232" text-anchor="middle" class="fg-mute" style="font-size:14px;" >China</text><line x1="28" x2="240" y1="210" y2="210" class="fs-ink thin"/><text x="275" y="24" text-anchor="start" class="fg-ink" style="font-size:15px;font-weight:500;" >Grid transmission investment</text><text x="275" y="42" text-anchor="start" class="fg-mute" style="font-size:13px;" >$bn a year</text><rect x="295" y="157.1" width="64" height="52.9" class="fg-mute2"/><text x="327" y="151.1" text-anchor="middle" class="fg-ink" style="font-size:17px;font-weight:600;" >30</text><text x="327" y="232" text-anchor="middle" class="fg-mute" style="font-size:14px;" >US</text><rect x="390" y="60" width="64" height="150" class="fg-acc"/><text x="422" y="54" text-anchor="middle" class="fg-ink" style="font-size:17px;font-weight:600;" >85</text><text x="422" y="232" text-anchor="middle" class="fg-mute" style="font-size:14px;" >China</text><line x1="283" x2="495" y1="210" y2="210" class="fs-ink thin"/></svg>
+
+  <figcaption><b>Different bottlenecks.</b> Capacity added in 2024 and annual transmission investment, United States and China. Values as compiled in the author’s workbook from Utility Dive and Ember’s China Energy Transition Review 2025. The two figures count different things (all generating capacity, including solar, versus grid spending) and say little about how reliable either system is under stress.</figcaption>
+</figure>
+
+<p>This mode changes the economics of disruption. An adversary need not breach model weights, attack TSMC, or defeat cloud security; it can target the lower layer of transformers, substations, gas compressors, and cooling infrastructure. This is not infeasible: the US grid records hundreds of physical security incidents a year. Large-transformer lead times have stretched from roughly 50 weeks in 2021 to around 120 in 2024; the workbook behind this note records about 143 weeks for the largest units, against 48 in China. Disruption is local, cheap, and deniable whereas the asset at risk is national, scarce, and time-sensitive. The White House itself calls constrained grid infrastructure an “increasing threat to national defence”. The US has traded speed for physical fragility at the base of the AI stack.</p>
+
+<h2 id="unpriced-tail" data-toc="03 · Why markets do not price it">03 · Endogenous ignorance and market pricing</h2>
+
+<p>Markets have mispriced slow structural fragilities before, again because they lack the legibility of a discrete shock. During Winter Storm Uri, the lack of weatherisation of the Texan grid was a known and documented vulnerability, treated as an operational footnote, until scarcity pricing pinned wholesale power at $9,000/MWh for four days, bankrupting unhedged retailers within weeks. The AI buildout is repeating this pattern, treating an unforgiving physical constraint as capex execution risk.</p>
+
+<p>A structural tail is systematically underpriced when two conditions hold: 1) the market-implied probability of the event sits below what its physical mechanics dictate; and 2) the absence of a clean hedging instrument prevents a risk premium from forming. The BTM architecture satisfies both, and the conditions are not independent. There is no instrument for “grid common-mode failure”, and this shapes what the market knows. Because the risk cannot be traded, there is no payoff to being the analyst who understands it; no desk staffs the question, reliability stays delegated to engineers and regulators, and the knowledge never enters prices. The ignorance is endogenous to the unhedgeability, rather than a failure of rationality. Its symptoms, scattered incidents and lengthening lead times, read as independent faults rather than a single structural decline, and so never force a repricing.</p>
+
+<p>What is priced is the demand side. GE Vernova trades near 39.7× forward earnings against a peer median near 17×, on a $160bn+ backlog; the debate concerns only the multiple, never the demand. The options market shows the same. Three-month implied volatility on Vistra and Constellation sits between 52% and 65%, yet the downside skew is nearly flat: puts 10% below the current price cost only 1.3% and 0.9% more implied volatility than the equivalent calls, against 14.9% for the S&amp;P 500. Individual stocks always show flatter skew than the index, but one to two points is still very little demand for protection. </p>
+
+<figure class="plate">
+  <svg class="fig" viewBox="0 0 520 276" role="img" aria-labelledby="f31669t f31669d" xmlns="http://www.w3.org/2000/svg"><title id="f31669t">Downside skew: the index versus three power operators</title><desc id="f31669d">Bar chart of implied-volatility skew. The S&P 500 shows 14.9 points; GE Vernova 2.8, Vistra 1.3, Constellation 0.9.</desc><text x="138" y="47" text-anchor="end" class="fg-ink" style="font-size:15px;font-weight:400;" >S&P 500 (SPY)</text><rect x="150" y="28" width="279.8" height="26" class="fg-mute2"/><text x="437.8" y="47" text-anchor="start" class="fg-ink" style="font-size:16px;font-weight:600;" >14.9</text><text x="138" y="99" text-anchor="end" class="fg-ink" style="font-size:15px;font-weight:500;" >GE Vernova</text><rect x="150" y="80" width="52.7" height="26" class="fg-acc"/><text x="210.7" y="99" text-anchor="start" class="fg-ink" style="font-size:16px;font-weight:600;" >2.8</text><text x="138" y="151" text-anchor="end" class="fg-ink" style="font-size:15px;font-weight:500;" >Vistra</text><rect x="150" y="132" width="24.8" height="26" class="fg-acc"/><text x="182.8" y="151" text-anchor="start" class="fg-ink" style="font-size:16px;font-weight:600;" >1.3</text><text x="138" y="203" text-anchor="end" class="fg-ink" style="font-size:15px;font-weight:500;" >Constellation</text><rect x="150" y="184" width="16.7" height="26" class="fg-acc"/><text x="174.7" y="203" text-anchor="start" class="fg-ink" style="font-size:16px;font-weight:600;" >0.9</text><line x1="150" x2="150" y1="22" y2="216" class="fs-ink thin"/><text x="20" y="250" text-anchor="start" class="fg-mute" style="font-size:13px;" >points of implied volatility:</text><text x="20" y="267" text-anchor="start" class="fg-mute" style="font-size:13px;" >10% out-of-the-money put minus call</text></svg>
+
+  <figcaption><b>Cheap protection.</b> Implied-volatility skew, 10% out-of-the-money put minus call, three-month options. Snapshot as of 8 July in the author’s workbook (Yahoo Finance chain data): single-stock skew is flatter than the index’s, as it always is, but the gap is large. Options data move daily; read the shape, not the decimals.</figcaption>
+</figure>
+
+<p>A repricing requires a single legible event, such as a blackout tied to data-centre load, an attack on a substation serving a major cluster, or a regulatory disclosure naming the mechanism.</p>
+
+<p>It helps to ask what an expression of this view would even look like, because that tests whether the idea is more than a story. Buying out-of-the-money puts on the operators whose valuations depend on uninterrupted delivery, held against a long position in gas and power, is one structure. The flat skew makes the puts cheap relative to the index. If the consensus is right, the long side earns from real demand and pays for the puts as they expire; if the fragility shows up, the puts pay. The structure fails in three cases: interconnection reform delivers at scale, grid-forming inverters supply synthetic inertia cheaply at gigawatt scale, or AI capital spending rolls over, which would remove the demand and the concentration at once and is the real loss case. This is an illustration of the argument, not a recommendation to trade. I am not an investment adviser, and the scenario weights in the workbook (a probability-weighted fall of 6.5% in the exposed group against an 11.5% gain in the hedge) are my own subjective assumptions, not market-implied forecasts.</p>
+
+<div class="limits">
+  <h3>What this argument does and does not establish</h3>
+  <p><b>Sourced, as compiled:</b> the two clocks, the capacity and transmission figures, the options snapshot, and the July 2024 NERC incident.</p>
+  <p><b>My inference:</b> that behind-the-meter generation concentrates failure, that the risk stays unpriced because it cannot be hedged, and that a deniable low-cost attack on these nodes is plausible. None of these is demonstrated here. No frontier campus is shown to depend on a single plant.</p>
+  <p><b>Open:</b> how much redundancy the largest private plants really carry, and whether the skew is cheap or merely correct.</p>
+</div>
+
+<p>The consequences extend beyond one sector. Data-centre investment is now a measurable, if volatile, contributor to US GDP growth, so a shock to the buildout’s credibility would slow growth itself. In equities, the delivery-dependent operators priced for perfection would be the exposed names, while the transformer, switchgear and grid-hardening suppliers sit at the genuine bottleneck and gain from either outcome. In rates, such a shock would be risk-off, and utility credit spreads near multi-year tights suggest bond markets are not pricing the risk either.</p>
+
+<h2 id="kessler-link" data-toc="04 · From the 60 Hz grid to 550 km LEO">04 · Conclusion: terrestrial inertia and The Kessler Premium</h2>
+
+<p>The market has priced electricity as the constraint on AI to near-perfection. It has not priced the vulnerability the solution creates: the decade’s most strategic technology is concentrated behind a handful of physical nodes, and those nodes are cheaper and more deniable to disrupt than the models they power. The fragility is measurable, already materialising, and un-hedgeable in its pure form, which is precisely why no premium has formed against it.</p>
+
+<p>That same blind spot explains why proposals to move AI compute off the terrestrial grid altogether—such as SpaceX's conditionally authorised one-million-satellite Starmind cluster—do not escape unilateral physical risk; they merely relocate it. On Earth, behind-the-meter generation strips away public-grid inertia; in low Earth orbit, packing a million replaceable compute nodes into 350–550 km strips away physical independence, exposing the entire fleet simultaneously to solar-cycle criticality, G5 geomagnetic storms, and kinetic debris (<a href="../orbital/02-where-space-breaks.html">A Million Satellites, One Point of Failure</a>). Whether frontier US compute sits behind a single gas compressor in Texas or inside a single 550 km orbital shell, treating correlated physical infrastructure as an independent asset is the defining strategic mispricing of the decade.</p>
+
+      </article>
+      <div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="in">
+      <div>
+        <b>Rory Millard</b>
+        <span>MEng Engineering Science, University of Oxford · AI, robotics, aerospace, quantum sensing.</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../projects.html">Work</a>
+        <a href="../nozzle-optimisation/index.html">GPPS Paper</a>
+        <a href="../orbital/index.html">Orbital</a>
+        <a href="../abyssal/index.html">ABYSSAL</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:j7yma3egrrm9nxaa.16ls4@aleeas.com">Email</a>
+        <a href="https://www.linkedin.com/in/rorymillard1/" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

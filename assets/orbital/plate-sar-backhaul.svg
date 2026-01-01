@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="sar-title sar-desc">
+  <title id="sar-title">Plate I.2: Spaceborne X-Band SAR Backhaul Bottleneck vs. Bus SWaP-C</title>
+  <desc id="sar-desc">Comparison showing that an X-band SAR payload uses only 10.7% of bus power and 13.8% of bus mass on an 800 kg Starshield-class chassis, while raw 600 MHz I/Q data (103.7 Tb/day) exceeds a 3.24 Tb/day X-band ground downlink by 32x until onboard 20x FPGA focusing and 100 Gbps optical relays compress egress to 5.18 Tb/day.</desc>
+  <rect width="960" height="400" fill="#080c15"/>
+  <rect x="14" y="14" width="932" height="372" fill="none" stroke="#c9a55c" stroke-opacity="0.24" stroke-width="1"/>
+  <line x1="360" y1="96" x2="360" y2="338" stroke="#9eb0c9" stroke-opacity="0.2" stroke-width="0.9"/>
+
+  <text x="40" y="48" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.8">PLATE I.2 · DEDICATED X-BAND SAR ON A MASS-PRODUCED LEO BUS</text>
+  <text x="40" y="74" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="22">Power and mass are easy; moving 104 terabits per day off orbit is the gate</text>
+
+  <!-- LEFT: Bus SWaP-C share -->
+  <text x="40" y="114" fill="#8eb8e0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">A · BUS MARGIN (800 kg, 4 kW CHASSIS)</text>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <text x="40" y="156" fill="#efeae0" font-size="11.5">Orbit-avg power (25% duty)</text>
+    <rect x="40" y="166" width="280" height="18" fill="#121a2d"/>
+    <rect x="40" y="166" width="30" height="18" fill="#8eb8e0"/>
+    <text x="80" y="179" fill="#a8cce8" font-size="11.5" font-weight="600">10.7% (429 W / 4,000 W)</text>
+
+    <text x="40" y="224" fill="#efeae0" font-size="11.5">Radar payload mass</text>
+    <rect x="40" y="234" width="280" height="18" fill="#121a2d"/>
+    <rect x="40" y="234" width="38.6" height="18" fill="#c9a55c"/>
+    <text x="88" y="247" fill="#f0d998" font-size="11.5" font-weight="600">13.8% (110 kg / 800 kg)</text>
+
+    <text x="40" y="290" fill="#8492a8" font-family="Inter, sans-serif" font-size="12">Stripmap: −14.2 dB NESZ (2.0 × 0.44 m)</text>
+    <text x="40" y="308" fill="#8492a8" font-family="Inter, sans-serif" font-size="12">Spotlight: 0.29 m res (−24.4 dB, 7 s dwell)</text>
+    <text x="40" y="326" fill="#8492a8" font-family="Inter, sans-serif" font-size="12">Calibrated to ICEYE / Capella benchmarks</text>
+  </g>
+
+  <!-- RIGHT: Data Rate Bottleneck (Tb/day per satellite) -->
+  <text x="392" y="114" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">B · DAILY DATA VOLUME PER SATELLITE (25% IMAGING DUTY)</text>
+
+  <!-- Scale: 460px = 110 Tb/day -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <text x="392" y="156" fill="#f09284" font-size="11.5" font-weight="600">Raw 600 MHz I/Q stream (4.8 Gbps active)</text>
+    <rect x="392" y="166" width="460" height="20" fill="#121a2d"/>
+    <rect x="392" y="166" width="433.6" height="20" fill="#c86b58"/>
+    <text x="860" y="180" fill="#f09284" font-size="11.5" font-weight="600">103.7 Tb/d</text>
+
+    <text x="392" y="224" fill="#b8c4d4" font-size="11.5">Conventional X-band ground downlink cap</text>
+    <rect x="392" y="234" width="460" height="20" fill="#121a2d"/>
+    <rect x="392" y="234" width="13.5" height="20" fill="#7c8ba1"/>
+    <text x="416" y="248" fill="#9eb0c9" font-size="11.5">3.24 Tb/d (32× deficit → caps duty at 0.8%–2.0%)</text>
+
+    <text x="392" y="292" fill="#f0d998" font-size="11.5" font-weight="600">20× onboard FPGA focusing + 100 Gbps OISL relay</text>
+    <rect x="392" y="302" width="460" height="20" fill="#121a2d"/>
+    <rect x="392" y="302" width="21.7" height="20" fill="#c9a55c"/>
+    <text x="424" y="316" fill="#f0d998" font-size="11.5" font-weight="600">5.18 Tb/d (hops out of theatre → 3 gateways for 724 sats)</text>
+  </g>
+
+  <text x="40" y="372" fill="#7c8da6" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">SOURCE: KESSLER_SIM/STARLINK_SAR.PY · CURLANDER &amp; MCDONOUGH STRIPMAP EQUATIONS · 3.0 dB SCAN LOSS + 0.5 dB ATM</text>
+</svg>

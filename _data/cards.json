@@ -1,0 +1,205 @@
+[
+ {
+  "slug": "abyssal-01-a-tour",
+  "title": "Finding what is lost: a tour of ABYSSAL",
+  "desc": "A guided, screenshot-led tour of ABYSSAL, a local-first Bayesian search workbench for finding lost aircraft, ships and people.",
+  "kicker": "ABYSSAL · Part 1 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-02-a-map-that-refuses-to-lie",
+  "title": "A map that refuses to lie",
+  "desc": "The design of ABYSSAL's map: the context/evidence firewall, perceptually ordered colour, credible regions, honest resolution, sketching evidence on the map, certain area statements and offline audit packs.",
+  "kicker": "ABYSSAL · Part 2 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-03-the-arithmetic-of-not-finding",
+  "title": "The arithmetic of not finding",
+  "desc": "The mathematics of Bayesian search in ABYSSAL: log-space grid updates, negative evidence, the coverage fallacy, contamination likelihoods, repeat credit, KL divergence in bits and minimum-KL area statements.",
+  "kicker": "ABYSSAL · Part 3 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-04-five-echoes-one-witness",
+  "title": "Five echoes, one witness",
+  "desc": "An essay on correlated evidence and provenance in ABYSSAL: geometric pooling of same-source reports, per-item versus whole-source influence in bits, and why humans must admit evidence.",
+  "kicker": "ABYSSAL · Part 4 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-05-where-next-and-when-to-stop",
+  "title": "Where next, and when to stop",
+  "desc": "Optimal search allocation (water-filling), expected value of information, mutual information per pound, the search-to-exhaustion curve and stopping rules in ABYSSAL's Where-next and Plan Studio.",
+  "kicker": "ABYSSAL · Part 5 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-06-signals-from-the-deep",
+  "title": "Signals from the deep",
+  "desc": "The physics behind ABYSSAL's Signal Lab: SAR ship detection, Kelvin wakes and the azimuth shift, AIS association and dark vessels, hydroacoustic TDOA localisation, ring detection, calibration, and impact ring waves as a dispersive clock.",
+  "kicker": "ABYSSAL · Part 6 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-07-the-operating-picture",
+  "title": "The operating picture",
+  "desc": "A tour of ABYSSAL's Ops console: live ADS-B and AIS, dark-vessel and orbiting-aircraft flags, SGP4 satellites, environmental layers, leeway drift, bearings fixes, shadow chronolocation, track-gap reach ellipses, and the multi-target watchlist.",
+  "kicker": "ABYSSAL · Part 7 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-08-three-cases-two-refusals",
+  "title": "Three cases, two refusals",
+  "desc": "ABYSSAL's three reference cases: the Merchant Royal (1641) and the uncertainty of a seventeenth-century league, MH370's satellite arcs and a particle filter that refused to publish, and a chronological held-out backtest of the AF447 search with its hindsight-bias traps.",
+  "kicker": "ABYSSAL · Part 8 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-09-building-it-honestly",
+  "title": "Building it honestly",
+  "desc": "The rules that keep ABYSSAL honest: invariants, the engine audit, the calibration gate, the mistakes they were written to prevent, and where calibrated probability over space and time is worth paying for.",
+  "kicker": "ABYSSAL · Part 9 of 9",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-index",
+  "title": "ABYSSAL — honest probability for finding what is lost",
+  "desc": "A nine-part series on ABYSSAL, a local-first Bayesian search workbench: guided tours, the mathematics of negative evidence and correlated sources, value of information, physics-screened detectors, live operating pictures, historical backtests, and the rules that keep it honest.",
+  "kicker": "ABYSSAL",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "404",
+  "title": "Page not found",
+  "desc": "This page does not exist. Find ABYSSAL, the writing and the real-data results from here.",
+  "kicker": "",
+  "theme": "site"
+ },
+ {
+  "slug": "about",
+  "title": "Rory Millard",
+  "desc": "Rory Millard — MEng Engineering Science, University of Oxford (First Class, ranked 1st of ~180). Published GPPS 2026 research, AI, robotics, aerospace, quantum sensing, and CV.",
+  "kicker": "Rory Millard · About",
+  "theme": "site"
+ },
+ {
+  "slug": "abyssal-engines",
+  "title": "Inside ABYSSAL: one contract, sixteen engines",
+  "desc": "The whole of ABYSSAL in one chart: inputs with receipts, sixteen physics-based signal engines that share one contract, an admission gate, a log-space belief engine and the decisions on top. Plus every engine, with screenshots, maths and calibration.",
+  "kicker": "ABYSSAL",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-evidence",
+  "title": "ABYSSAL on real data: seven studies, with receipts",
+  "desc": "ABYSSAL's engines run on real satellite radar, survey bathymetry, Sentinel-2 imagery and public records, scored against truth they never saw: buoys, ship transponders, nautical charts and a real wreck.",
+  "kicker": "ABYSSAL",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-mh370-case-study",
+  "title": "MH370 inside ABYSSAL: from an empty map to a 2,600 km² target",
+  "desc": "A complete, progressive reconstruction of the search for Malaysia Airlines flight 370 inside ABYSSAL's ordinary workbench: every public dataset with receipts, every engine including the ones that failed, satellite rings, a calibrated Boeing 777 fuel model, 155,000 manoeuvring flights, debris drift, barnacle temperatures, hydrophones, seismometers, sonar mosaics, satellites and altimeters, fused into one auditable probability map.",
+  "kicker": "ABYSSAL",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "contact",
+  "title": "Contact",
+  "desc": "Contact Rory Millard via email, LinkedIn, or GitHub.",
+  "kicker": "Rory Millard · Contact",
+  "theme": "site"
+ },
+ {
+  "slug": "home",
+  "title": "Physics, mathematics, and hard engineering.",
+  "desc": "Independent technical investigations by Rory Millard (MEng Engineering Science, University of Oxford): searching under uncertainty, correlated failure, orbital debris, supersonic nozzle design and aerospace propulsion. One peer-reviewed paper; everything else labelled for what it is.",
+  "kicker": "Rory Millard · MEng Oxford",
+  "theme": "site"
+ },
+ {
+  "slug": "methodology",
+  "title": "First-principles modelling, calibration anchors, and keeping simulations honest.",
+  "desc": "How investigations on this site are built: first-principles modelling, real-world calibration anchors, correlated uncertainty, adversarial AI-assisted workflows, and reproducibility.",
+  "kicker": "Rory Millard · Methodology",
+  "theme": "site"
+ },
+ {
+  "slug": "notes-the-fifth-miss",
+  "title": "The Fifth Miss",
+  "desc": "A small experiment in negative evidence: how shared sensor failures change what repeated misses tell you, with an interactive model.",
+  "kicker": "Working note",
+  "theme": "site"
+ },
+ {
+  "slug": "notes-the-inertia-deficit",
+  "title": "The Inertia Deficit",
+  "desc": "Physical grid fragility as the most underpriced macro tail risk to 2030—and why concentrating national AI compute behind private power nodes mirrors the correlated fragility of orbital compute.",
+  "kicker": "Working note",
+  "theme": "site"
+ },
+ {
+  "slug": "nozzle-optimisation-index",
+  "title": "Efficient Hybrid Methods for Supersonic Nozzle Optimisation (GPPS 2026)",
+  "desc": "Peer-reviewed Oxford & JAXA research (GPPS Montreal 2026, GPPS-TC-2026-0094): parameterising wall-angle deviations around a Method of Characteristics baseline cuts supersonic nozzle exit non-uniformity by 25–66%, depending on the comparison design and Mach number, in one-third as many viscous RANS evaluations",
+  "kicker": "Oxford Peer-Reviewed · GPPS 2026",
+  "theme": "site"
+ },
+ {
+  "slug": "orbital-01-starlink-military",
+  "title": "The Accidental Spy Network — Orbital Atlas, Chapter I",
+  "desc": "Can Starlink function as a distributed military sensing network right now? A first-principles physical audit of stealth-aircraft forward-scatter shadows (Starlink vs. China's Qianfan/Guowang vs. Russia's Rassvet), X-band SAR backhaul, hypersonic IR tracking, SIGINT geolocation, and submarine detection.",
+  "kicker": "Orbital Atlas · Chapter I",
+  "theme": "orbital-rf"
+ },
+ {
+  "slug": "orbital-02-where-space-breaks",
+  "title": "A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II",
+  "desc": "Correlated systemic risk in proposed million-satellite orbital compute clusters, heavy-chunk criticality that can flip at 550 km across the solar cycle, G5 geomagnetic storm shear, and The Kessler Premium.",
+  "kicker": "Orbital Atlas · Chapter II",
+  "theme": "orbital-kessler"
+ },
+ {
+  "slug": "orbital-03-bullets-of-steel-and-ice",
+  "title": "An Accident or an Act of War? — Orbital Atlas, Chapter III",
+  "desc": "Kinetic ASAT in a mega-constellation era: polar cold-gas ice dispensers, tungsten micro-pellets, zero-blowback sub-orbital curtains, 850 km debris cascades, and why 3D orbital geometry collapses plausible deniability by the fourth lost satellite.",
+  "kicker": "Orbital Atlas · Chapter III",
+  "theme": "orbital-ice"
+ },
+ {
+  "slug": "orbital-04-ice-bullets",
+  "title": "Bullets of Ice — Can a Passive Projectile Bend Its Own Orbit and Vanish? — Orbital Atlas, Chapter IV",
+  "desc": "A first-principles engineering thought experiment: walking step by step from missiles to melting ice spheres, testing Lorentz steering, free-molecular Magnus lift, optical TIR ice prisms, two-stage CO2/H2O composite boosters, and J2 gravity-bent orbital planes.",
+  "kicker": "Orbital Atlas · Chapter IV",
+  "theme": "orbital-ice"
+ },
+ {
+  "slug": "orbital-index",
+  "title": "Orbital Atlas — Crowded Skies, Correlated Risk & Space Resilience",
+  "desc": "A four-part computational physics series examining dual-use satellite constellations, heavy-chunk Kessler criticality across the solar cycle, correlated risk in proposed million-satellite clusters, kinetic attrition, and non-Keplerian ice projectiles.",
+  "kicker": "Orbital Warfare · Research Series",
+  "theme": "orbital-rf"
+ },
+ {
+  "slug": "projects",
+  "title": "Work",
+  "desc": "Index of major engineering and scientific research programmes by Rory Millard: Orbital Atlas, published Oxford nozzle research and aerospace MDO, MH370 reanalysis, and ABYSSAL.",
+  "kicker": "Rory Millard · Work",
+  "theme": "site"
+ },
+ {
+  "slug": "propulsion-mdo-index",
+  "title": "Multi-Fidelity Propulsion & Flight-Vehicle MDO — Engineering Monograph",
+  "desc": "An exploratory aeronautical engineering monograph coupling zero-order sizing, 3-DOF flight mechanics, 1D Cantera reacting-flow propulsion, transient thermal conduction, and Pareto trade-space discovery inside a constrained 150 mm cylindrical flight-vehicle envelope.",
+  "kicker": "Propulsion & Flight-Vehicle MDO",
+  "theme": "mdo"
+ },
+ {
+  "slug": "writing",
+  "title": "Writing",
+  "desc": "Publication archive of essays, engineering monographs, case studies, and working notes by Rory Millard across orbital physics, aerospace propulsion, and Bayesian search.",
+  "kicker": "Rory Millard · Writing",
+  "theme": "site"
+ }
+]

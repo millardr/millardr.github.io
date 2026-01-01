@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en" class="orbital orbital-kessler">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II — Rory Millard</title>
+  <meta name="description" content="Correlated systemic risk in proposed million-satellite orbital compute clusters, heavy-chunk criticality that can flip at 550 km across the solar cycle, G5 geomagnetic storm shear, and The Kessler Premium.">
+  <link rel="canonical" href="https://millardr.github.io/orbital/02-where-space-breaks.html">
+  <meta name="author" content="Rory Millard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:site_name" content="Rory Millard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://millardr.github.io/orbital/02-where-space-breaks.html">
+  <meta property="og:title" content="A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II — Rory Millard">
+  <meta property="og:description" content="Correlated systemic risk in proposed million-satellite orbital compute clusters, heavy-chunk criticality that can flip at 550 km across the solar cycle, G5 geomagnetic storm shear, and The Kessler Premium.">
+  <meta property="og:image" content="https://millardr.github.io/assets/cards/orbital-02-where-space-breaks.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II: Rory Millard">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta property="article:author" content="https://millardr.github.io/about.html">
+  <meta property="article:tag" content="orbital mechanics">
+  <meta property="article:tag" content="Kessler syndrome">
+  <meta property="article:tag" content="spaceborne SAR">
+  <meta property="article:tag" content="forward-scatter radar">
+  <meta property="article:tag" content="Starlink">
+  <meta property="article:tag" content="Starshield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II — Rory Millard">
+  <meta name="twitter:description" content="Correlated systemic risk in proposed million-satellite orbital compute clusters, heavy-chunk criticality that can flip at 550 km across the solar cycle, G5 geomagnetic storm shear, and The Kessler Premium.">
+  <meta name="twitter:image" content="https://millardr.github.io/assets/cards/orbital-02-where-space-breaks.jpg">
+  <meta name="twitter:image:alt" content="A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II: Rory Millard">
+  <link rel="alternate" type="application/rss+xml" title="Rory Millard — writing" href="https://millardr.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://millardr.github.io/orbital/02-where-space-breaks.html#webpage","url":"https://millardr.github.io/orbital/02-where-space-breaks.html","name":"A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II — Rory Millard","isPartOf":{"@id":"https://millardr.github.io/#website"},"breadcrumb":{"@id":"https://millardr.github.io/orbital/02-where-space-breaks.html#breadcrumb"},"inLanguage":"en-GB"},{"@type":"TechArticle","@id":"https://millardr.github.io/orbital/02-where-space-breaks.html#article","headline":"A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II","name":"A Million Satellites, One Point of Failure — Orbital Atlas, Chapter II","description":"Correlated systemic risk in proposed million-satellite orbital compute clusters, heavy-chunk criticality that can flip at 550 km across the solar cycle, G5 geomagnetic storm shear, and The Kessler Premium.","url":"https://millardr.github.io/orbital/02-where-space-breaks.html","mainEntityOfPage":{"@id":"https://millardr.github.io/orbital/02-where-space-breaks.html#webpage"},"image":["https://millardr.github.io/assets/cards/orbital-02-where-space-breaks.jpg"],"datePublished":"2026-12-14","dateModified":"2026-12-15","author":[{"@type":"Person","@id":"https://millardr.github.io/#person","name":"Rory Millard","url":"https://millardr.github.io/about.html"}],"publisher":{"@id":"https://millardr.github.io/#person"},"inLanguage":"en-GB","isAccessibleForFree":true,"keywords":["orbital mechanics","Kessler syndrome","spaceborne SAR","forward-scatter radar","Starlink","Starshield","Starmind","kinetic ASAT"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rory Millard","item":"https://millardr.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://millardr.github.io/writing.html"},{"@type":"ListItem","position":3,"name":"Orbital Warfare","item":"https://millardr.github.io/orbital/"},{"@type":"ListItem","position":4,"name":"II · The Kessler Premium"}],"@id":"https://millardr.github.io/orbital/02-where-space-breaks.html#breadcrumb"}]}</script>
+  <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080c15" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/rm.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme-orbital-kessler')||'dark';if(t)document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+  <link rel="preload" href="../assets/fonts/inter-normal-latin-6ab57b19.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-normal-latin-f24c3215.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-italic-latin-97c9a2c1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-normal-latin-0a7197f9.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/series.css">
+  <link rel="stylesheet" href="../assets/orbital.css">
+  <link rel="stylesheet" href="../assets/research-map.css">
+  <link rel="stylesheet" href="../assets/labs.css">
+  <script defer src="../assets/series.js"></script>
+  <script defer src="../assets/research-map.js"></script>
+  <script defer src="../assets/orbital.js"></script>
+  <script defer src="../assets/labs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="sitebar">
+    <div class="in">
+      <a class="home" href="../index.html"><span aria-hidden="true">&larr;</span> Rory Millard</a>
+      <nav aria-label="Rory Millard's site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+    </div>
+  </div>
+  <header class="topbar productbar">
+    <div class="in">
+      <a class="product" href="../orbital/index.html" aria-label="ORBITAL ATLAS, overview"><span class="pmark" aria-hidden="true"></span>ORBITAL ATLAS</a>
+      <span class="crumb">II · The Kessler Premium</span>
+      <nav aria-label="ORBITAL ATLAS sections" id="site-nav"><span class="nav-k" aria-hidden="true">ORBITAL ATLAS</span><a href="../orbital/index.html">Overview</a><a href="../orbital/01-starlink-military.html">01 · Spy Network</a><a href="../orbital/02-where-space-breaks.html" aria-current="page">02 · 1M Satellites</a><a href="../orbital/03-bullets-of-steel-and-ice.html">03 · Act of War?</a><a href="../orbital/04-ice-bullets.html">04 · Ice Bullets</a><span class="nav-k site" aria-hidden="true">Rory Millard</span><span class="nav-site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></span></nav>
+      <button class="map-btn" type="button" data-open-map aria-label="Open interactive research map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="7" cy="7" r="2.2"/><path d="M8 16.5 16 7.5M9 7.5 16 16.5M8.2 18h7.6"/></svg>Map<span class="kbd">⌘K</span></button>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="in">
+      <div class="kicker"><span class="dot"></span>Orbital Atlas · Chapter II</div>
+      <h1>A Million Satellites, One Point of Failure</h1>
+      <p class="dek">On 25 November 2026, the FCC granted conditional authorisation for SpaceX's proposed one-million-satellite Starmind orbital computing constellation. What happens to the economics of orbital infrastructure when every replaceable node shares one fragile physical shell?</p>
+      <div class="meta"><span>Interactive 1M-Satellite Globe</span><span>Calibrated to an earlier SpaceX FCC range (1.02×)</span><span>December 2026</span></div>
+      
+      
+    </div>
+  </section>
+  <main class="page" id="main">
+    <div class="article-grid">
+      <aside class="toc" aria-label="On this page"></aside>
+      <article class="prose">
+<figure class="atlas-sim grand" style="margin-top:0">
+  <div class="atlas-sim-head">
+    <span class="t">Interactive Plate II · One Million Live Keplerian + J₂ Orbits (WebGL2)</span>
+    <a class="fs-link" href="sims/01-globe.html" target="_blank" rel="noopener">Open full-screen ↗</a>
+  </div>
+  <iframe src="sims/01-globe.html?embed=1" title="1,000,000-Satellite Keplerian Globe WebGL2 Simulation" loading="eager"></iframe>
+  <figcaption class="atlas-sim-key">
+    <strong>Take a moment with the globe before touching the controls.</strong> Every point is a live Keplerian + \(J_2\) orbit propagated directly on the GPU. Notice the two bright bands encircling ±45°–53° latitude—the turning-point caustic where inclined shells pile up to 2.11× local density. Toggle <strong>10k → 42k → 100k → 1M</strong>, then trigger a <strong>G5 Storm</strong> and select <strong>VLEO Shear</strong> to watch differential atmospheric drag smear cooperative phase slots at 350 km.
+  </figcaption>
+</figure>
+
+<p class="lead">A million satellites sounds like the ultimate distributed system. No single computer matters. No individual failure should be catastrophic. But unlike a million computers on Earth, every one of them inhabits a shared physical environment. The distinction between distributed computing and distributed risk is the subject of this investigation.</p>
+
+<p>On 25 November 2026, the FCC granted conditional authorisation for SpaceX's proposed <strong>Starmind</strong> system—up to one million orbital computing satellites, distinct from the existing Starlink communications fleet. Authorisation does not mean a million spacecraft will fly, and Kessler syndrome is neither instantaneous nor uniform across space. Yet ESA's 2026 Space Environment Report finds that, even with no further launches, the debris population in low Earth orbit would keep growing. Just as correlated error breaks naive independence assumptions in <a href="../abyssal/index.html">ABYSSAL</a>, treating orbital nodes as independent assets conceals a real economic charge: <strong>The Kessler Premium</strong>.</p>
+
+<h2 id="solar-seasons" data-toc="01 · Heavy chunks &amp; the solar cycle"><span class="sec-no">Section I</span>How the solar cycle can flip 550 km</h2>
+
+<p>In our first draft of <code>orbital_shells.py</code>, we assigned a single average ballistic coefficient to every debris fragment—and under that simplification, 550 km looked safely self-cleaning across the entire solar cycle. That assumption broke as soon as we checked NASA EVOLVE 4.0 size-to-mass scaling. A catastrophic breakup produces two physically distinct populations: light flakes (\(1\text{–}5\text{ cm}\), \(B_{\text{small}} = 0.22\text{ m}^2/\text{kg}\)) that deorbit quickly, and <strong>heavy structural chunks</strong> (\(\ge 10\text{ cm}\), \(\ge 0.58\text{ kg}\), \(B_{\text{cat}} = 0.05\text{ m}^2/\text{kg}\)) carrying enough kinetic energy at \(10.5\text{ km/s}\) to shatter an \(800\text{ kg}\) bus.</p>
+
+<p>Because those heavy chunks stay aloft roughly <strong>4.4× longer</strong> than light flakes, separating active satellites, derelicts, light flakes, and heavy chunks into a coupled four-state ODE completely flips the stability boundary of the \(550\text{ km}\) belt across the 11-year solar cycle.</p>
+
+
+<figure class="atlas-plate">
+  <img src="../assets/orbital/plate-drag-cliff.svg" width="920" height="440" alt="Log-scale chart of critical satellite count N_crit across 350 to 1,200 km under solar maximum, moderate, and solar minimum density, showing 550 km crossing below 10,000 satellites at solar minimum." loading="lazy">
+  <figcaption><strong>Plate II — Solar-Cycle Criticality Across Low Earth Orbit.</strong> At 550 km, thermospheric expansion during solar maximum (3.2× density) raises N<sub>crit</sub> to 56,116 satellites, allowing debris clouds to scrub out in months. If density is held at the solar-minimum value (0.2×) for the whole residence time, the same shell drops to N<sub>crit</sub> = 3,507, which would put a 10,000-satellite constellation in a supercritical regime (R<sub>0,cat</sub> = 2.85). That is the constant-density bound; the cycle-aware result is in the note below.</figcaption>
+</figure>
+
+<p><strong>How far to trust “solar minimum”.</strong> The solar-minimum case holds density at 0.2× of the moderate value for the whole residence time, but real minima last a few years inside an 11-year cycle. A cycle-aware re-run of the same model, with density following an 11-year log-sinusoid between 0.2× and 3.2× (mean multiplier about 1.23 at 550 km), gives a heavy-chunk residence at 550 km anywhere from about 0.6 to 5.4 years, and N<sub>crit</sub> from roughly 6,200 to 55,000, depending on the phase of the cycle in which the debris is released. The shell breathes. Move the sliders to see how much of the cycle a constellation of a given size spends supercritical.</p>
+
+<div class="xlab">
+  <p class="xl-k">Try it · the shell breathes</p>
+  <h3>How much of the solar cycle is supercritical?</h3>
+  <div data-xlab="breath" data-src="../assets/orbital/solar-breath.json"></div>
+  <p class="xl-note">Model output from <code>orbital_shells.py</code> with a time-varying density multiplier, heavy ≥10 cm chunks (B = 0.05 m²/kg), 50 km shell, 50% avoidance. The density table is log-interpolated, the solar scaling and the mass–size law (m = 150 L<sup>2.5</sup>) are assumptions, and the in-shell fraction is fixed at 0.40; none of them has been fitted to observed decay. Treat the shape as the result, not the decimals.</p>
+</div>
+
+<div class="orb-table-wrap">
+  <table class="orb-table">
+    <thead>
+      <tr><th>Altitude (50 km Shell)</th><th>Heavy-Chunk Residence (Mod)</th><th>Intact Bus Deorbit</th><th>R<sub>0,cat</sub> (10k Sats, Mod)</th><th>N<sub>crit</sub> (Solar Max / Mod / Solar Min)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>350 km (VLEO)</strong></td><td class="num">23.5 days</td><td class="num">28 days</td><td class="num">0.02</td><td class="num">1.57M / 491k / 197k</td></tr>
+      <tr><td><strong>550 km (Core shell)</strong></td><td class="acc">1.91 yr</td><td class="num">2.9 yr</td><td class="acc">0.57</td><td class="acc2">56,116 / 17,536 / 3,507</td></tr>
+      <tr><td><strong>700 km (Transition cliff)</strong></td><td class="num">16.5 yr</td><td class="num">28.4 yr</td><td class="num">4.73</td><td class="num">6,771 / 2,116 / 423</td></tr>
+      <tr><td><strong>850 km (SSO belt)</strong></td><td class="acc2">75.4 yr</td><td class="num">180.5 yr</td><td class="acc2">20.7</td><td class="acc2">1,546 / 483 / 97</td></tr>
+      <tr><td><strong>1,200 km (Upper LEO)</strong></td><td class="acc2">412.0 yr</td><td class="num">2,068 yr</td><td class="acc2">102.8</td><td class="acc2">310 / 97 / 19</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Above \(700\text{ km}\), shells remain permanently supercritical across every phase of the solar cycle: heavy chunks take decades to centuries to clear, and as they lose altitude under drag they pass straight through every lower shell beneath them. At \(550\text{ km}\), solar maximum absorbs perturbations that solar minimum amplifies into multi-year cascades.</p>
+
+<h2 id="g5-shear" data-toc="02 · Slotting &amp; G5 geomagnetic shear"><span class="sec-no">Section II</span>Cooperative slotting solves quiet traffic—until a G5 storm hits</h2>
+
+<p>Long before a constellation reaches Kessler density, uncoordinated traffic runs out of collision-avoidance bandwidth. Under ground-tracked ephemerides (\(\sigma_{\text{pos}} = 50\text{ m}\), 4-hour orbit determination, \(1.5\)-orbit post-manoeuvre settling), avoidance burns trigger secondary alerts and saturate the daily manoeuvre cap at <strong>457,134 satellites</strong> across \(350\text{–}550\text{ km}\) (or <strong>68,566</strong> inside a real \(30\text{ km}\) sub-shell).</p>
+
+<p>Real constellations already avoid that ceiling through cooperative ephemeris sharing. Calibrating <code>conjunction_storm.py</code> to SpaceX's semi-annual FCC manoeuvre filings (roughly 6,500 active satellites in a 30 km shell at 540 km with 5 m cooperative sharing plus ~2,000 intersecting catalog objects) yields roughly <strong>38,000 manoeuvres per six months</strong>—matching the 37,500 midpoint of a 25,000–50,000 range within 2%. That range is out of date: SpaceX's filing for June–November 2024 reported about 50,700 propulsive manoeuvres, and press coverage of later filings reports higher counts again, so this agreement holds against an earlier, smaller fleet, not the present one. Full cooperative GNSS and optical ISL phase-slotting removes the quiet-weather saturation wall entirely.</p>
+
+<p>A <strong>May 2024 Gannon-class G5 geomagnetic storm</strong> (\(5\times\text{–}10\times\) thermospheric density spike over 48 hours) exposes three physical failure modes that onboard GNSS cannot prevent:</p>
+
+<ul>
+  <li><strong>Differential-drag phase-slot ejection:</strong> Solar-array trim tolerances, thruster duty variations, and asymmetric safe-mode trips create \(\pm 15\%\text{ to }\pm 30\%\) ballistic-coefficient spreads across an orbital plane. Over 48 hours at \(350\text{ km}\) (\(2,635\text{ km}\) nominal drag shift), satellites shear apart by <strong>395.3 km to 790.5 km</strong>—ejecting <strong>1.9 to 3.7 cooperative phase slots</strong> in 200-satellite planes.</li>
+  <li><strong>Uncooperative external debris blindness:</strong> Dead satellites and fragments carry no GNSS transponders. Stuck on 4-to-12-hour ground tracking at \(450\text{ km}\), active-on-debris uncertainty balloons to <strong>1,334–29,170 m</strong>, raising residual collision risk by <strong>27× to 61×</strong>.</li>
+  <li><strong>Fleet-wide propellant draw:</strong> Holding altitude across a \(350/450/550\text{ km}\) constellation through the 72-hour storm and recovery tail burns <strong>26.2 to 261.9 tonnes of excess Xenon</strong> across \(100\text{k–}1\text{M}\) spacecraft.</li>
+</ul>
+
+<h2 id="kessler-premium" data-toc="03 · The Kessler Premium"><span class="sec-no">Section III</span>The Kessler Premium: pricing correlated loss into orbital compute</h2>
+
+<p>The economic case for orbital AI compute compares abundant solar irradiance and vacuum radiative cooling against terrestrial power and land constraints. That comparison is incomplete if satellite failures are priced like terrestrial server racks—independent hardware faults amortised over a five-year refresh cycle.</p>
+
+<p>A power-supply failure in a Virginia datacenter cannot physically shatter a rack in Frankfurt—though as explored in <a href="../notes/the-inertia-deficit.html">The Inertia Deficit</a>, bypassing the public grid with private behind-the-meter power creates its own unilateral physical concentration on Earth. In a dense orbital compute shell, every node moves at \(7.6\text{ km/s}\) inside the same shared momentum reservoir. Pricing <strong>The Kessler Premium</strong> requires accounting for four correlated exposures: tail-risk insurance against a solar-minimum cascade or G5 slot-shear event wiping out an entire altitude shell; multi-year service interruption while heavy chunks (\(1.91\text{ yr}\) at \(550\text{ km}\)) decay; fleet-wide propellant reserves for severe space weather; and the strategic reality that occupying a shell at extreme density binds commercial infrastructure to geopolitical escalation.</p>
+
+<h2 id="orbital-fog" data-toc="04 · Can you fake a G5 storm? The orbital fog test"><span class="sec-no">Section IV</span>Can you fake a G5 storm on demand? Testing an artificial-drag “orbital fog”</h2>
+
+<p>Once you realise that a 1-million-satellite shell depends on razor-thin cooperative phase slotting to avoid eating itself, a genuinely strange physics question pops out: <em>could you shear a slotted constellation apart with zero solid debris by venting a temporary cloud of gas—an artificial, localised geomagnetic storm?</em></p>
+
+<p>We ran the gas dynamics (<code>creative_concepts.py</code>) and immediately hit a classic scaling surprise:</p>
+
+<ul>
+  <li><strong>First guess (warm gas puff) — fails fast:</strong> Venting <strong>50 tonnes</strong> of argon or water vapour into a \(50\text{ km}\)-radius cloud (\(100\text{ km}\) across) at \(380\text{ km}\) raises local density to \(9.5 \times 10^{-11}\text{ kg/m}^3\)—<strong>24× denser</strong> than the ambient thermosphere. Yet two things kill it: a satellite crosses \(100\text{ km}\) in just \(13\text{ seconds}\), absorbing only <strong>\(3.0\text{ mm/s}\)</strong> of drag (\(5.3\text{ m}\) altitude drop, shearing along-track phase by just <strong>\(0.80\text{ km}\)</strong> over 24 hours), while thermal expansion at \(520\text{ m/s}\) blows the cloud apart in <strong>1.6 minutes</strong>.</li>
+  <li><strong>Second jump (the \(1/R^2\) cryogenic mist ribbon) — works startlingly well:</strong> Column density scales inversely with cloud radius squared (\(\Sigma \propto M/R^2\)), and cold micron-scale water-ice droplets expand at \(\sim 5\text{ m/s}\) instead of \(520\text{ m/s}\). Releasing the exact same <strong>50 tonnes</strong> as a tighter <strong>\(10\text{ km}\)-radius cryogenic mist ribbon</strong> boosts density to <strong>2,984× ambient</strong> and keeps the ribbon coherent for <strong>33 minutes</strong> (a third of an orbit). Every satellite punching through absorbs <strong>\(75.3\text{ mm/s}\)</strong> of drag, drops <strong>\(133\text{ m}\)</strong> in altitude, and shears <strong>\(20.0\text{ km}\) out of its phase slot within 24 hours</strong>—multiple slot widths inside a million-satellite shell—before every single droplet sublimates cleanly into water vapour with zero persistent metal debris.</li>
+</ul>
+
+<nav class="orb-series-nav" aria-label="Orbital Atlas chapters">
+  <div class="label">Orbital Atlas · Four-Part Series</div>
+  <ol>
+    <li><a href="01-starlink-military.html"><span class="n">Chapter I</span><strong>The Accidental Spy Network</strong></a></li>
+    <li class="cur"><a href="02-where-space-breaks.html"><span class="n">Chapter II</span><strong>A Million Satellites, One Point of Failure</strong></a></li>
+    <li><a href="03-bullets-of-steel-and-ice.html"><span class="n">Chapter III</span><strong>An Accident or an Act of War?</strong></a></li>
+    <li><a href="04-ice-bullets.html"><span class="n">Chapter IV</span><strong>Bullets of Ice</strong></a></li>
+  </ol>
+</nav>
+<div class="orb-prevnext">
+  <a href="01-starlink-military.html"><small>← Chapter I</small><b>The Accidental Spy Network</b></a>
+  <a class="next" href="03-bullets-of-steel-and-ice.html"><small>Chapter III →</small><b>An Accident or an Act of War?</b></a>
+</div>
+
+      </article>
+      <div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="in">
+      <div>
+        <b>Rory Millard</b>
+        <span>Four-part orbital physics series on dual-use sensing, debris criticality and kinetic attribution, by Rory Millard.</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../projects.html">Work</a>
+        <a href="../nozzle-optimisation/index.html">GPPS Paper</a>
+        <a href="../orbital/index.html">Orbital</a>
+        <a href="../abyssal/index.html">ABYSSAL</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:j7yma3egrrm9nxaa.16ls4@aleeas.com">Email</a>
+        <a href="https://www.linkedin.com/in/rorymillard1/" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

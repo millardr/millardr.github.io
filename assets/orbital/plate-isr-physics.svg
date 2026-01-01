@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="sub-title sub-desc">
+  <title id="sub-title">Plate I.3: Why LEO Excels at Missile IR &amp; SIGINT Yet Hits a Wall on Deep Submarines</title>
+  <desc id="sub-desc">Two-panel scientific plate contrasting the +28 dB (635x) flux advantage of 550 km LEO over GEO for tracking 1,600 K hypersonic glide vehicles and 16 m SIGINT TDOA accuracy against the exponential two-way attenuation of 532 nm blue-green LiDAR in seawater (26 dB at 50 m, 52 dB at 100 m, 104 dB at 200 m) and the 1/r^3 collapse of magnetic anomaly detection.</desc>
+  <rect width="960" height="440" fill="#080c15"/>
+  <rect x="14" y="14" width="932" height="412" fill="none" stroke="#c9a55c" stroke-opacity="0.24" stroke-width="1"/>
+  <line x1="468" y1="98" x2="468" y2="386" stroke="#9eb0c9" stroke-opacity="0.2" stroke-width="0.9"/>
+
+  <text x="40" y="48" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.8">PLATE I.3 · PHYSICAL AUDIT OF DISTRIBUTED LEO SENSING MODALITIES</text>
+  <text x="40" y="74" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="22">Why orbit tracks hypersonic gliders and radars easily—yet cannot see deep submarines</text>
+
+  <!-- LEFT PANEL: What LEO Physics Rewards (OPIR + SIGINT) -->
+  <text x="40" y="114" fill="#8eb8e0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">A · HIGH-VIABILITY LEO MODALITIES (550 km)</text>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <!-- OPIR HGV comparison -->
+    <text x="40" y="148" fill="#efeae0" font-size="12" font-weight="600">Missile &amp; HGV Infrared (3–5 μm MWIR)</text>
+    <text x="40" y="166" fill="#8492a8" font-family="Inter, sans-serif" font-size="11.5">1,600 K Mach 10–15 glider · 25 cm aperture · 1,500 km slant</text>
+
+    <text x="40" y="196" fill="#a8cce8" font-size="11">550 km LEO</text>
+    <rect x="135" y="185" width="240" height="14" fill="#8eb8e0"/>
+    <text x="383" y="196" fill="#a8cce8" font-size="11" font-weight="600">40.0 dB</text>
+
+    <text x="40" y="220" fill="#8492a8" font-size="11">35,786 km GEO</text>
+    <rect x="135" y="209" width="71" height="14" fill="#46556e"/>
+    <text x="214" y="220" fill="#9eb0c9" font-size="11">11.9 dB (+28 dB / 635× LEO gain)</text>
+
+    <!-- SIGINT TDOA -->
+    <line x1="40" y1="252" x2="438" y2="252" stroke="#9eb0c9" stroke-opacity="0.16"/>
+    <text x="40" y="282" fill="#efeae0" font-size="12" font-weight="600">Passive SIGINT / TDOA (OISL Clock Sync)</text>
+    <text x="40" y="300" fill="#8492a8" font-family="Inter, sans-serif" font-size="11.5">900 km slant · 15 ns optical sync · 4-satellite formation</text>
+
+    <text x="40" y="330" fill="#f0d998" font-size="11">100 kW Radar</text>
+    <rect x="135" y="319" width="178" height="14" fill="#c9a55c"/>
+    <text x="321" y="330" fill="#f0d998" font-size="11" font-weight="600">25.4 dB · ~16 m CEP</text>
+
+    <text x="40" y="354" fill="#b8c4d4" font-size="11">10 W Radio</text>
+    <rect x="135" y="343" width="38" height="14" fill="#7c8ba1"/>
+    <text x="181" y="354" fill="#b8c4d4" font-size="11">2.9 dB · ~16 m CEP</text>
+  </g>
+
+  <!-- RIGHT PANEL: Submarine Physical Walls (LiDAR + MAD) -->
+  <text x="500" y="114" fill="#d47164" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">B · SUBMARINE PHYSICS WALLS FROM 550 km</text>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <text x="500" y="148" fill="#efeae0" font-size="12" font-weight="600">532 nm Blue-Green LiDAR Two-Way Seawater Loss</text>
+    <text x="500" y="166" fill="#8492a8" font-family="Inter, sans-serif" font-size="11.5">Clear open ocean (K_d = 0.06 m⁻¹) · exponential Beer-Lambert wall</text>
+
+    <!-- 25 m: 13 dB -->
+    <text x="500" y="198" fill="#b8c4d4" font-size="11">25 m depth</text>
+    <rect x="590" y="187" width="38" height="12" fill="#8eb8e0"/>
+    <text x="636" y="197" fill="#a8cce8" font-size="10.5">−13.0 dB (viable)</text>
+
+    <!-- 50 m: 26.1 dB -->
+    <text x="500" y="222" fill="#b8c4d4" font-size="11">50 m depth</text>
+    <rect x="590" y="211" width="76" height="12" fill="#c9a55c"/>
+    <text x="674" y="221" fill="#f0d998" font-size="10.5">−26.1 dB (practical ceiling)</text>
+
+    <!-- 100 m: 52.1 dB -->
+    <text x="500" y="246" fill="#b8c4d4" font-size="11">100 m depth</text>
+    <rect x="590" y="235" width="152" height="12" fill="#d47164"/>
+    <text x="750" y="245" fill="#f09284" font-size="10.5">−52.1 dB (opaque)</text>
+
+    <!-- 200 m: 104.2 dB -->
+    <text x="500" y="270" fill="#b8c4d4" font-size="11">200 m depth</text>
+    <rect x="590" y="259" width="280" height="12" fill="#b03a2e"/>
+    <text x="876" y="269" fill="#f09284" font-size="10.5" font-weight="600">−104 dB</text>
+
+    <!-- MAD 1/r^3 collapse -->
+    <line x1="500" y1="296" x2="914" y2="296" stroke="#9eb0c9" stroke-opacity="0.16"/>
+    <text x="500" y="324" fill="#efeae0" font-size="12" font-weight="600">Magnetic Anomaly Detection (1/r³ Dipole Decay)</text>
+    <text x="500" y="346" fill="#b8c4d4" font-size="11">P-8 aircraft (300 m alt):  7.41 nT (easily detected)</text>
+    <text x="500" y="368" fill="#f09284" font-size="11" font-weight="600">LEO satellite (550 km):   1.2 × 10⁻¹⁸ T (6.9 orders below noise)</text>
+  </g>
+
+  <text x="40" y="412" fill="#7c8da6" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">SOURCE: KESSLER_SIM/ISR_AUDIT.PY · PLANCK MWIR RADIOMETRY · FRIIS TDOA · BEER-LAMBERT SEAWATER · MAGNETIC DIPOLE</text>
+</svg>

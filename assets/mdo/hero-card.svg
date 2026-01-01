@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 760" width="900" height="760">
+  <defs>
+    <pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e2e8f0" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1317"/>
+      <stop offset="100%" stop-color="#152028"/>
+    </linearGradient>
+    <linearGradient id="traj" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="60%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f97316" stop-opacity="0.0"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="760" fill="url(#bg)"/>
+  <rect width="900" height="760" fill="url(#g)"/>
+
+  <!-- Central safe-frame composition (x: 110..790) so object-fit:cover never clips -->
+  <text x="110" y="74" fill="#f97316" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="2.5">MULTI-FIDELITY PROPULSION MDO</text>
+  <text x="110" y="102" fill="#8b9da9" font-family="'JetBrains Mono', monospace" font-size="13">L0 SIZING → L1 3-DOF → L2 1D CANTERA → L3 PARETO MDO</text>
+
+  <!-- Trajectory axes -->
+  <line x1="110" y1="430" x2="790" y2="430" stroke="#334552" stroke-width="1.5"/>
+  <line x1="110" y1="150" x2="110" y2="430" stroke="#334552" stroke-width="1.5"/>
+
+  <!-- Altimeter ceiling -->
+  <line x1="110" y1="335" x2="790" y2="335" stroke="#2dd4bf" stroke-opacity="0.28" stroke-dasharray="6 6"/>
+  <text x="784" y="326" text-anchor="end" fill="#2dd4bf" font-family="'JetBrains Mono', monospace" font-size="11.5">77 GHZ CEILING (1.5 KM)</text>
+
+  <!-- Supersonic cruise trajectory -->
+  <path d="M 110 430 C 165 295, 205 224, 270 220 L 620 226 C 690 232, 740 315, 780 430" fill="none" stroke="url(#traj)" stroke-width="4"/>
+  <path d="M 110 430 C 165 295, 205 224, 270 220 L 620 226 C 690 232, 740 315, 780 430 L 780 430 L 110 430 Z" fill="url(#fill)"/>
+
+  <!-- Comparison ballistic loft -->
+  <path d="M 110 430 Q 410 120, 710 430" fill="none" stroke="#94a3b8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="410" y="180" text-anchor="middle" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11.5">SOLID BALLISTIC LOFT</text>
+
+  <!-- Mach shock cone -->
+  <g transform="translate(460, 224)">
+    <line x1="0" y1="0" x2="-110" y2="-52" stroke="#f97316" stroke-opacity="0.55" stroke-width="1.6"/>
+    <line x1="0" y1="0" x2="-110" y2="52" stroke="#f97316" stroke-opacity="0.55" stroke-width="1.6"/>
+    <polygon points="0,0 -22,-6 -62,-6 -62,6 -22,6" fill="#f97316"/>
+    <circle cx="0" cy="0" r="3.5" fill="#fff"/>
+  </g>
+  <text x="478" y="210" fill="#f8fafc" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="600">CRUISE · M 2.0–2.8</text>
+  <text x="478" y="229" fill="#94a3b8" font-family="'JetBrains Mono', monospace" font-size="11.5">Cantera + CRN + Thermal</text>
+
+  <circle cx="110" cy="430" r="5" fill="#f97316"/>
+  <circle cx="255" cy="222" r="5" fill="#f97316"/>
+  <circle cx="780" cy="430" r="5" fill="#2dd4bf"/>
+  <text x="114" y="454" fill="#cbd5e1" font-family="'JetBrains Mono', monospace" font-size="11.5">COLD LAUNCH</text>
+  <text x="255" y="204" text-anchor="middle" fill="#fb923c" font-family="'JetBrains Mono', monospace" font-size="11.5">TAKEOVER M 1.75</text>
+  <text x="780" y="454" text-anchor="end" fill="#2dd4bf" font-family="'JetBrains Mono', monospace" font-size="11.5">TERMINAL DIVE</text>
+
+  <!-- 2x2 Fidelity Cards inside safe frame -->
+  <g transform="translate(110, 495)" font-family="'JetBrains Mono', monospace">
+    <rect x="0" y="0" width="328" height="96" fill="#11181d" stroke="#273640"/>
+    <text x="18" y="28" fill="#f97316" font-size="11">L0 · ANALYTICAL SIZING</text>
+    <text x="18" y="53" fill="#f1f5f9" font-size="14.5">11 Propulsion Cycles</text>
+    <text x="18" y="76" fill="#8b9da9" font-size="12">Envelope &amp; mass closure · 0.4 ms</text>
+
+    <rect x="352" y="0" width="328" height="96" fill="#11181d" stroke="#273640"/>
+    <text x="370" y="28" fill="#f97316" font-size="11">L1 · 3-DOF &amp; GNC</text>
+    <text x="370" y="53" fill="#f1f5f9" font-size="14.5">RK45 Flight + IMU / EO</text>
+    <text x="370" y="76" fill="#8b9da9" font-size="12">DATCOM aero · radar · 18 ms</text>
+
+    <rect x="0" y="114" width="328" height="96" fill="#11181d" stroke="#2dd4bf"/>
+    <text x="18" y="142" fill="#2dd4bf" font-size="11">L2 · 1D REACTING FLOW</text>
+    <text x="18" y="167" fill="#f1f5f9" font-size="14.5">Cantera + CRN + Bartz</text>
+    <text x="18" y="190" fill="#8b9da9" font-size="12">Shocks · LBO · 1D wall heating</text>
+
+    <rect x="352" y="114" width="328" height="96" fill="#11181d" stroke="#273640"/>
+    <text x="370" y="142" fill="#f97316" font-size="11">L3 · PARETO MDO</text>
+    <text x="370" y="167" fill="#f1f5f9" font-size="14.5">LHS Pareto + Gmsh / SU2</text>
+    <text x="370" y="190" fill="#8b9da9" font-size="12">150-pt frontier · CFD export</text>
+  </g>
+</svg>

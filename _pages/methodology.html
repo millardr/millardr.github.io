@@ -1,0 +1,58 @@
+<!--meta
+{
+  "out": "methodology.html",
+  "title": "Research Methodology — Rory Millard",
+  "desc": "How investigations on this site are built: first-principles modelling, real-world calibration anchors, correlated uncertainty, adversarial AI-assisted workflows, and reproducibility.",
+  "active": "methodology",
+  "layout": "note",
+  "maths": false,
+  "crumb": "Methodology",
+  "card_kicker": "Research Methodology",
+  "kicker": "Methodology · How This Work Is Built",
+  "h1": "First-principles modelling, calibration anchors, and keeping simulations honest.",
+  "dek": "Computational experiments are only useful if they can break your favourite hypothesis. Across maritime search, aerospace propulsion, and orbital warfare, every investigation on this site follows the same verification protocol.",
+  "meta": "<span>First-principles physics</span><span>Adversarial red-teaming</span><span>Rory Millard</span>"
+}
+-->
+
+<p class="lead">Building a simulation that confirms an intuition is easy. Building one that survives contact with real-world data—and tells you exactly where your intuition hits a physical wall—takes deliberate adversarial structure.</p>
+
+<p>The investigations on this site span four domains: Bayesian maritime search (<a href="abyssal/index.html">ABYSSAL</a> and the <a href="abyssal/mh370-case-study.html">MH370 raw-data reanalysis</a>), multi-fidelity aerospace propulsion (<a href="propulsion-mdo/index.html">Propulsion &amp; Flight-Vehicle MDO</a>), and space systems (<a href="orbital/index.html">Orbital Warfare</a>). Across all of them, the same five rules govern how models are built, stress-tested, and published.</p>
+
+<h2 id="four-tiers" data-toc="01 · Four epistemic tiers">01 · Separate possibility from deployment</h2>
+
+<p>Speculative engineering and defence analysis routinely blurs four distinct levels of evidence. Every claim on this site is placed explicitly into one of four buckets:</p>
+
+<ul>
+  <li><strong>Physically possible:</strong> Consistent with conservation laws, electromagnetism, thermodynamics, and orbital mechanics.</li>
+  <li><strong>Technically feasible:</strong> Achievable with plausible hardware, mass, power, thermal, and data-rate margins—not just a closed link budget on paper.</li>
+  <li><strong>Economically attractive:</strong> Worth building relative to competing architectures once full lifecycle costs, launch cadence, and correlated tail risks (such as <em>The Kessler Premium</em>) are priced in.</li>
+  <li><strong>Actually deployed:</strong> Supported by independent public evidence—FCC filings, satellite catalogues, government contracts, or open experimental measurements.</li>
+</ul>
+
+<h2 id="calibration" data-toc="02 · Real-world calibration anchors">02 · Anchor every solver to public reality</h2>
+
+<p>Internal consistency tests ("energy is conserved", "probabilities sum to one") are necessary and completely insufficient: a self-consistent bug still passes every unit test it wrote for itself. Before any model extrapolates to a novel regime, it must reproduce an independent public anchor within a tight tolerance:</p>
+
+<ul>
+  <li><strong>Orbital conjunctions:</strong> Before modelling a million-satellite shell, <code>conjunction_storm.py</code> must reproduce SpaceX's semi-annual FCC manoeuvre filings at roughly 6,500 active satellites (output: ~38,000 burns per six months, within 2% of the public 25,000–50,000 midpoint).</li>
+  <li><strong>Spaceborne SAR:</strong> Before sizing a Starshield X-band array, the radar equations must match published ICEYE and Capella stripmap NESZ (−18.8 dB) and spotlight resolution (0.34 m) when fed their public bus specs.</li>
+  <li><strong>Forward-scatter stealth detection:</strong> Before estimating F-35 coastal picket ranges, the Babinet diffraction model must reproduce the 2024 Wuhan University Starlink drone experiment (0.5 m² UAV at 100 m altitude).</li>
+  <li><strong>Maritime search &amp; MH370:</strong> Before updating a posterior map, ABYSSAL's sixteen signal engines are scored against NOAA drifters, MarineCadastre AIS, BlueTopo charted wrecks, Sentinel-1/2 scenes, and the ARA <em>San Juan</em> wreck; the Boeing 777 fuel model is calibrated to within 0.2% of 9M-MRO's own flight-plan burn.</li>
+</ul>
+
+<h2 id="correlated-risk" data-toc="03 · Correlated uncertainty">03 · Never treat correlated failures as independent</h2>
+
+<p>A recurring theme across this website is the danger of independence assumptions in complex physical systems. In <a href="notes/the-fifth-miss.html">The Fifth Miss</a> and ABYSSAL, five retellings of one sighting are not five witnesses, and repeated passes of a failing sonar over the same escarpment do not multiply confidence. In <a href="orbital/02-where-space-breaks.html">A Million Satellites, One Point of Failure</a>, one million individually replaceable compute satellites are not independent server racks: they share a single atmospheric-drag and collision reservoir where solar minimum or a G5 geomagnetic storm correlates losses across an entire shell simultaneously.</p>
+
+<h2 id="ai-workflow" data-toc="04 · Adversarial AI-assisted development">04 · Defeating sycophantic physics in AI-assisted workflows</h2>
+
+<p>Modern coding agents dramatically accelerate computational physics—enabling rapid WebGL2 shaders, multi-state ODE integrators, and 20,000-trial Monte Carlo sweeps. Their biggest failure mode is not syntax errors; it is <strong>sycophantic physics</strong>. Left unchecked, an agent will quietly choose optimistic loss terms, skip a backhaul or interference floor, and write passing unit tests that merely confirm its own assumptions.</p>
+
+<p>To counter that, complex simulation suites here use an explicit <strong>Builder vs. Hostile Reviewer</strong> split. A separate red-team review pass reads the finished code with zero praise and one mandate: find the omitted physical bottleneck that kills the headline number, and write a stress-test that breaks it. In the Orbital Atlas suite, that pass uncovered four load-bearing corrections that reshaped the series: separating heavy catastrophic chunks from light flakes (flipping 550 km supercritical at solar minimum), modelling the raw radar backhaul bottleneck, adding correlated waveform interference floors to passive bistatic imaging, and uncovering the 2.11× turning-latitude caustic at 45°N.</p>
+
+<p><strong>One crucial boundary:</strong> adversarial AI review is <em>not</em> independent scientific validation. A hostile coding agent is useful for catching internal shortcuts, omitted loss terms, and unstated assumptions—much like a sharp colleague reading a draft before submission. Actual scientific validation still requires independent experimental measurements, reproducible code, and external peer review (such as the peer-reviewed GPPS 2026 paper on supersonic nozzle optimisation). Where a study on this site is exploratory computational work rather than peer-reviewed research, it is labelled as such.</p>
+
+<h2 id="reproducibility" data-toc="05 · Open simulations &amp; receipts">05 · Reproducibility and living simulations</h2>
+
+<p>Static plots hide sensitivity. Wherever possible, this site pairs prose with live browser simulations—WebGL2 vertex shaders, real-time Canvas physics, and interactive Bayesian maps—running directly in your browser with zero third-party CDNs or hidden server backends. When a model breaks or hits a physical wall, that failure is published alongside the headline result.</p>

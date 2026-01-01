@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="ss-title ss-desc">
+  <title id="ss-title">Plate I.1: Babinet Forward-Scatter Stealth Geometry and Global Constellation Comparison</title>
+  <desc id="ss-desc">Two-panel astronomical plate showing forward-scatter diffraction off a stealth airframe (+77.6 dBsm) between a 550 km Ku-band satellite and a passive coastal receiver, paired with crossing-trip probabilities for Russia Rassvet (1.6% and 3.7%), Starlink Today (34.1%), China Qianfan/Guowang (41.9%), and Starlink Gen2 (82.7%).</desc>
+  <rect width="960" height="480" fill="#080c15"/>
+  <rect x="14" y="14" width="932" height="452" fill="none" stroke="#c9a55c" stroke-opacity="0.24" stroke-width="1"/>
+  <line x1="470" y1="98" x2="470" y2="424" stroke="#9eb0c9" stroke-opacity="0.2" stroke-width="0.9"/>
+
+  <text x="40" y="48" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.8">PLATE I.1 · FORWARD-SCATTER STEALTH DETECTION (11.7 GHz Ku-BAND)</text>
+  <text x="40" y="74" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="22">Why stealth shaping fails in forward scatter—and whose sky is brightest</text>
+
+  <!-- LEFT PANEL: Babinet Geometry -->
+  <text x="40" y="114" fill="#8eb8e0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">A · FORWARD-SCATTER BASELINE (β → 180°)</text>
+
+  <!-- Satellite at top-left -->
+  <g transform="translate(120, 152)">
+    <rect x="-18" y="-3" width="36" height="6" fill="none" stroke="#8eb8e0" stroke-width="1.2"/>
+    <circle cx="0" cy="0" r="4" fill="#8eb8e0"/>
+    <text x="26" y="4" fill="#efeae0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">LEO Ku-band sat (550 km)</text>
+  </g>
+
+  <!-- Incident beam & Babinet forward shadow lobe -->
+  <line x1="120" y1="156" x2="255" y2="262" stroke="#8eb8e0" stroke-opacity="0.72" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <!-- Narrow forward-scatter diffraction cone -->
+  <polygon points="255,262 342,356 382,334" fill="#c9a55c" fill-opacity="0.22"/>
+  <line x1="255" y1="262" x2="362" y2="346" stroke="#e3c57b" stroke-width="1.8"/>
+
+  <!-- Deflected monostatic bounce (tiny) -->
+  <line x1="255" y1="262" x2="180" y2="292" stroke="#d47164" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="58" y="302" fill="#d47164" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">Monostatic RCS ≈ −30 dBsm</text>
+  <text x="58" y="316" fill="#8492a8" font-family="Inter, sans-serif" font-size="11">(deflected by shaping &amp; RAM)</text>
+
+  <!-- Stealth aircraft silhouette at (255, 262) -->
+  <polygon points="255,250 274,264 255,269 236,264" fill="#efeae0"/>
+  <text x="278" y="256" fill="#f0d998" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">Babinet peak: +77.6 dBsm</text>
+  <text x="278" y="272" fill="#b8c4d4" font-family="Inter, sans-serif" font-size="11">σ_FS = 4πA² / λ² (55 m² planform)</text>
+
+  <!-- Coastline & passive receiver at bottom-right of left panel -->
+  <path d="M 48 378 Q 220 368 438 380" fill="none" stroke="#9eb0c9" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="362" cy="348" r="5" fill="#c9a55c"/>
+  <circle cx="362" cy="348" r="11" fill="none" stroke="#c9a55c" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="240" y="402" fill="#efeae0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">PASSIVE COASTAL RX (0 W TX)</text>
+  <text x="240" y="418" fill="#8492a8" font-family="Inter, sans-serif" font-size="11">R_max ~ 32 km @ 40 dB DPI cancel</text>
+
+  <!-- RIGHT PANEL: Constellation Comparison (exact isr_audit.py numbers) -->
+  <text x="500" y="114" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">B · SINGLE-CROSSING TRIP PROBABILITY (300 km COAST, $3.15M)</text>
+  <text x="500" y="132" fill="#8492a8" font-family="Inter, sans-serif" font-size="11.5">21 passive receivers @ 15 km spacing · 45°N caustic (2.11×) · 12 km altitude</text>
+
+  <!-- Bars: max width 340px = 100% -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <!-- Rassvet 383: 1.6% -->
+    <text x="500" y="172" fill="#b8c4d4" font-size="11.5">Russia Rassvet (383 initial)</text>
+    <rect x="500" y="180" width="340" height="14" fill="#121a2d"/>
+    <rect x="500" y="180" width="5.5" height="14" fill="#7c8ba1"/>
+    <text x="852" y="191" fill="#8492a8" font-size="11.5">1.6%</text>
+
+    <!-- Rassvet 900: 3.7% -->
+    <text x="500" y="226" fill="#b8c4d4" font-size="11.5">Russia Rassvet (~900 full)</text>
+    <rect x="500" y="234" width="340" height="14" fill="#121a2d"/>
+    <rect x="500" y="234" width="12.6" height="14" fill="#7c8ba1"/>
+    <text x="852" y="245" fill="#8492a8" font-size="11.5">3.7%</text>
+
+    <!-- Starlink Today 10k: 34.1% -->
+    <text x="500" y="280" fill="#efeae0" font-size="11.5">Starlink Today (~10,000)</text>
+    <rect x="500" y="288" width="340" height="14" fill="#121a2d"/>
+    <rect x="500" y="288" width="115.9" height="14" fill="#8eb8e0"/>
+    <text x="852" y="299" fill="#a8cce8" font-size="11.5" font-weight="600">34.1%</text>
+
+    <!-- China Qianfan / Guowang 13k: 41.9% -->
+    <text x="500" y="334" fill="#efeae0" font-size="11.5">China Qianfan / Guowang (~13,000)</text>
+    <rect x="500" y="342" width="340" height="14" fill="#121a2d"/>
+    <rect x="500" y="342" width="142.5" height="14" fill="#d49653"/>
+    <text x="852" y="353" fill="#e6b174" font-size="11.5" font-weight="600">41.9%</text>
+
+    <!-- Starlink Gen2 42k: 82.7% -->
+    <text x="500" y="388" fill="#f0d998" font-size="11.5" font-weight="600">Starlink Gen2 (~42,000)</text>
+    <rect x="500" y="396" width="340" height="14" fill="#121a2d"/>
+    <rect x="500" y="396" width="281.2" height="14" fill="#c9a55c"/>
+    <text x="852" y="407" fill="#f0d998" font-size="11.5" font-weight="600">82.7%</text>
+  </g>
+
+  <text x="40" y="452" fill="#7c8da6" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">SOURCE: KESSLER_SIM/ISR_AUDIT.PY · CALIBRATED TO WUHAN UNIVERSITY 2024 STARLINK FORWARD-SCATTER EXPERIMENT</text>
+</svg>

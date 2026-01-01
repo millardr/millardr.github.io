@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" class="site">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Research Methodology — Rory Millard</title>
+  <meta name="description" content="How investigations on this site are built: first-principles modelling, real-world calibration anchors, correlated uncertainty, adversarial AI-assisted workflows, and reproducibility.">
+  <link rel="canonical" href="https://millardr.github.io/methodology.html">
+  <meta name="author" content="Rory Millard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:site_name" content="Rory Millard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://millardr.github.io/methodology.html">
+  <meta property="og:title" content="Research Methodology — Rory Millard">
+  <meta property="og:description" content="How investigations on this site are built: first-principles modelling, real-world calibration anchors, correlated uncertainty, adversarial AI-assisted workflows, and reproducibility.">
+  <meta property="og:image" content="https://millardr.github.io/assets/cards/methodology.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="First-principles modelling, calibration anchors, and keeping simulations honest.: Rory Millard">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Methodology — Rory Millard">
+  <meta name="twitter:description" content="How investigations on this site are built: first-principles modelling, real-world calibration anchors, correlated uncertainty, adversarial AI-assisted workflows, and reproducibility.">
+  <meta name="twitter:image" content="https://millardr.github.io/assets/cards/methodology.jpg">
+  <meta name="twitter:image:alt" content="First-principles modelling, calibration anchors, and keeping simulations honest.: Rory Millard">
+  <link rel="alternate" type="application/rss+xml" title="Rory Millard — writing" href="https://millardr.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://millardr.github.io/methodology.html#webpage","url":"https://millardr.github.io/methodology.html","name":"Research Methodology — Rory Millard","description":"How investigations on this site are built: first-principles modelling, real-world calibration anchors, correlated uncertainty, adversarial AI-assisted workflows, and reproducibility.","isPartOf":{"@id":"https://millardr.github.io/#website"},"author":{"@id":"https://millardr.github.io/#person"},"datePublished":"2026-12-14","dateModified":"2026-12-15","primaryImageOfPage":"https://millardr.github.io/assets/cards/methodology.jpg","breadcrumb":{"@id":"https://millardr.github.io/methodology.html#breadcrumb"},"inLanguage":"en-GB"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rory Millard","item":"https://millardr.github.io/"},{"@type":"ListItem","position":2,"name":"Methodology"}],"@id":"https://millardr.github.io/methodology.html#breadcrumb"}]}</script>
+  <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/rm.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme-main');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="preload" href="assets/fonts/inter-normal-latin-6ab57b19.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-normal-latin-f24c3215.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italic-latin-97c9a2c1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  
+  <link rel="stylesheet" href="assets/series.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/research-map.css">
+  <script defer src="assets/series.js"></script>
+  <script defer src="assets/research-map.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <header class="topbar">
+    <div class="in">
+      <a class="brand" href="index.html">Rory Millard</a>
+      <span class="crumb">Methodology</span>
+      <nav aria-label="Main navigation" id="site-nav"><a href="projects.html">Work</a><a href="writing.html">Writing</a><a href="methodology.html" aria-current="page">Methodology</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+      <button class="map-btn" type="button" data-open-map aria-label="Open interactive research map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="7" cy="7" r="2.2"/><path d="M8 16.5 16 7.5M9 7.5 16 16.5M8.2 18h7.6"/></svg>Map<span class="kbd">⌘K</span></button>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="mast">
+    <div class="in">
+      <div class="label">Methodology · How This Work Is Built</div>
+      <h1>First-principles modelling, calibration anchors, and keeping simulations honest.</h1>
+      <p class="dek">Computational experiments are only useful if they can break your favourite hypothesis. Across maritime search, aerospace propulsion, and orbital warfare, every investigation on this site follows the same verification protocol.</p>
+      <div class="meta"><span>First-principles physics</span><span>Adversarial red-teaming</span><span>Rory Millard</span></div>
+      
+    </div>
+  </section>
+  <main class="page" id="main">
+    <div class="article-grid">
+      <aside class="toc" aria-label="On this page"></aside>
+      <article class="prose">
+<p class="lead">Building a simulation that confirms an intuition is easy. Building one that survives contact with real-world data—and tells you exactly where your intuition hits a physical wall—takes deliberate adversarial structure.</p>
+
+<p>The investigations on this site span four domains: Bayesian maritime search (<a href="abyssal/index.html">ABYSSAL</a> and the <a href="abyssal/mh370-case-study.html">MH370 raw-data reanalysis</a>), multi-fidelity aerospace propulsion (<a href="propulsion-mdo/index.html">Propulsion &amp; Flight-Vehicle MDO</a>), and space systems (<a href="orbital/index.html">Orbital Warfare</a>). Across all of them, the same five rules govern how models are built, stress-tested, and published.</p>
+
+<h2 id="four-tiers" data-toc="01 · Four epistemic tiers">01 · Separate possibility from deployment</h2>
+
+<p>Speculative engineering and defence analysis routinely blurs four distinct levels of evidence. Every claim on this site is placed explicitly into one of four buckets:</p>
+
+<ul>
+  <li><strong>Physically possible:</strong> Consistent with conservation laws, electromagnetism, thermodynamics, and orbital mechanics.</li>
+  <li><strong>Technically feasible:</strong> Achievable with plausible hardware, mass, power, thermal, and data-rate margins—not just a closed link budget on paper.</li>
+  <li><strong>Economically attractive:</strong> Worth building relative to competing architectures once full lifecycle costs, launch cadence, and correlated tail risks (such as <em>The Kessler Premium</em>) are priced in.</li>
+  <li><strong>Actually deployed:</strong> Supported by independent public evidence—FCC filings, satellite catalogues, government contracts, or open experimental measurements.</li>
+</ul>
+
+<h2 id="calibration" data-toc="02 · Real-world calibration anchors">02 · Anchor every solver to public reality</h2>
+
+<p>Internal consistency tests ("energy is conserved", "probabilities sum to one") are necessary and completely insufficient: a self-consistent bug still passes every unit test it wrote for itself. Before any model extrapolates to a novel regime, it must reproduce an independent public anchor within a tight tolerance:</p>
+
+<ul>
+  <li><strong>Orbital conjunctions:</strong> Before modelling a million-satellite shell, <code>conjunction_storm.py</code> must reproduce SpaceX's semi-annual FCC manoeuvre filings at roughly 6,500 active satellites (output: ~38,000 burns per six months, within 2% of the public 25,000–50,000 midpoint).</li>
+  <li><strong>Spaceborne SAR:</strong> Before sizing a Starshield X-band array, the radar equations must match published ICEYE and Capella stripmap NESZ (−18.8 dB) and spotlight resolution (0.34 m) when fed their public bus specs.</li>
+  <li><strong>Forward-scatter stealth detection:</strong> Before estimating F-35 coastal picket ranges, the Babinet diffraction model must reproduce the 2024 Wuhan University Starlink drone experiment (0.5 m² UAV at 100 m altitude).</li>
+  <li><strong>Maritime search &amp; MH370:</strong> Before updating a posterior map, ABYSSAL's sixteen signal engines are scored against NOAA drifters, MarineCadastre AIS, BlueTopo charted wrecks, Sentinel-1/2 scenes, and the ARA <em>San Juan</em> wreck; the Boeing 777 fuel model is calibrated to within 0.2% of 9M-MRO's own flight-plan burn.</li>
+</ul>
+
+<h2 id="correlated-risk" data-toc="03 · Correlated uncertainty">03 · Never treat correlated failures as independent</h2>
+
+<p>A recurring theme across this website is the danger of independence assumptions in complex physical systems. In <a href="notes/the-fifth-miss.html">The Fifth Miss</a> and ABYSSAL, five retellings of one sighting are not five witnesses, and repeated passes of a failing sonar over the same escarpment do not multiply confidence. In <a href="orbital/02-where-space-breaks.html">A Million Satellites, One Point of Failure</a>, one million individually replaceable compute satellites are not independent server racks: they share a single atmospheric-drag and collision reservoir where solar minimum or a G5 geomagnetic storm correlates losses across an entire shell simultaneously.</p>
+
+<h2 id="ai-workflow" data-toc="04 · Adversarial AI-assisted development">04 · Defeating sycophantic physics in AI-assisted workflows</h2>
+
+<p>Modern coding agents dramatically accelerate computational physics—enabling rapid WebGL2 shaders, multi-state ODE integrators, and 20,000-trial Monte Carlo sweeps. Their biggest failure mode is not syntax errors; it is <strong>sycophantic physics</strong>. Left unchecked, an agent will quietly choose optimistic loss terms, skip a backhaul or interference floor, and write passing unit tests that merely confirm its own assumptions.</p>
+
+<p>To counter that, complex simulation suites here use an explicit <strong>Builder vs. Hostile Reviewer</strong> split. A separate red-team review pass reads the finished code with zero praise and one mandate: find the omitted physical bottleneck that kills the headline number, and write a stress-test that breaks it. In the Orbital Atlas suite, that pass uncovered four load-bearing corrections that reshaped the series: separating heavy catastrophic chunks from light flakes (flipping 550 km supercritical at solar minimum), modelling the raw radar backhaul bottleneck, adding correlated waveform interference floors to passive bistatic imaging, and uncovering the 2.11× turning-latitude caustic at 45°N.</p>
+
+<p><strong>One crucial boundary:</strong> adversarial AI review is <em>not</em> independent scientific validation. A hostile coding agent is useful for catching internal shortcuts, omitted loss terms, and unstated assumptions—much like a sharp colleague reading a draft before submission. Actual scientific validation still requires independent experimental measurements, reproducible code, and external peer review (such as the peer-reviewed GPPS 2026 paper on supersonic nozzle optimisation). Where a study on this site is exploratory computational work rather than peer-reviewed research, it is labelled as such.</p>
+
+<h2 id="reproducibility" data-toc="05 · Open simulations &amp; receipts">05 · Reproducibility and living simulations</h2>
+
+<p>Static plots hide sensitivity. Wherever possible, this site pairs prose with live browser simulations—WebGL2 vertex shaders, real-time Canvas physics, and interactive Bayesian maps—running directly in your browser with zero third-party CDNs or hidden server backends. When a model breaks or hits a physical wall, that failure is published alongside the headline result.</p>
+
+      </article>
+      <div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="in">
+      <div>
+        <b>Rory Millard</b>
+        <span>MEng Engineering Science, University of Oxford · AI, robotics, aerospace, quantum sensing.</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="projects.html">Work</a>
+        <a href="nozzle-optimisation/index.html">GPPS Paper</a>
+        <a href="orbital/index.html">Orbital</a>
+        <a href="abyssal/index.html">ABYSSAL</a>
+        <a href="writing.html">Writing</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+        <a href="mailto:j7yma3egrrm9nxaa.16ls4@aleeas.com">Email</a>
+        <a href="https://www.linkedin.com/in/rorymillard1/" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

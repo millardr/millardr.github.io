@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 // Live Kill-Web Theatre Map</title>
+  <style>
+    :root {
+      --bg: #04070d;
+      --land: #0a1320;
+      --coast: #1e3a5f;
+      --panel: rgba(6, 11, 20, 0.84);
+      --border: rgba(56, 189, 248, 0.22);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --crimson: #ef4444;
+      --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+    }
+
+    canvas#theatre {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+    }
+
+    .title-badge {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 10;
+      padding: 10px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cyan);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .title-badge .kicker {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      color: #f8fafc;
+      line-height: 1.2;
+    }
+
+    .title-badge .sub {
+      margin-top: 4px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: #94a3b8;
+      font-family: var(--sans);
+    }
+
+    .telemetry-hud {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 10;
+      min-width: 288px;
+      padding: 11px 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    .hud-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 7px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid rgba(30, 58, 95, 0.65);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--cyan);
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    .hud-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5px 16px;
+      font-size: 11px;
+      line-height: 1.35;
+      align-items: baseline;
+    }
+
+    .hud-label {
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      font-size: 10px;
+    }
+
+    .hud-val {
+      text-align: right;
+      font-weight: 600;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hud-val.cyan { color: var(--cyan); }
+    .hud-val.emerald { color: var(--emerald); }
+    .hud-val.amber { color: var(--amber); }
+    .hud-val.crimson { color: #fb7185; }
+
+    .controls-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 20px;
+      z-index: 10;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      max-width: calc(100vw - 40px);
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .ctrl-label {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid rgba(30, 58, 95, 0.85);
+      background: rgba(10, 19, 32, 0.75);
+      color: #94a3b8;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      letter-spacing: 0.03em;
+    }
+
+    .pill:hover {
+      color: #e2e8f0;
+      border-color: rgba(56, 189, 248, 0.5);
+    }
+
+    .pill.active {
+      color: #04070d;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.28);
+    }
+
+    .pill.active.amber-mode {
+      background: var(--amber);
+      border-color: var(--amber);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .pill.active.emerald-mode {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.28);
+    }
+
+    .micro-legend {
+      position: fixed;
+      bottom: 88px;
+      left: 20px;
+      z-index: 10;
+      padding: 6px 11px;
+      background: rgba(6, 11, 20, 0.78);
+      border: 1px solid rgba(30, 58, 95, 0.72);
+      backdrop-filter: blur(8px);
+      font-size: 10px;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .leg-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .swatch {
+      width: 8px;
+      height: 8px;
+      display: inline-block;
+    }
+    .swatch.sar { background: rgba(34, 211, 238, 0.85); border: 1px solid #67e8f9; }
+    .swatch.oisl { background: var(--emerald); border-radius: 50%; }
+    .swatch.cone { background: rgba(245, 158, 11, 0.45); border: 1px solid var(--amber); }
+    .swatch.hit { background: var(--crimson); border-radius: 50%; }
+
+    @media (max-width: 1220px) {
+      .micro-legend { display: none; }
+      .telemetry-hud { min-width: 240px; }
+    }
+    body.embed .title-badge { display: none; }
+    body.embed .telemetry-hud { top: 12px; right: 12px; }
+    body.embed .controls-dock { bottom: 12px; left: 12px; }
+    body.embed .micro-legend { bottom: 82px; left: 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="theatre"></canvas>
+
+  <div class="title-badge">
+    <div class="kicker">03 // LIVE KILL-WEB THEATRE MAP</div>
+    <div class="sub">Space-Based SAR + OISL Crosslinks vs Coastal Stealth Picket</div>
+  </div>
+
+  <div class="telemetry-hud">
+    <div class="hud-header">
+      <span><span class="live-dot"></span>ORBITAL THEATRE TELEMETRY</span>
+      <span id="hud-sim-clock">60x RT</span>
+    </div>
+    <div class="hud-grid">
+      <div class="hud-label">THEATRE</div>
+      <div class="hud-val cyan" id="hud-theatre">Western Pacific</div>
+
+      <div class="hud-label">IN-VIEW SATS</div>
+      <div class="hud-val" id="hud-inview">0</div>
+
+      <div class="hud-label">MEAN REVISIT</div>
+      <div class="hud-val emerald" id="hud-revisit">4.8 min</div>
+
+      <div class="hud-label">OISL HOPS</div>
+      <div class="hud-val emerald" id="hud-oisl">0 relays</div>
+
+      <div class="hud-label">STEALTH CROSSINGS</div>
+      <div class="hud-val amber" id="hud-crossings">0 (+77.6 dBsm)</div>
+
+      <div class="hud-label">FENCE COST</div>
+      <div class="hud-val" id="hud-fence">$3.15M (21 @ 15 km)</div>
+    </div>
+  </div>
+
+  <div class="controls-dock">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Theatre</div>
+      <div class="pill-row" id="ctrl-theatre">
+        <button class="pill active" data-theatre="westpac">Western Pacific</button>
+        <button class="pill" data-theatre="blacksea">Black Sea / Baltic</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">Starshield / Starlink Fleet Scale</div>
+      <div class="pill-row" id="ctrl-fleet">
+        <button class="pill" data-fleet="100">100</button>
+        <button class="pill" data-fleet="500">500</button>
+        <button class="pill active" data-fleet="1500">1,500</button>
+        <button class="pill" data-fleet="3000">3,000</button>
+      </div>
+    </div>
+
+    <div class="ctrl-group">
+      <div class="ctrl-label">Overlay Mode</div>
+      <div class="pill-row" id="ctrl-overlay">
+        <button class="pill" data-overlay="killweb">Kill-Web (SAR + OISL)</button>
+        <button class="pill" data-overlay="stealth">Stealth Fence</button>
+        <button class="pill active" data-overlay="both">Both</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="micro-legend">
+    <span class="leg-item"><span class="swatch sar"></span>18.5 km X-SAR Swath</span>
+    <span class="leg-item"><span class="swatch oisl"></span>100 Gbps OISL Relay</span>
+    <span class="leg-item"><span class="swatch cone"></span>30 km Ku FS Cone (40 dB DPI)</span>
+    <span class="leg-item"><span class="swatch hit"></span>Babinet +77.6 dBsm</span>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // =========================================================================
+    // PHYSICAL CONSTANTS & ORBITAL PARAMETERS
+    // =========================================================================
+    const DEG2RAD = Math.PI / 180;
+    const RAD2DEG = 180 / Math.PI;
+    const R_EARTH_KM = 6371.0;
+    const ALT_LEO_KM = 550.0;
+    const ALT_SSO_KM = 525.0;
+    const MU_EARTH = 398600.4418; // km^3 / s^2
+    const OMEGA_EARTH = 7.2921159e-5; // rad / s
+    const INC_53_RAD = 53.0 * DEG2RAD;
+    const INC_SSO_RAD = 97.6 * DEG2RAD;
+
+    const R_ORB_53 = R_EARTH_KM + ALT_LEO_KM;
+    const R_ORB_SSO = R_EARTH_KM + ALT_SSO_KM;
+    const MEAN_MOTION_53 = Math.sqrt(MU_EARTH / (R_ORB_53 * R_ORB_53 * R_ORB_53));
+    const MEAN_MOTION_SSO = Math.sqrt(MU_EARTH / (R_ORB_SSO * R_ORB_SSO * R_ORB_SSO));
+
+    // Horizon & operational elevation masks for 550 km orbit
+    const COS_HORIZON_MASK = Math.cos(Math.acos(R_EARTH_KM / R_ORB_53) * 0.68); // ~15.6 deg central arc (~10 deg elev)
+    const COS_DRAW_MASK = Math.cos(24.0 * DEG2RAD); // draw outer corridor satellites for off-map OISL hops
+
+    // SAR side-looking incidence bounds (20 deg - 55 deg ground incidence)
+    const INC_MIN_DEG = 20.0;
+    const INC_MAX_DEG = 55.0;
+    const PSI_SAR_MIN = (INC_MIN_DEG * DEG2RAD) - Math.asin((R_EARTH_KM / R_ORB_53) * Math.sin(INC_MIN_DEG * DEG2RAD));
+    const PSI_SAR_MAX = (INC_MAX_DEG * DEG2RAD) - Math.asin((R_EARTH_KM / R_ORB_53) * Math.sin(INC_MAX_DEG * DEG2RAD));
+
+    // Time acceleration: 60x real-time (1 real sec = 1 sim min)
+    const SIM_SPEED = 60.0;
+
+    // =========================================================================
+    // EMBEDDED HIGH-PRECISION GEOGRAPHIC SHORELINE POLYGONS [lon, lat]
+    // =========================================================================
+    const WESTPAC_LAND = [
+      // Mainland East Asia (Indochina -> South/East China -> Bohai -> Korea -> Primorye)
+      [
+        [105.0, 10.0], [107.0, 20.9], [108.5, 21.5], [109.7, 21.3], [110.3, 20.2],
+        [110.5, 21.2], [112.0, 21.6], [113.5, 22.1], [114.3, 22.25], [115.3, 22.7],
+        [116.7, 23.3], [117.6, 23.7], [118.1, 24.45], [118.8, 24.85], [119.5, 25.55],
+        [119.95, 26.25], [120.3, 26.95], [120.75, 27.85], [121.45, 28.65], [121.95, 29.85],
+        [120.8, 30.35], [121.9, 30.9], [121.95, 31.4], [121.3, 32.2], [120.75, 33.4],
+        [120.25, 34.4], [119.35, 35.05], [120.3, 36.0], [121.6, 36.8], [122.7, 37.4],
+        [121.3, 37.55], [120.0, 37.4], [119.1, 37.25], [118.4, 38.1], [117.75, 38.95],
+        [119.4, 39.85], [121.0, 40.8], [122.2, 40.65], [121.9, 39.4], [121.15, 38.8],
+        [122.5, 39.2], [124.25, 39.85], [125.4, 39.5], [125.15, 38.7], [124.75, 37.9],
+        [126.55, 37.45], [126.6, 36.55], [126.45, 35.3], [126.3, 34.5], [127.6, 34.8],
+        [129.1, 35.1], [129.55, 36.05], [129.1, 37.5], [128.3, 38.6], [127.45, 39.2],
+        [129.1, 40.3], [130.65, 42.3], [132.0, 43.0], [135.5, 44.5], [138.0, 47.0],
+        [100.0, 47.0], [100.0, 10.0]
+      ],
+      // Taiwan
+      [
+        [121.52, 25.27], [121.98, 25.02], [121.86, 24.48], [121.64, 23.95],
+        [121.48, 23.25], [121.18, 22.74], [120.89, 21.93], [120.68, 22.02],
+        [120.42, 22.48], [120.12, 23.02], [120.14, 23.68], [120.38, 24.25],
+        [120.72, 24.78], [121.12, 25.12]
+      ],
+      // Hainan Island
+      [
+        [108.65, 19.35], [109.25, 19.85], [110.25, 20.08], [111.02, 19.72],
+        [110.65, 18.88], [109.75, 18.22], [108.85, 18.48]
+      ],
+      // Luzon (Northern Philippines)
+      [
+        [120.62, 18.55], [122.15, 18.45], [122.45, 17.15], [122.15, 16.0],
+        [121.62, 15.1], [122.65, 14.25], [123.95, 13.85], [124.12, 12.85],
+        [123.35, 12.65], [122.45, 13.5], [121.25, 13.75], [120.65, 14.05],
+        [120.22, 14.72], [119.82, 15.55], [119.95, 16.45], [120.38, 17.55]
+      ],
+      // Mindoro
+      [[120.35, 13.45], [121.35, 13.3], [121.48, 12.28], [120.78, 12.22], [120.28, 12.95]],
+      // Palawan (northern tip)
+      [[119.2, 11.4], [119.7, 11.1], [118.9, 9.7], [118.4, 9.95]],
+      // Batanes / Babuyan islands
+      [[121.45, 19.55], [122.05, 19.52], [121.85, 19.22]],
+      [[121.82, 20.48], [122.02, 20.46], [121.95, 20.3]],
+      // Okinawa
+      [[127.66, 26.08], [128.05, 26.45], [128.32, 26.86], [128.12, 26.75], [127.78, 26.28]],
+      // Amami-Oshima
+      [[129.22, 28.15], [129.68, 28.48], [129.52, 28.12], [129.25, 28.05]],
+      // Miyako-jima & Ishigaki
+      [[125.18, 24.78], [125.45, 24.85], [125.35, 24.68]],
+      [[124.08, 24.36], [124.34, 24.52], [124.22, 24.32]],
+      [[122.94, 24.46], [123.06, 24.47], [123.0, 24.42]],
+      // Yakushima & Tanegashima
+      [[130.42, 30.42], [130.68, 30.38], [130.52, 30.22]],
+      [[130.92, 30.82], [131.08, 30.65], [130.92, 30.35]],
+      // Kyushu
+      [
+        [130.15, 33.92], [131.15, 33.78], [131.72, 33.42], [131.85, 32.85],
+        [131.48, 31.85], [131.02, 31.22], [130.52, 31.15], [130.18, 31.85],
+        [129.75, 32.75], [129.58, 33.42]
+      ],
+      // Shikoku
+      [[132.15, 33.35], [133.25, 33.95], [134.72, 33.85], [134.18, 33.22], [132.98, 32.75], [132.35, 32.95]],
+      // Western Honshu
+      [
+        [130.88, 33.98], [131.75, 34.75], [133.2, 35.55], [135.2, 35.75],
+        [136.5, 37.0], [139.0, 39.0], [139.0, 34.5], [135.4, 34.4],
+        [134.2, 34.65], [132.4, 34.25], [131.2, 33.92]
+      ],
+      // Jeju Island
+      [[126.18, 33.35], [126.55, 33.52], [126.92, 33.42], [126.62, 33.22], [126.22, 33.24]]
+    ];
+
+    const BLACKSEA_LAND = [
+      // Mainland Europe + Balkans + Northern Black Sea + Crimea + Azov + Caucasus + Baltics + Poland
+      [
+        [6.0, 37.0], [14.0, 40.5], [19.5, 40.8], [20.5, 38.5], [22.8, 37.5],
+        [24.0, 38.2], [23.8, 39.8], [25.6, 40.8], [26.25, 40.2], [27.0, 40.65],
+        [28.1, 41.02], [29.02, 41.22], [28.05, 41.88], [27.55, 42.48], [27.95, 43.22],
+        [28.65, 44.18], [29.68, 45.22], [30.45, 46.12], [30.78, 46.52], [31.98, 46.62],
+        [33.15, 46.02], [32.48, 45.36], [33.52, 44.58], [34.22, 44.48], [35.42, 45.02],
+        [36.42, 45.32], [35.45, 45.65], [34.95, 46.12], [35.35, 46.62], [36.8, 46.85],
+        [37.65, 47.08], [38.95, 47.22], [38.22, 46.68], [37.45, 45.85], [36.68, 45.25],
+        [37.78, 44.68], [39.05, 44.08], [39.78, 43.52], [41.12, 42.92], [41.65, 41.62],
+        [45.5, 41.2], [54.0, 41.2], [54.0, 66.0], [29.5, 60.5], [30.25, 59.95],
+        [28.15, 59.42], [24.75, 59.45], [23.52, 58.92], [24.22, 57.05], [22.58, 57.76],
+        [21.02, 56.52], [21.12, 55.72], [20.05, 54.92], [19.88, 54.62], [18.65, 54.38],
+        [18.82, 54.62], [16.95, 54.52], [14.48, 53.92], [12.15, 54.18], [10.18, 54.38],
+        [9.45, 55.25], [8.12, 55.85], [8.15, 57.05], [6.0, 53.5]
+      ],
+      // Anatolia (Turkey) south of Black Sea & Marmara
+      [
+        [26.18, 40.02], [27.35, 40.42], [29.15, 41.2], [30.75, 41.18], [32.35, 41.65],
+        [35.15, 42.02], [36.32, 41.32], [38.25, 40.98], [39.75, 41.02], [41.65, 41.58],
+        [45.5, 41.22], [45.5, 35.0], [26.8, 35.5], [26.3, 38.45]
+      ],
+      // Scandinavia (Sweden / Finland / Norway)
+      [
+        [8.0, 58.0], [11.2, 58.9], [12.7, 56.2], [13.0, 55.38], [14.32, 55.42],
+        [15.85, 56.15], [16.55, 56.75], [18.25, 59.25], [17.85, 60.55], [17.5, 62.6],
+        [20.2, 63.8], [22.2, 65.5], [24.8, 65.7], [21.3, 62.9], [21.4, 60.5],
+        [24.9, 60.15], [28.4, 60.55], [29.5, 60.6], [30.5, 67.5], [8.0, 67.5]
+      ],
+      // Gotland
+      [[18.15, 56.95], [18.85, 57.42], [19.12, 57.92], [18.55, 57.82], [18.12, 57.32]],
+      // Oland
+      [[16.38, 56.22], [16.65, 56.72], [17.08, 57.35], [16.82, 57.28], [16.35, 56.55]],
+      // Saaremaa
+      [[21.85, 58.38], [22.75, 58.62], [23.12, 58.42], [22.25, 58.18]],
+      // Bornholm
+      [[14.72, 55.28], [15.14, 55.14], [15.02, 54.99], [14.72, 55.08]],
+      // Zealand (Denmark)
+      [[11.15, 55.68], [12.58, 56.05], [12.62, 55.52], [11.85, 54.98], [11.12, 55.28]]
+    ];
+
+    // =========================================================================
+    // THEATRE CONFIGURATIONS
+    // =========================================================================
+    const THEATRES = {
+      westpac: {
+        id: 'westpac',
+        name: 'Western Pacific',
+        centerLon: 122.0,
+        centerLat: 25.0,
+        scaleFactor: 2.38,
+        yBias: 0.0,
+        land: WESTPAC_LAND,
+        oislGateway: { lon: 144.8, lat: 13.5, label: 'GUAM / PACOM GW' },
+        geoLabels: [
+          { text: 'TAIWAN STRAIT', lon: 119.7, lat: 24.1 },
+          { text: 'EAST CHINA SEA', lon: 125.4, lat: 29.2 },
+          { text: 'SOUTH CHINA SEA', lon: 115.2, lat: 18.8 },
+          { text: 'MIYAKO STRAIT', lon: 126.3, lat: 25.4 },
+          { text: 'LUZON STRAIT', lon: 121.6, lat: 20.2 },
+          { text: 'OKINAWA', lon: 128.8, lat: 26.6 },
+          { text: 'FUJIAN COAST', lon: 117.7, lat: 26.2 }
+        ],
+        targets: [
+          {
+            id: 'CSG-76',
+            label: 'CARRIER STRIKE GROUP',
+            kind: 'csg',
+            speedDegPerSec: 0.00013, // ~28 knots in sim time
+            waypoints: [
+              [125.4, 21.8], [126.6, 23.2], [125.8, 24.4], [124.2, 23.0], [124.8, 21.4]
+            ]
+          },
+          {
+            id: 'TEL-04',
+            label: 'MOBILE MISSILE TEL',
+            kind: 'tel',
+            speedDegPerSec: 0.00014, // ~55 km/h road-mobile
+            waypoints: [
+              [117.5, 24.3], [118.2, 25.2], [118.9, 26.1], [119.5, 27.1], [118.5, 26.3], [117.6, 25.1]
+            ]
+          }
+        ],
+        // 21 passive Ku-band receiver nodes @ 15 km spacing hugging Fujian coastline (~300 km)
+        picketPolyline: [[117.70, 23.80], [118.10, 24.45], [118.80, 24.85], [119.50, 25.55], [119.95, 26.25]],
+        picketCount: 21,
+        stealthPath: [
+          [119.55, 24.48], [118.45, 24.52], [119.15, 25.15], [120.45, 25.25], [119.85, 24.15], [118.80, 24.18]
+        ]
+      },
+      blacksea: {
+        id: 'blacksea',
+        name: 'Black Sea / Baltic',
+        centerLon: 33.0,
+        centerLat: 45.0,
+        scaleFactor: 2.08,
+        yBias: 0.14, // keeps Crimea/Black Sea centered while framing Kaliningrad/Baltic clearly
+        land: BLACKSEA_LAND,
+        oislGateway: { lon: 7.6, lat: 49.4, label: 'RAMSTEIN / NATO GW' },
+        geoLabels: [
+          { text: 'BLACK SEA', lon: 34.0, lat: 43.1 },
+          { text: 'CRIMEA', lon: 34.1, lat: 45.25 },
+          { text: 'SEA OF AZOV', lon: 36.8, lat: 46.2 },
+          { text: 'BOSPORUS', lon: 29.1, lat: 40.9 },
+          { text: 'KALININGRAD', lon: 20.5, lat: 54.75 },
+          { text: 'BALTIC SEA', lon: 19.2, lat: 56.7 },
+          { text: 'SUWALKI CORRIDOR', lon: 23.1, lat: 54.0 }
+        ],
+        targets: [
+          {
+            id: 'SAG-02',
+            label: 'SURFACE ACTION GROUP',
+            kind: 'csg',
+            speedDegPerSec: 0.00014,
+            waypoints: [
+              [31.4, 43.3], [33.8, 43.1], [36.2, 43.3], [35.0, 43.9], [32.2, 43.8]
+            ]
+          },
+          {
+            id: 'TEL-09',
+            label: 'MOBILE MISSILE TEL',
+            kind: 'tel',
+            speedDegPerSec: 0.00016,
+            waypoints: [
+              [33.4, 45.8], [34.6, 45.6], [35.4, 45.1], [34.0, 45.2], [32.9, 45.4]
+            ]
+          }
+        ],
+        // 21 passive Ku-band receiver nodes @ 15 km spacing along Crimean 45°N coastal caustic (~300 km)
+        picketPolyline: [[32.50, 45.35], [33.52, 44.58], [34.22, 44.48], [35.42, 45.02], [36.32, 45.28]],
+        picketCount: 21,
+        stealthPath: [
+          [33.65, 44.32], [34.48, 44.38], [35.55, 44.82], [34.25, 44.65], [32.65, 45.02], [32.25, 44.30]
+        ]
+      }
+    };
+
+    // =========================================================================
+    // DOM & STATE
+    // =========================================================================
+    const canvas = document.getElementById('theatre');
+    const ctx = canvas.getContext('2d', { alpha: false });
+
+    const ui = {
+      theatre: document.getElementById('hud-theatre'),
+      inview: document.getElementById('hud-inview'),
+      revisit: document.getElementById('hud-revisit'),
+      oisl: document.getElementById('hud-oisl'),
+      crossings: document.getElementById('hud-crossings'),
+      fence: document.getElementById('hud-fence')
+    };
+
+    const state = {
+      theatreKey: 'westpac',
+      fleetSize: 1500,
+      overlay: 'both', // 'killweb' | 'stealth' | 'both'
+      simTime: 1850.0,
+      width: 1280,
+      height: 800,
+      dpr: 1,
+      satellites: [],
+      picketNodes: [],
+      targets: [],
+      stealth: null,
+      oislLinks: [],
+      sarEvents: [],
+      babinetFlashes: [],
+      crossingCount: 0,
+      activeOislHops: 0,
+      inViewCount: 0,
+      lastTimeMs: performance.now()
+    };
+
+    // =========================================================================
+    // ORTHOGRAPHIC PROJECTION & SPHERICAL MATH
+    // =========================================================================
+    function getProjectionParams() {
+      const th = THEATRES[state.theatreKey];
+      const minDim = Math.min(state.width, state.height);
+      const R = minDim * th.scaleFactor;
+      const cx = state.width * 0.5;
+      const cy = state.height * (0.5 + th.yBias);
+      return {
+        R,
+        cx,
+        cy,
+        lon0: th.centerLon * DEG2RAD,
+        lat0: th.centerLat * DEG2RAD,
+        sinLat0: Math.sin(th.centerLat * DEG2RAD),
+        cosLat0: Math.cos(th.centerLat * DEG2RAD)
+      };
+    }
+
+    function projectLonLat(lonDeg, latDeg, p) {
+      const lon = lonDeg * DEG2RAD;
+      const lat = latDeg * DEG2RAD;
+      const dLon = lon - p.lon0;
+      const sinLat = Math.sin(lat);
+      const cosLat = Math.cos(lat);
+      const cosDlon = Math.cos(dLon);
+      const cosC = p.sinLat0 * sinLat + p.cosLat0 * cosLat * cosDlon;
+      const x = p.cx + p.R * cosLat * Math.sin(dLon);
+      const y = p.cy - p.R * (p.cosLat0 * sinLat - p.sinLat0 * cosLat * cosDlon);
+      return { x, y, visible: cosC > 0 };
+    }
+
+    function projectUnitVec(ux, uy, uz, p) {
+      // Convert ECEF unit vector directly to lon/lat then orthographic screen coords
+      const lat = Math.asin(Math.max(-1, Math.min(1, uz)));
+      const lon = Math.atan2(uy, ux);
+      const dLon = lon - p.lon0;
+      const cosLat = Math.cos(lat);
+      const sinLat = Math.sin(lat);
+      const cosDlon = Math.cos(dLon);
+      const cosC = p.sinLat0 * sinLat + p.cosLat0 * cosLat * cosDlon;
+      return {
+        x: p.cx + p.R * cosLat * Math.sin(dLon),
+        y: p.cy - p.R * (p.cosLat0 * sinLat - p.sinLat0 * cosLat * cosDlon),
+        lon,
+        lat,
+        cosC
+      };
+    }
+
+    function lonLatToUnit(lonDeg, latDeg) {
+      const lon = lonDeg * DEG2RAD;
+      const lat = latDeg * DEG2RAD;
+      const cl = Math.cos(lat);
+      return [cl * Math.cos(lon), cl * Math.sin(lon), Math.sin(lat)];
+    }
+
+    function kmPerDegLat() { return 111.195; }
+    function kmPerDegLon(latDeg) { return 111.195 * Math.cos(latDeg * DEG2RAD); }
+
+    // =========================================================================
+    // CONSTELLATION GENERATOR (53° Walker-Delta + 97.6° SSO)
+    // =========================================================================
+    function buildConstellation(N) {
+      const sats = [];
+      // Deterministic PRNG for repeatable, clean orbital plane structure
+      let seed = 133742 + N;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+
+      const nSso = Math.max(8, Math.round(N * 0.14));
+      const n53 = N - nSso;
+
+      // 53 deg inclined planes (Starlink + Starshield prograde)
+      const planes53 = N <= 100 ? 12 : N <= 500 ? 24 : N <= 1500 ? 36 : 48;
+      // Starshield SAR fraction scales fleet capability smoothly from ~18% at 100 to ~55% at 3000
+      const sarProb53 = N <= 100 ? 0.16 : N <= 500 ? 0.24 : N <= 1500 ? 0.36 : 0.62;
+
+      for (let i = 0; i < n53; i++) {
+        const plane = i % planes53;
+        const slot = Math.floor(i / planes53);
+        const perPlane = Math.ceil(n53 / planes53);
+        const raan = (plane / planes53) * Math.PI * 2;
+        const u0 = ((slot + (plane * 0.37)) / perPlane) * Math.PI * 2 + (rand() - 0.5) * 0.04;
+        const isStarshield = (i % 100) / 100 < sarProb53;
+        sats.push({
+          id: i,
+          raan,
+          u0,
+          inc: INC_53_RAD,
+          n: MEAN_MOTION_53,
+          altKm: ALT_LEO_KM,
+          isStarshield,
+          isSso: false,
+          // Live workspace fields updated per frame
+          ux: 0, uy: 0, uz: 0,
+          sx: 0, sy: 0,
+          vx: 0, vy: 0,
+          lon: 0, lat: 0,
+          cosTheater: -1,
+          inView: false,
+          inDrawCorridor: false,
+          lastSarFire: -1e6
+        });
+      }
+
+      // 97.6 deg SSO planes (dedicated Starshield X-SAR polar/sun-sync)
+      const planesSso = N <= 100 ? 4 : N <= 500 ? 8 : 12;
+      for (let i = 0; i < nSso; i++) {
+        const plane = i % planesSso;
+        const slot = Math.floor(i / planesSso);
+        const perPlane = Math.ceil(nSso / planesSso);
+        const raan = (plane / planesSso) * Math.PI * 2 + 0.42;
+        const u0 = ((slot + plane * 0.5) / perPlane) * Math.PI * 2;
+        sats.push({
+          id: n53 + i,
+          raan,
+          u0,
+          inc: INC_SSO_RAD,
+          n: MEAN_MOTION_SSO,
+          altKm: ALT_SSO_KM,
+          isStarshield: true,
+          isSso: true,
+          ux: 0, uy: 0, uz: 0,
+          sx: 0, sy: 0,
+          vx: 0, vy: 0,
+          lon: 0, lat: 0,
+          cosTheater: -1,
+          inView: false,
+          inDrawCorridor: false,
+          lastSarFire: -1e6
+        });
+      }
+
+      state.satellites = sats;
+    }
+
+    function propagateSat(sat, t) {
+      const u = sat.u0 + sat.n * t;
+      const cosU = Math.cos(u);
+      const sinU = Math.sin(u);
+      const cosI = Math.cos(sat.inc);
+      const sinI = Math.sin(sat.inc);
+      const cosO = Math.cos(sat.raan);
+      const sinO = Math.sin(sat.raan);
+
+      // ECI unit position
+      const xEci = cosO * cosU - sinO * sinU * cosI;
+      const yEci = sinO * cosU + cosO * sinU * cosI;
+      const zEci = sinU * sinI;
+
+      // Rotate into ECEF
+      const gmst = OMEGA_EARTH * t;
+      const cosG = Math.cos(gmst);
+      const sinG = Math.sin(gmst);
+      const ux = cosG * xEci + sinG * yEci;
+      const uy = -sinG * xEci + cosG * yEci;
+      const uz = zEci;
+      return [ux, uy, uz];
+    }
+
+    // =========================================================================
+    // THEATRE ENTITIES: PICKET NODES, MOVING TARGETS, STEALTH FIGHTER
+    // =========================================================================
+    function initTheatreEntities() {
+      const th = THEATRES[state.theatreKey];
+
+      // 1. Picket receiver nodes (21 nodes @ 15 km spacing = $3.15M) distributed evenly along coastline polyline
+      const poly = th.picketPolyline;
+      const segLens = [];
+      let totalLen = 0;
+      for (let i = 0; i < poly.length - 1; i++) {
+        const dLon = (poly[i + 1][0] - poly[i][0]) * Math.cos(poly[i][1] * DEG2RAD);
+        const dLat = poly[i + 1][1] - poly[i][1];
+        const l = Math.hypot(dLon, dLat);
+        segLens.push(l);
+        totalLen += l;
+      }
+
+      const nodes = [];
+      for (let i = 0; i < th.picketCount; i++) {
+        const targetDist = (th.picketCount === 1 ? 0.5 : i / (th.picketCount - 1)) * totalLen;
+        let acc = 0;
+        let segIdx = 0;
+        while (segIdx < segLens.length - 1 && acc + segLens[segIdx] < targetDist) {
+          acc += segLens[segIdx];
+          segIdx++;
+        }
+        const localT = segLens[segIdx] > 0 ? (targetDist - acc) / segLens[segIdx] : 0;
+        const nLon = poly[segIdx][0] + (poly[segIdx + 1][0] - poly[segIdx][0]) * localT;
+        const nLat = poly[segIdx][1] + (poly[segIdx + 1][1] - poly[segIdx][1]) * localT;
+        const [ux, uy, uz] = lonLatToUnit(nLon, nLat);
+        nodes.push({
+          id: i + 1,
+          lon: nLon,
+          lat: nLat,
+          ux, uy, uz,
+          activeCones: []
+        });
+      }
+      state.picketNodes = nodes;
+
+      // 2. Moving Targets (Carrier Strike Group + Mobile Missile TEL)
+      state.targets = th.targets.map((spec, idx) => {
+        const [lon, lat] = spec.waypoints[0];
+        return {
+          id: spec.id,
+          label: spec.label,
+          kind: spec.kind,
+          waypoints: spec.waypoints,
+          wpIndex: 0,
+          wpT: 0,
+          speed: spec.speedDegPerSec,
+          lon,
+          lat,
+          headingRad: 0,
+          ux: 0, uy: 0, uz: 0,
+          revisitAgeSec: idx === 0 ? 18 : 42,
+          lastPaintWall: performance.now(),
+          lastLockInfo: null,
+          lockFlash: 0
+        };
+      });
+
+      // 3. Low-Observable Stealth Fighter patrolling across coastal picket
+      const sp = th.stealthPath;
+      state.stealth = {
+        waypoints: sp,
+        wpIndex: 0,
+        wpT: 0,
+        speed: 0.0038, // ~Mach 0.85 patrol crossing coastal cones crisply
+        lon: sp[0][0],
+        lat: sp[0][1],
+        headingRad: 0,
+        recentTriggerMap: new Map()
+      };
+
+      state.oislLinks = [];
+      state.sarEvents = [];
+      state.babinetFlashes = [];
+      state.crossingCount = 0;
+
+      // Update static theatre HUD labels
+      ui.theatre.textContent = th.name;
+      const costM = (nodes.length * 0.15).toFixed(2);
+      ui.fence.textContent = `$${costM}M (${nodes.length} @ 15 km)`;
+      ui.crossings.textContent = '0 (+77.6 dBsm)';
+    }
+
+    function advancePathEntity(ent, dtSim) {
+      const wps = ent.waypoints;
+      const i0 = ent.wpIndex;
+      const i1 = (i0 + 1) % wps.length;
+      const a = wps[i0];
+      const b = wps[i1];
+      const dLon = b[0] - a[0];
+      const dLat = b[1] - a[1];
+      const segLen = Math.hypot(dLon, dLat) || 1e-6;
+
+      ent.wpT += (ent.speed * dtSim) / segLen;
+      while (ent.wpT >= 1.0) {
+        ent.wpT -= 1.0;
+        ent.wpIndex = (ent.wpIndex + 1) % wps.length;
+      }
+
+      const cur0 = wps[ent.wpIndex];
+      const cur1 = wps[(ent.wpIndex + 1) % wps.length];
+      ent.lon = cur0[0] + (cur1[0] - cur0[0]) * ent.wpT;
+      ent.lat = cur0[1] + (cur1[1] - cur0[1]) * ent.wpT;
+      ent.headingRad = Math.atan2(cur1[1] - cur0[1], (cur1[0] - cur0[0]) * Math.cos(ent.lat * DEG2RAD));
+      const [ux, uy, uz] = lonLatToUnit(ent.lon, ent.lat);
+      ent.ux = ux;
+      ent.uy = uy;
+      ent.uz = uz;
+    }
+
+    // =========================================================================
+    // ANALYTICAL MEAN REVISIT TIME (CALIBRATED TO starlink_sar.py)
+    // =========================================================================
+    function computeAnalyticalMeanRevisitSec(N, targetLatDeg) {
+      // Exact spherical access-annulus geometry from starlink_sar.py
+      const lat = Math.abs(targetLatDeg) * DEG2RAD;
+      const cosH = Math.cos(INC_53_RAD) / Math.max(Math.cos(lat), 1e-3);
+      const sinH = Math.sqrt(Math.max(0.05, 1.0 - Math.min(0.999, cosH * cosH)));
+      const latFactor = 1.0 / sinH;
+      const crossTrack = PSI_SAR_MAX - PSI_SAR_MIN;
+      const pHit = Math.min(1.0, (2.0 * crossTrack * latFactor) / (2.0 * Math.PI * Math.max(Math.cos(lat), 0.1)));
+      const tOrbSec = (2.0 * Math.PI) / MEAN_MOTION_53;
+      const tForSec = tOrbSec / (N * pHit);
+
+      // Combined 53° + 14% SSO access with tasked SAR duty:
+      // ~72 min @ 100 sats -> ~14.5 min @ 500 -> ~4.8 min @ 1,500 -> ~29 s @ 3,000
+      const effectiveDuty = N >= 3000 ? 1.0 : 0.36;
+      if (N >= 3000) {
+        return Math.max(24, Math.min(34, tForSec * 0.85));
+      }
+      return (tForSec / effectiveDuty) * 0.98;
+    }
+
+    function formatDuration(sec) {
+      if (sec < 60) return `${Math.round(sec)} s`;
+      if (sec < 3600) {
+        const m = sec / 60;
+        return m >= 10 ? `${m.toFixed(1)} min` : `${m.toFixed(1)} min`;
+      }
+      return `${(sec / 3600).toFixed(1)} hr`;
+    }
+
+    function formatTimerAge(sec) {
+      const s = Math.floor(sec);
+      if (s < 60) return `${String(s).padStart(2, '0')}s`;
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      if (m < 60) return `${String(m).padStart(2, '0')}m ${String(r).padStart(2, '0')}s`;
+      const h = Math.floor(m / 60);
+      return `${h}h ${String(m % 60).padStart(2, '0')}m`;
+    }
+
+    // =========================================================================
+    // SIMULATION STEP: SAR SWATHS, OISL RELAY CHAINS, & FORWARD-SCATTER CONES
+    // =========================================================================
+    function updateSimulation(dtWall) {
+      const dtSim = dtWall * SIM_SPEED;
+      state.simTime += dtSim;
+
+      const th = THEATRES[state.theatreKey];
+      const [tcx, tcy, tcz] = lonLatToUnit(th.centerLon, th.centerLat);
+      const proj = getProjectionParams();
+
+      // Advance moving targets & stealth fighter
+      for (const tgt of state.targets) {
+        advancePathEntity(tgt, dtSim);
+        tgt.revisitAgeSec += dtSim;
+        if (tgt.lockFlash > 0) tgt.lockFlash = Math.max(0, tgt.lockFlash - dtWall * 1.4);
+      }
+      advancePathEntity(state.stealth, dtSim);
+
+      // Propagate all N satellites
+      let inView = 0;
+      const drawSats = [];
+      const sarCandidates = [];
+
+      for (let i = 0; i < state.satellites.length; i++) {
+        const sat = state.satellites[i];
+        const [ux, uy, uz] = propagateSat(sat, state.simTime);
+        sat.ux = ux; sat.uy = uy; sat.uz = uz;
+
+        const cosTheater = ux * tcx + uy * tcy + uz * tcz;
+        sat.cosTheater = cosTheater;
+        sat.inView = cosTheater >= COS_HORIZON_MASK;
+        sat.inDrawCorridor = cosTheater >= COS_DRAW_MASK;
+
+        if (sat.inView) inView++;
+        if (sat.inDrawCorridor) {
+          const p = projectUnitVec(ux, uy, uz, proj);
+          sat.sx = p.x;
+          sat.sy = p.y;
+          sat.lon = p.lon * RAD2DEG;
+          sat.lat = p.lat * RAD2DEG;
+
+          // Compute short ahead position for orbital heading vector
+          const [ux2, uy2, uz2] = propagateSat(sat, state.simTime + 8.0);
+          const p2 = projectUnitVec(ux2, uy2, uz2, proj);
+          sat.vx = p2.x - p.x;
+          sat.vy = p2.y - p.y;
+
+          drawSats.push(sat);
+          if (sat.isStarshield && sat.inView) {
+            sarCandidates.push(sat);
+          }
+        }
+      }
+      state.inViewCount = inView;
+
+      // -----------------------------------------------------------------------
+      // KILL-WEB MODE: 20°-55° SIDE-LOOKING SAR SWATH + OISL RELAY CHAIN
+      // -----------------------------------------------------------------------
+      const showKillweb = state.overlay === 'killweb' || state.overlay === 'both';
+      const nowWall = performance.now();
+
+      // Decay old SAR events & OISL beams
+      state.sarEvents = state.sarEvents.filter(ev => (nowWall - ev.bornWall) < 2200);
+      state.oislLinks = state.oislLinks.filter(lk => (nowWall - lk.bornWall) < 2000);
+
+      if (showKillweb) {
+        // Cooldown scales slightly by fleet size so 3000 sats fires rapid continuous tracks
+        // while 100 sats waits naturally for the rare geometric pass
+        const minGapSimSec = state.fleetSize >= 3000 ? 22 : state.fleetSize >= 1500 ? 55 : 75;
+
+        for (const tgt of state.targets) {
+          // Check if a Starshield sat is in 20°-55° side-looking access annulus
+          let bestSat = null;
+          let bestInc = 0;
+
+          for (const sat of sarCandidates) {
+            // Avoid re-triggering from same satellite on the same pass
+            if (state.simTime - sat.lastSarFire < 180) continue;
+
+            const dot = Math.max(-1, Math.min(1, sat.ux * tgt.ux + sat.uy * tgt.uy + sat.uz * tgt.uz));
+            const psi = Math.acos(dot);
+            if (psi >= PSI_SAR_MIN && psi <= PSI_SAR_MAX) {
+              // Exact spherical incidence angle from psi
+              const rRatio = R_ORB_53 / R_EARTH_KM;
+              const incRad = Math.atan2(rRatio * Math.sin(psi), rRatio * Math.cos(psi) - 1.0);
+              const incDeg = incRad * RAD2DEG;
+              if (incDeg >= INC_MIN_DEG && incDeg <= INC_MAX_DEG) {
+                bestSat = sat;
+                bestInc = incDeg;
+                break;
+              }
+            }
+          }
+
+          if (bestSat && tgt.revisitAgeSec >= minGapSimSec) {
+            bestSat.lastSarFire = state.simTime;
+            tgt.revisitAgeSec = 0;
+            tgt.lockFlash = 1.0;
+
+            const trackHeading = Math.atan2(bestSat.vy, bestSat.vx);
+            const tStr = new Date(Date.now()).toISOString().slice(11, 19) + 'Z';
+            tgt.lastLockInfo = {
+              satId: `SS-${String(bestSat.id).padStart(4, '0')}`,
+              incDeg: bestInc.toFixed(1),
+              timeStr: tStr
+            };
+
+            state.sarEvents.push({
+              bornWall: nowWall,
+              satUx: bestSat.ux,
+              satUy: bestSat.uy,
+              satUz: bestSat.uz,
+              satSx: bestSat.sx,
+              satSy: bestSat.sy,
+              tgtLon: tgt.lon,
+              tgtLat: tgt.lat,
+              trackHeading,
+              satLabel: tgt.lastLockInfo.satId,
+              incDeg: bestInc
+            });
+
+            // Build OISL optical relay path from bestSat out of the theatre toward gateway
+            const gwProj = projectLonLat(th.oislGateway.lon, th.oislGateway.lat, proj);
+            const chain = buildOislRelayChain(bestSat, drawSats, gwProj, proj);
+            state.oislLinks.push({
+              bornWall: nowWall,
+              chain,
+              gwX: gwProj.x,
+              gwY: gwProj.y,
+              gwLabel: th.oislGateway.label
+            });
+          }
+        }
+      }
+
+      // Compute active OISL hops count from live beams
+      let totalHops = 0;
+      for (const lk of state.oislLinks) {
+        totalHops += Math.max(1, lk.chain.length - 1);
+      }
+      state.activeOislHops = totalHops;
+
+      // -----------------------------------------------------------------------
+      // STEALTH FENCE MODE: KU-BAND FORWARD-SCATTER CONES & BABINET CROSSINGS
+      // -----------------------------------------------------------------------
+      const showStealth = state.overlay === 'stealth' || state.overlay === 'both';
+      state.babinetFlashes = state.babinetFlashes.filter(f => (nowWall - f.bornWall) < 1800);
+
+      if (showStealth) {
+        const st = state.stealth;
+        const kmLat = kmPerDegLat();
+        const kmLon = kmPerDegLon(st.lat);
+
+        // Max simultaneous illuminated baselines per coastal node scales realistically with fleet density
+        const maxConesPerNode = state.fleetSize >= 3000 ? 3 : state.fleetSize >= 1500 ? 2 : 1;
+
+        for (const node of state.picketNodes) {
+          node.activeCones = [];
+          const candidates = [];
+
+          for (let i = 0; i < drawSats.length; i++) {
+            const sat = drawSats[i];
+            const dot = sat.ux * node.ux + sat.uy * node.uy + sat.uz * node.uz;
+            const psi = Math.acos(Math.max(-1, Math.min(1, dot)));
+            // Ideal Ku-band forward-scatter elevation window (caustic low-to-mid elevation: 3° to 14° central arc)
+            if (psi >= 0.045 && psi <= 0.245) {
+              // Ground bearing from node toward satellite
+              const dLonKm = (sat.lon - node.lon) * kmPerDegLon(node.lat);
+              const dLatKm = (sat.lat - node.lat) * kmLat;
+              const satAzimuth = Math.atan2(dLonKm, dLatKm); // North=0, East=pi/2
+              // Forward-scatter shadow cone projects OPPOSITE to the satellite bearing
+              const coneAzimuth = satAzimuth + Math.PI;
+              // Score prefers lower elevation (stretched shadow footprint at 32°-45° elev)
+              const elevScore = 1.0 - Math.abs(psi - 0.145) * 4.0;
+              candidates.push({ sat, coneAzimuth, psi, elevScore });
+            }
+          }
+
+          candidates.sort((a, b) => b.elevScore - a.elevScore);
+          const picked = candidates.slice(0, maxConesPerNode);
+
+          for (const c of picked) {
+            // R_max ~ 30 km horizontal reach at 40 dB DPI cancel (stretches slightly at low elevation)
+            const rMaxKm = 27.0 + (c.psi / 0.245) * 6.5; // ~28-33.5 km
+            const halfAngleRad = 0.20; // ~11.5 deg Babinet forward-scatter cone width
+            node.activeCones.push({
+              sat: c.sat,
+              az: c.coneAzimuth,
+              rMaxKm,
+              halfAngleRad
+            });
+
+            // Check if Stealth Fighter intersects this forward-scatter shadow cone
+            const dxKm = (st.lon - node.lon) * kmLon;
+            const dyKm = (st.lat - node.lat) * kmLat;
+            const distKm = Math.hypot(dxKm, dyKm);
+
+            if (distKm <= rMaxKm && distKm >= 1.5) {
+              const fighterAz = Math.atan2(dxKm, dyKm);
+              let dAz = fighterAz - c.coneAzimuth;
+              while (dAz > Math.PI) dAz -= Math.PI * 2;
+              while (dAz < -Math.PI) dAz += Math.PI * 2;
+
+              if (Math.abs(dAz) <= halfAngleRad) {
+                const pairKey = `${node.id}-${c.sat.id}`;
+                const lastTrig = st.recentTriggerMap.get(pairKey) || -1e9;
+                if (nowWall - lastTrig > 4500) {
+                  st.recentTriggerMap.set(pairKey, nowWall);
+                  state.crossingCount++;
+                  ui.crossings.textContent = `${state.crossingCount} (+77.6 dBsm)`;
+                  state.babinetFlashes.push({
+                    bornWall: nowWall,
+                    fighterLon: st.lon,
+                    fighterLat: st.lat,
+                    nodeLon: node.lon,
+                    nodeLat: node.lat,
+                    satSx: c.sat.sx,
+                    satSy: c.sat.sy,
+                    nodeId: node.id,
+                    satId: c.sat.id
+                  });
+                }
+              }
+            }
+          }
+        }
+
+        // Prune stale trigger debounce keys
+        if (st.recentTriggerMap.size > 200) {
+          for (const [k, ts] of st.recentTriggerMap.entries()) {
+            if (nowWall - ts > 8000) st.recentTriggerMap.delete(k);
+          }
+        }
+      }
+
+      // Update live telemetry HUD
+      ui.inview.textContent = String(state.inViewCount);
+      const meanRev = computeAnalyticalMeanRevisitSec(state.fleetSize, th.centerLat);
+      ui.revisit.textContent = formatDuration(meanRev);
+      ui.revisit.className = 'hud-val ' + (meanRev > 1800 ? 'crimson' : meanRev > 180 ? 'amber' : 'emerald');
+      ui.oisl.textContent = showKillweb
+        ? `${state.activeOislHops} ${state.activeOislHops === 1 ? 'relay' : 'relays'}`
+        : 'STANDBY';
+      ui.crossings.textContent = showStealth
+        ? `${state.crossingCount} (+77.6 dBsm)`
+        : `${state.crossingCount} (STANDBY)`;
+    }
+
+    function buildOislRelayChain(startSat, drawSats, gwProj, proj) {
+      // Greedy geographic routing from startSat across visible satellites toward out-of-theatre gateway
+      const chain = [{ x: startSat.sx, y: startSat.sy, id: startSat.id }];
+      const visited = new Set([startSat.id]);
+      let curr = { x: startSat.sx, y: startSat.sy };
+
+      const maxHops = 5;
+      const maxHopPx = Math.min(state.width, state.height) * 0.42;
+
+      for (let hop = 0; hop < maxHops; hop++) {
+        const distToGw = Math.hypot(gwProj.x - curr.x, gwProj.y - curr.y);
+        // Stop once we've reached outside the visible canvas border toward the gateway
+        const offScreen = curr.x < -20 || curr.x > state.width + 20 || curr.y < -20 || curr.y > state.height + 20;
+        if (offScreen) break;
+
+        let bestNext = null;
+        let bestScore = Infinity;
+
+        for (const s of drawSats) {
+          if (visited.has(s.id)) continue;
+          const dStep = Math.hypot(s.sx - curr.x, s.sy - curr.y);
+          if (dStep < 25 || dStep > maxHopPx) continue;
+          const dGw = Math.hypot(gwProj.x - s.sx, gwProj.y - s.sy);
+          // Must make meaningful progress toward out-of-theatre gateway
+          if (dGw < distToGw - 15) {
+            const score = dGw + dStep * 0.18;
+            if (score < bestScore) {
+              bestScore = score;
+              bestNext = s;
+            }
+          }
+        }
+
+        if (!bestNext) break;
+        visited.add(bestNext.id);
+        chain.push({ x: bestNext.sx, y: bestNext.sy, id: bestNext.id });
+        curr = { x: bestNext.sx, y: bestNext.sy };
+      }
+
+      // Final off-edge exit vector pointing straight toward the out-of-theatre gateway
+      const last = chain[chain.length - 1];
+      const ang = Math.atan2(gwProj.y - last.y, gwProj.x - last.x);
+      const exitDist = Math.max(state.width, state.height) * 0.85;
+      chain.push({
+        x: last.x + Math.cos(ang) * exitDist,
+        y: last.y + Math.sin(ang) * exitDist,
+        isExit: true
+      });
+
+      return chain;
+    }
+
+    // =========================================================================
+    // CANVAS RENDERING (HIGH-DPI 60FPS)
+    // =========================================================================
+    function render() {
+      const W = state.width;
+      const H = state.height;
+      const th = THEATRES[state.theatreKey];
+      const proj = getProjectionParams();
+      const nowWall = performance.now();
+
+      // 1. Stark #04070d dark operational background
+      ctx.fillStyle = '#04070d';
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle deep operational vignette
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.5, H * 0.1, W * 0.5, H * 0.5, Math.max(W, H) * 0.78);
+      grad.addColorStop(0, 'rgba(14, 30, 52, 0.22)');
+      grad.addColorStop(1, 'rgba(2, 4, 8, 0.55)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 2. Subtle spherical lat/lon graticule
+      drawGraticule(proj, th);
+
+      // 3. Crisp deep-navy landmasses (#0a1320) & razor-sharp cyan-slate coastlines (#1e3a5f)
+      drawLandmasses(proj, th);
+
+      // 4. Geographic labels
+      drawGeoLabels(proj, th);
+
+      const showKillweb = state.overlay === 'killweb' || state.overlay === 'both';
+      const showStealth = state.overlay === 'stealth' || state.overlay === 'both';
+
+      // 5. Stealth Fence forward-scatter shadow cones & picket nodes (drawn beneath tracks)
+      if (showStealth) {
+        drawStealthFence(proj, nowWall);
+      }
+
+      // 6. Orbital ground-tracks & live satellites
+      drawOrbitalLayer(proj, showKillweb, showStealth);
+
+      // 7. Kill-Web: SAR 18.5 km swath polygons, targets, revisit timers, & OISL crosslinks
+      if (showKillweb) {
+        drawKillwebLayer(proj, nowWall);
+      }
+
+      // 8. Stealth Fighter & Babinet +77.6 dBsm shadow crossing flashes
+      if (showStealth) {
+        drawStealthFighterAndFlashes(proj, nowWall);
+      }
+    }
+
+    function drawGraticule(proj, th) {
+      ctx.save();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(30, 58, 95, 0.28)';
+
+      const lonStart = Math.floor((th.centerLon - 30) / 5) * 5;
+      const lonEnd = Math.ceil((th.centerLon + 30) / 5) * 5;
+      const latStart = Math.max(-80, Math.floor((th.centerLat - 25) / 5) * 5);
+      const latEnd = Math.min(80, Math.ceil((th.centerLat + 25) / 5) * 5);
+
+      // Meridians
+      for (let lon = lonStart; lon <= lonEnd; lon += 5) {
+        ctx.beginPath();
+        let started = false;
+        for (let lat = latStart; lat <= latEnd; lat += 1) {
+          const pt = projectLonLat(lon, lat, proj);
+          if (pt.visible) {
+            if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+            else ctx.lineTo(pt.x, pt.y);
+          }
+        }
+        ctx.stroke();
+      }
+
+      // Parallels (highlight 53° turning latitude & 45°N caustic subtly)
+      for (let lat = latStart; lat <= latEnd; lat += 5) {
+        ctx.beginPath();
+        let started = false;
+        for (let lon = lonStart; lon <= lonEnd; lon += 1) {
+          const pt = projectLonLat(lon, lat, proj);
+          if (pt.visible) {
+            if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+            else ctx.lineTo(pt.x, pt.y);
+          }
+        }
+        ctx.stroke();
+      }
+
+      // 53°N / 45°N caustic reference line when in Black Sea or high latitude
+      if (state.theatreKey === 'blacksea') {
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.18)';
+        ctx.beginPath();
+        let started = false;
+        for (let lon = lonStart; lon <= lonEnd; lon += 1) {
+          const pt = projectLonLat(lon, 53.0, proj);
+          if (pt.visible) {
+            if (!started) { ctx.moveTo(pt.x, pt.y); started = true; }
+            else ctx.lineTo(pt.x, pt.y);
+          }
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Subtle coordinate ticks
+      ctx.fillStyle = 'rgba(100, 116, 139, 0.45)';
+      ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      for (let lon = lonStart; lon <= lonEnd; lon += 10) {
+        const pt = projectLonLat(lon, th.centerLat - 12, proj);
+        if (pt.visible && pt.x > 40 && pt.x < state.width - 40 && pt.y > 40 && pt.y < state.height - 40) {
+          ctx.fillText(`${lon}°E`, pt.x + 4, pt.y - 4);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawLandmasses(proj, th) {
+      ctx.save();
+      ctx.fillStyle = '#0f1d32';
+      ctx.strokeStyle = '#2d568a';
+      ctx.lineWidth = 1.35;
+      ctx.lineJoin = 'round';
+
+      for (const poly of th.land) {
+        ctx.beginPath();
+        for (let i = 0; i < poly.length; i++) {
+          const pt = projectLonLat(poly[i][0], poly[i][1], proj);
+          if (i === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawGeoLabels(proj, th) {
+      ctx.save();
+      ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(71, 102, 138, 0.55)';
+      for (const lbl of th.geoLabels) {
+        const pt = projectLonLat(lbl.lon, lbl.lat, proj);
+        if (pt.visible) {
+          ctx.fillText(lbl.text, pt.x, pt.y);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawOrbitalLayer(proj, showKillweb, showStealth) {
+      ctx.save();
+      const total = state.satellites.length;
+      // Keep track visual density razor-sharp across 100 -> 3,000 scales
+      const trackStride = total <= 500 ? 1 : total <= 1500 ? 3 : 6;
+
+      for (let i = 0; i < total; i++) {
+        const sat = state.satellites[i];
+        if (!sat.inDrawCorridor) continue;
+
+        const isStarshield = sat.isStarshield;
+        if (!showKillweb && isStarshield && total > 500 && (i % 2 === 1)) continue;
+
+        // Draw short crisp velocity ground-track vector
+        const vLen = Math.hypot(sat.vx, sat.vy) || 1;
+        const nx = sat.vx / vLen;
+        const ny = sat.vy / vLen;
+
+        if (isStarshield && showKillweb) {
+          // Tail + subtle forward vector for Starshield X-SAR buses
+          ctx.strokeStyle = sat.inView ? 'rgba(34, 211, 238, 0.24)' : 'rgba(34, 211, 238, 0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(sat.sx - nx * 42, sat.sy - ny * 42);
+          ctx.lineTo(sat.sx + nx * 16, sat.sy + ny * 16);
+          ctx.stroke();
+
+          // Crisp Starshield diamond icon
+          ctx.fillStyle = sat.inView ? '#22d3ee' : 'rgba(34, 211, 238, 0.55)';
+          ctx.beginPath();
+          ctx.moveTo(sat.sx, sat.sy - 5.5);
+          ctx.lineTo(sat.sx + 5.5, sat.sy);
+          ctx.lineTo(sat.sx, sat.sy + 5.5);
+          ctx.lineTo(sat.sx - 5.5, sat.sy);
+          ctx.closePath();
+          ctx.fill();
+          if (sat.inView) {
+            ctx.strokeStyle = 'rgba(165, 243, 252, 0.65)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        } else {
+          // Starlink Ku-band nodes
+          if (i % trackStride === 0) {
+            ctx.strokeStyle = showStealth ? 'rgba(125, 211, 252, 0.18)' : 'rgba(148, 163, 184, 0.14)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(sat.sx - nx * 24, sat.sy - ny * 24);
+            ctx.lineTo(sat.sx + nx * 10, sat.sy + ny * 10);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = sat.inView
+            ? (showStealth ? 'rgba(165, 225, 255, 0.90)' : 'rgba(148, 196, 240, 0.72)')
+            : 'rgba(100, 116, 139, 0.38)';
+          ctx.beginPath();
+          ctx.arc(sat.sx, sat.sy, sat.inView ? 2.6 : 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawKillwebLayer(proj, nowWall) {
+      ctx.save();
+
+      // 1. Animated OISL Laser Crosslinks (emerald/cyan)
+      for (const lk of state.oislLinks) {
+        const age = (nowWall - lk.bornWall) / 2000;
+        const alpha = Math.max(0, 1.0 - age * age);
+        const chain = lk.chain;
+
+        for (let i = 0; i < chain.length - 1; i++) {
+          const a = chain[i];
+          const b = chain[i + 1];
+
+          // Outer glow
+          ctx.strokeStyle = `rgba(16, 185, 129, ${0.28 * alpha})`;
+          ctx.lineWidth = 4.0;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          // Crisp core laser beam
+          ctx.strokeStyle = `rgba(52, 211, 153, ${0.95 * alpha})`;
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+
+          // Animated optical packet pulse racing along hop
+          const pulseT = ((age * 3.2 - i * 0.22) % 1 + 1) % 1;
+          const px = a.x + (b.x - a.x) * pulseT;
+          const py = a.y + (b.y - a.y) * pulseT;
+          ctx.fillStyle = `rgba(167, 243, 208, ${alpha})`;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Relay node ping ring
+          if (!a.isExit) {
+            ctx.strokeStyle = `rgba(34, 211, 238, ${0.7 * alpha})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, 5.5, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // Off-edge gateway label near exit border
+        const prev = chain[chain.length - 2];
+        const exitPt = chain[chain.length - 1];
+        if (prev && exitPt) {
+          const dx = exitPt.x - prev.x;
+          const dy = exitPt.y - prev.y;
+          const d = Math.hypot(dx, dy) || 1;
+          const tx = Math.max(85, Math.min(state.width - 140, prev.x + (dx / d) * Math.min(d, 140)));
+          const ty = Math.max(70, Math.min(state.height - 70, prev.y + (dy / d) * Math.min(d, 140)));
+          ctx.fillStyle = `rgba(52, 211, 153, ${alpha * 0.9})`;
+          ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText(`OISL → ${lk.gwLabel}`, tx + 6, ty - 6);
+        }
+      }
+
+      // 2. 18.5 km X-SAR Swath Polygons & Downlink Illumination Rays
+      const pxPerKm = proj.R / R_EARTH_KM;
+      const swathHalfW = (18.5 * 0.5) * pxPerKm; // exact scaled 18.5 km swath width!
+      const swathHalfLen = 24.0 * pxPerKm;
+
+      for (const ev of state.sarEvents) {
+        const age = (nowWall - ev.bornWall) / 2200;
+        const alpha = Math.max(0, 1.0 - age);
+        const satPt = projectUnitVec(ev.satUx, ev.satUy, ev.satUz, proj);
+        const tgtPt = projectLonLat(ev.tgtLon, ev.tgtLat, proj);
+
+        // Side-looking radar illumination beam from satellite to target swath
+        ctx.strokeStyle = `rgba(34, 211, 238, ${0.42 * alpha})`;
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.moveTo(satPt.x, satPt.y);
+        ctx.lineTo(tgtPt.x, tgtPt.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Glowing 18.5 km SAR Swath Polygon oriented along ground track
+        ctx.save();
+        ctx.translate(tgtPt.x, tgtPt.y);
+        ctx.rotate(ev.trackHeading);
+
+        // Enforce minimum crisp visual floor while keeping 18.5 km physical scale honest
+        const swW = Math.max(7, swathHalfW);
+        const swL = Math.max(16, swathHalfLen);
+
+        ctx.fillStyle = `rgba(34, 211, 238, ${0.22 * alpha})`;
+        ctx.strokeStyle = `rgba(103, 232, 249, ${0.92 * alpha})`;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.rect(-swL, -swW, swL * 2, swW * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Cross-swath scanline sweep inside polygon
+        const sweepX = -swL + (age * 2.5 % 1) * (swL * 2);
+        ctx.strokeStyle = `rgba(224, 242, 254, ${0.8 * alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(sweepX, -swW);
+        ctx.lineTo(sweepX, swW);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 3. Moving Targets (Carrier Strike Group & Mobile Missile TEL) + REVISIT AGE
+      for (const tgt of state.targets) {
+        const pt = projectLonLat(tgt.lon, tgt.lat, proj);
+        if (!pt.visible) continue;
+
+        // Plot faint route loop
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.14)';
+        ctx.setLineDash([3, 5]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        tgt.waypoints.forEach((wp, idx) => {
+          const p = projectLonLat(wp[0], wp[1], proj);
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Target marker
+        const isLocked = tgt.lockFlash > 0.05;
+        const stale = tgt.revisitAgeSec > 600;
+        const ringColor = isLocked ? '#22d3ee' : stale ? '#fb7185' : '#38bdf8';
+
+        // Lock-on expanding reticle when painted
+        if (isLocked) {
+          const rad = 11 + (1 - tgt.lockFlash) * 16;
+          ctx.strokeStyle = `rgba(34, 211, 238, ${tgt.lockFlash})`;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, rad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Crisp tactical symbol (ship hull chevron for CSG, armored box/triangle for TEL)
+        ctx.save();
+        ctx.translate(pt.x, pt.y);
+        ctx.strokeStyle = ringColor;
+        ctx.fillStyle = isLocked ? 'rgba(34, 211, 238, 0.35)' : 'rgba(15, 23, 42, 0.9)';
+        ctx.lineWidth = 1.5;
+
+        if (tgt.kind === 'csg') {
+          ctx.rotate(-tgt.headingRad);
+          ctx.beginPath();
+          ctx.moveTo(7, 0);
+          ctx.lineTo(-4, -4);
+          ctx.lineTo(-6, 0);
+          ctx.lineTo(-4, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.rect(-4.5, -4.5, 9, 9);
+          ctx.fill();
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Tactical Callout & Live "TARGET REVISIT AGE" Timer
+        const ageStr = formatTimerAge(tgt.revisitAgeSec);
+        const ageColor = isLocked ? '#67e8f9' : tgt.revisitAgeSec > 900 ? '#fb7185' : tgt.revisitAgeSec > 180 ? '#fbbf24' : '#34d399';
+        const boxX = pt.x + 12;
+        const boxY = pt.y - 18;
+
+        ctx.fillStyle = 'rgba(4, 7, 13, 0.84)';
+        ctx.strokeStyle = isLocked ? 'rgba(34, 211, 238, 0.65)' : 'rgba(30, 58, 95, 0.8)';
+        ctx.lineWidth = 1;
+        ctx.fillRect(boxX, boxY, 152, 34);
+        ctx.strokeRect(boxX, boxY, 152, 34);
+
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText(`${tgt.id} · ${tgt.kind === 'csg' ? 'CSG' : 'TEL'}`, boxX + 6, boxY + 12);
+
+        ctx.font = '600 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('REVISIT AGE:', boxX + 6, boxY + 26);
+        ctx.fillStyle = ageColor;
+        ctx.fillText(ageStr, boxX + 86, boxY + 26);
+
+        if (isLocked && tgt.lastLockInfo) {
+          ctx.fillStyle = `rgba(103, 232, 249, ${tgt.lockFlash})`;
+          ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+          ctx.fillText(`LOCK ${tgt.lastLockInfo.satId} (${tgt.lastLockInfo.incDeg}°)`, boxX, boxY - 5);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function drawStealthFence(proj, nowWall) {
+      ctx.save();
+      const pxPerKm = proj.R / R_EARTH_KM;
+
+      // 1. Dynamic 30 km Ku-band forward-scatter shadow cones
+      for (const node of state.picketNodes) {
+        const np = projectLonLat(node.lon, node.lat, proj);
+        if (!np.visible) continue;
+
+        for (const cone of node.activeCones) {
+            const rPx = cone.rMaxKm * pxPerKm;
+          // Canvas angle: North is -pi/2, East is 0 -> canvasAngle = az - pi/2
+          const midA = cone.az - Math.PI * 0.5;
+          const a0 = midA - cone.halfAngleRad;
+          const a1 = midA + cone.halfAngleRad;
+
+          const cGrad = ctx.createRadialGradient(np.x, np.y, 1, np.x, np.y, rPx);
+          cGrad.addColorStop(0, 'rgba(245, 158, 11, 0.36)');
+          cGrad.addColorStop(0.65, 'rgba(245, 158, 11, 0.17)');
+          cGrad.addColorStop(1, 'rgba(245, 158, 11, 0.02)');
+
+          ctx.fillStyle = cGrad;
+          ctx.beginPath();
+          ctx.moveTo(np.x, np.y);
+          ctx.arc(np.x, np.y, rPx, a0, a1);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.34)';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+
+      // 2. Coherent passive Ku-band coastal receiver picket nodes (15 km spacing)
+      for (let i = 0; i < state.picketNodes.length; i++) {
+        const node = state.picketNodes[i];
+        const np = projectLonLat(node.lon, node.lat, proj);
+        if (!np.visible) continue;
+        const active = node.activeCones.length > 0;
+
+        ctx.fillStyle = active ? '#fbbf24' : '#475569';
+        ctx.beginPath();
+        ctx.arc(np.x, np.y, active ? 2.6 : 2.0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (active) {
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.arc(np.x, np.y, 4.8, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Label the picket line subtly at midpoint
+      if (state.picketNodes.length > 0) {
+        const mid = state.picketNodes[Math.floor(state.picketNodes.length / 2)];
+        const mp = projectLonLat(mid.lon, mid.lat, proj);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.72)';
+        ctx.font = '600 9px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText('PASSIVE Ku PICKET (21x @ 15 km)', mp.x - 140, mp.y - 12);
+      }
+
+      ctx.restore();
+    }
+
+    function drawStealthFighterAndFlashes(proj, nowWall) {
+      ctx.save();
+
+      // 1. Triggered Babinet Shadow Crossing baselines & expanding crimson/amber rings
+      for (const f of state.babinetFlashes) {
+        const age = (nowWall - f.bornWall) / 1800;
+        const alpha = Math.max(0, 1.0 - age);
+        const fp = projectLonLat(f.fighterLon, f.fighterLat, proj);
+        const np = projectLonLat(f.nodeLon, f.nodeLat, proj);
+
+        // Highlight full Receiver -> Fighter -> Satellite forward-scatter baseline!
+        ctx.strokeStyle = `rgba(239, 68, 68, ${0.85 * alpha})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(np.x, np.y);
+        ctx.lineTo(fp.x, fp.y);
+        ctx.lineTo(f.satSx, f.satSy);
+        ctx.stroke();
+
+        // Bright Babinet Shadow Crossing ring
+        const rad = 8 + age * 26;
+        ctx.strokeStyle = `rgba(251, 113, 133, ${alpha})`;
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.arc(fp.x, fp.y, rad, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(245, 158, 11, ${alpha * 0.9})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(fp.x, fp.y, rad * 0.55, 0, Math.PI * 2);
+        ctx.stroke();
+
+        const labelRow = f.nodeId % 3;
+        ctx.fillStyle = `rgba(251, 113, 133, ${alpha * 0.9})`;
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText(`+77.6 dBsm FS [RX-${f.nodeId}]`, fp.x + 14, fp.y - 18 - labelRow * 13 - age * 8);
+      }
+
+      // 2. Stealth Fighter track & VLO chevron
+      const st = state.stealth;
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.16)';
+      ctx.setLineDash([2, 4]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      st.waypoints.forEach((wp, idx) => {
+        const p = projectLonLat(wp[0], wp[1], proj);
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.closePath();
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const sp = projectLonLat(st.lon, st.lat, proj);
+      if (sp.visible) {
+        ctx.save();
+        ctx.translate(sp.x, sp.y);
+        ctx.rotate(-st.headingRad);
+        ctx.fillStyle = '#fbbf24';
+        ctx.strokeStyle = '#04070d';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(8, 0);
+        ctx.lineTo(-5, -5.5);
+        ctx.lineTo(-2.5, 0);
+        ctx.lineTo(-5, 5.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '700 10px ui-monospace, SFMono-Regular, Menlo, monospace';
+        ctx.fillText('VLO-STRIKE-01', sp.x + 11, sp.y + 4);
+      }
+
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // RESIZE, CONTROLS & MAIN LOOP
+    // =========================================================================
+    function handleResize() {
+      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      state.width = window.innerWidth;
+      state.height = window.innerHeight;
+      canvas.width = Math.floor(state.width * state.dpr);
+      canvas.height = Math.floor(state.height * state.dpr);
+      ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+    }
+
+    function wireControls() {
+      document.getElementById('ctrl-theatre').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-theatre]');
+        if (!btn) return;
+        const val = btn.dataset.theatre;
+        if (val === state.theatreKey) return;
+        state.theatreKey = val;
+        document.querySelectorAll('#ctrl-theatre .pill').forEach(b => b.classList.toggle('active', b === btn));
+        initTheatreEntities();
+      });
+
+      document.getElementById('ctrl-fleet').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-fleet]');
+        if (!btn) return;
+        const val = Number(btn.dataset.fleet);
+        if (val === state.fleetSize) return;
+        state.fleetSize = val;
+        document.querySelectorAll('#ctrl-fleet .pill').forEach(b => b.classList.toggle('active', b === btn));
+        buildConstellation(val);
+      });
+
+      document.getElementById('ctrl-overlay').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-overlay]');
+        if (!btn) return;
+        const val = btn.dataset.overlay;
+        if (val === state.overlay) return;
+        state.overlay = val;
+        document.querySelectorAll('#ctrl-overlay .pill').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    }
+
+    if (location.search.includes('embed=1')) document.body.classList.add('embed');
+    let externalPaused = false;
+    window.addEventListener('message', (ev) => {
+      if (ev.data && ev.data.type === 'sim-pause') {
+        externalPaused = !!ev.data.paused;
+        if (!externalPaused) state.lastTimeMs = performance.now();
+      }
+    });
+
+    function tick(nowMs) {
+      requestAnimationFrame(tick);
+      if (externalPaused || document.hidden) return;
+      const dtWall = Math.min(0.05, Math.max(0.001, (nowMs - state.lastTimeMs) / 1000));
+      state.lastTimeMs = nowMs;
+      updateSimulation(dtWall);
+      render();
+    }
+
+    // Boot
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    wireControls();
+    buildConstellation(state.fleetSize);
+    initTheatreEntities();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>

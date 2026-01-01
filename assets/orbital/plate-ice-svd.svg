@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="ice-title ice-desc">
+  <title id="ice-title">Plate III.1: Water-Ice Sublimation Lifetimes and the 3D SVD Attribution Cliff</title>
+  <desc id="ice-desc">Two-panel celestial atlas plate showing orbit-averaged vacuum sublimation lifetimes at 550 km for 1 g dirty ice (19.4 hr), 1 g clear ice (28.0 hr), 10 g clear ice (60.4 hr), and 1 g bright frost (67.1 hr), paired with the 20,000-trial 3D SVD orbital-plane attribution cliff jumping from 8.4% power at k=3 losses to 99.7% at k=4 and 100% at k=5.</desc>
+  <rect width="960" height="440" fill="#080c15"/>
+  <rect x="14" y="14" width="932" height="412" fill="none" stroke="#c9a55c" stroke-opacity="0.24" stroke-width="1"/>
+  <line x1="478" y1="98" x2="478" y2="386" stroke="#9eb0c9" stroke-opacity="0.2" stroke-width="0.9"/>
+
+  <text x="40" y="48" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.8">PLATE III.1 · SUBLIMATING PROJECTILES &amp; ORBITAL PLANE FORENSICS</text>
+  <text x="40" y="74" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="22">Why ice projectiles vanish in a day—and why geometry still betrays them by the fourth loss</text>
+
+  <!-- LEFT PANEL: Ice Sublimation Lifetimes at 550 km (beta=0, 37.2% eclipse) -->
+  <text x="40" y="114" fill="#8eb8e0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">A · VACUUM SUBLIMATION LIFETIME AT 550 km (β = 0°)</text>
+  <text x="40" y="132" fill="#8492a8" font-family="Inter, sans-serif" font-size="11.5">Hertz–Knudsen flux + Murphy &amp; Koop (2005) · zero persistent debris</text>
+
+  <!-- Scale: 300px = 70 hr -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <text x="40" y="172" fill="#b8c4d4" font-size="11.5">1 g darkened ice (A = 0.05 · 197.5 K)</text>
+    <rect x="40" y="180" width="300" height="15" fill="#121a2d"/>
+    <rect x="40" y="180" width="83.1" height="15" fill="#7c8ba1"/>
+    <text x="350" y="192" fill="#9eb0c9" font-size="11">19.4 hr (12.2 orb)</text>
+
+    <text x="40" y="226" fill="#f0d998" font-size="11.5" font-weight="600">1 g clear ice (A = 0.35 · 195.0 K)</text>
+    <rect x="40" y="234" width="300" height="15" fill="#121a2d"/>
+    <rect x="40" y="234" width="120.2" height="15" fill="#8eb8e0"/>
+    <text x="350" y="246" fill="#a8cce8" font-size="11" font-weight="600">28.0 hr (17.6 orb)</text>
+
+    <text x="40" y="280" fill="#b8c4d4" font-size="11.5">10 g clear ice (27.5 mm sphere)</text>
+    <rect x="40" y="288" width="300" height="15" fill="#121a2d"/>
+    <rect x="40" y="288" width="259.0" height="15" fill="#c9a55c"/>
+    <text x="350" y="300" fill="#f0d998" font-size="11">60.4 hr (38.0 orb)</text>
+
+    <text x="40" y="334" fill="#b8c4d4" font-size="11.5">1 g bright frost (A = 0.75 · 189.4 K)</text>
+    <rect x="40" y="342" width="300" height="15" fill="#121a2d"/>
+    <rect x="40" y="342" width="287.4" height="15" fill="#9eb8d6"/>
+    <text x="350" y="354" fill="#b8c4d4" font-size="11">67.1 hr (42.1 orb)</text>
+  </g>
+
+  <!-- RIGHT PANEL: 3D SVD Attribution Cliff (20,000-trial MC) -->
+  <text x="510" y="114" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">B · 3D SVD ORBITAL-PLANE ATTRIBUTION POWER (0.1% FAR)</text>
+  <text x="510" y="132" fill="#8492a8" font-family="Inter, sans-serif" font-size="11.5">97.6° polar stream vs. 20,000-trial isotropic 53° Walker null</text>
+
+  <!-- Scale: 310px = 100% power -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <!-- k = 3: 8.4% -->
+    <text x="510" y="176" fill="#f09284" font-size="11.5" font-weight="600">k = 3 losses · p = 7.5 × 10⁻³ (ambiguous)</text>
+    <rect x="510" y="185" width="310" height="16" fill="#121a2d"/>
+    <rect x="510" y="185" width="26.0" height="16" fill="#c86b58"/>
+    <text x="832" y="197" fill="#f09284" font-size="11.5">8.4%</text>
+
+    <!-- k = 4: 99.7% -->
+    <text x="510" y="236" fill="#f0d998" font-size="11.5" font-weight="600">k = 4 losses · p = 1.5 × 10⁻⁴ · 0.30° error</text>
+    <rect x="510" y="245" width="310" height="16" fill="#121a2d"/>
+    <rect x="510" y="245" width="309.1" height="16" fill="#c9a55c"/>
+    <text x="832" y="257" fill="#f0d998" font-size="11.5" font-weight="600">99.7%</text>
+
+    <!-- k = 5: 100.0% -->
+    <text x="510" y="296" fill="#efeae0" font-size="11.5" font-weight="600">k = 5 losses · p &lt; 5 × 10⁻⁵ · 0.28° error</text>
+    <rect x="510" y="305" width="310" height="16" fill="#121a2d"/>
+    <rect x="510" y="305" width="310.0" height="16" fill="#8eb8e0"/>
+    <text x="832" y="317" fill="#a8cce8" font-size="11.5" font-weight="600">100%</text>
+
+    <text x="510" y="356" fill="#8492a8" font-family="Inter, sans-serif" font-size="12">Once 4–5 spacecraft fail along one great circle, back-propagating</text>
+    <text x="510" y="373" fill="#8492a8" font-family="Inter, sans-serif" font-size="12">the reconstructed (i, Ω) plane 24 hr flags the parent dispenser.</text>
+  </g>
+
+  <text x="40" y="412" fill="#7c8da6" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">SOURCE: KESSLER_SIM/ICE_SUBLIMATION.PY &amp; ORBITAL_MC.PY (20,000 NULL TRIALS)</text>
+</svg>

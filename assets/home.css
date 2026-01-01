@@ -1,0 +1,155 @@
+/* Front page — laid out as a magazine, not a component grid.
+   Scale and contrast do the work: a cover story over a full-bleed image, one live experiment,
+   a true-scale picture of low Earth orbit, a photograph of a shock wave, the atlas, a pair of numbers, and plain headlines. */
+
+.hm { --night: #090b11; --night-2: #0f121a; --gold: #c9a55c; --paper-ink: #efeae0; }
+.hm .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 28px; }
+.hm a { text-decoration: none; }
+.hm-k { font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 500; }
+
+/* ---------- running strip ---------- */
+.hm-strip { border-top: 3px double var(--ink); margin-top: 22px; }
+.hm-strip .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 11px; padding-bottom: 11px; color: var(--muted); }
+
+/* ---------- cover story ---------- */
+.hm-cover { position: relative; color: #f3eee5; background: #0b0c10; min-height: min(90vh, 880px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+.hm-cover > img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 55% 40%; z-index: -2; filter: saturate(1.05) contrast(1.04); }
+.hm-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(8, 8, 10, 0.94) 0%, rgba(8, 8, 10, 0.55) 38%, rgba(8, 8, 10, 0.05) 70%), linear-gradient(90deg, rgba(8, 8, 10, 0.6) 0%, rgba(8, 8, 10, 0) 62%); }
+.hm-cover .wrap { padding-top: 120px; padding-bottom: 54px; width: 100%; }
+.hm-cover .tag { display: inline-flex; gap: 14px; flex-wrap: wrap; color: #f0a04b; }
+.hm-cover h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 8.6vw, 132px); line-height: 0.93; letter-spacing: -0.038em; margin: 22px 0 28px; max-width: 12ch; text-wrap: balance; }
+.hm-cover h1 em { color: #f0a04b; font-style: italic; }
+.hm-cover .under { display: grid; grid-template-columns: minmax(0, 560px) 1fr; gap: 40px; align-items: end; }
+.hm-cover p { font-size: 21px; line-height: 1.45; margin: 0; color: #e2dccf; }
+.hm-cover .go { justify-self: end; display: flex; gap: 22px; flex-wrap: wrap; font-family: var(--sans); font-size: 14px; font-weight: 500; }
+.hm-cover .go a { border-bottom: 1.5px solid #f0a04b; padding-bottom: 3px; color: #fff; }
+.hm-cover .go a:hover { color: #f0a04b; }
+.hm-cover .cap { position: absolute; right: 28px; top: 20px; max-width: 280px; text-align: right; font-family: var(--sans); font-size: 11.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.62); }
+
+/* ---------- the live experiment ---------- */
+.hm-try { padding: 92px 0 84px; }
+.hm-try .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: start; }
+.hm-try h2 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 6.6vw, 98px); line-height: 0.96; letter-spacing: -0.035em; margin: 14px 0 20px; text-wrap: balance; }
+.hm-try h2 em { font-style: italic; color: var(--accent); }
+.hm-try .lede { font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 28em; margin: 0 0 24px; }
+.hm-try .more { font-family: var(--sans); font-size: 14px; font-weight: 500; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+.hm-try .more:hover { color: var(--accent); }
+.hm-miss { background: var(--bg-raised); border: 1px solid var(--line-strong); padding: 22px 24px 20px; }
+.hm-miss-ui { display: grid; gap: 14px; margin-bottom: 8px; }
+.hm-miss-ui label { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-family: var(--sans); font-size: 12.5px; color: var(--ink-2); }
+.hm-miss-ui output { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.hm-miss-ui input { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); margin: 0; }
+.hm-miss-chart { width: 100%; height: auto; display: block; }
+.hm-miss-chart text { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+.hm-miss-chart .g { stroke: var(--line); }
+.hm-miss-chart .m { fill: var(--muted); font-size: 11.5px; }
+.hm-miss-chart .line { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
+.hm-miss-chart polyline.ink, .hm-miss-chart line.ink { stroke: var(--ink); }
+.hm-miss-chart polyline.a, .hm-miss-chart line.a { stroke: var(--accent); }
+.hm-miss-chart .dash { stroke-dasharray: 4 5; stroke-width: 1.2; }
+.hm-miss-chart .mk { stroke: var(--line-strong); stroke-width: 1; }
+.hm-miss-chart circle.ink { fill: var(--ink); } .hm-miss-chart circle.a { fill: var(--accent); }
+.hm-miss-chart .lab { font-size: 12px; } .hm-miss-chart text.ink { fill: var(--ink); } .hm-miss-chart text.a { fill: var(--accent); }
+.hm-miss-read { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; border-top: 1px solid var(--line-strong); padding-top: 14px; margin-top: 6px; }
+.hm-miss-read .k { display: block; font-family: var(--sans); font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-bottom: 4px; }
+.hm-miss-read b { font-family: var(--display); font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hm-miss-read .acc b { color: var(--accent); }
+.hm-miss-note { font-family: var(--sans); font-size: 12px; line-height: 1.55; color: var(--muted); margin: 14px 0 0; }
+
+/* ---------- low Earth orbit, to scale ---------- */
+.hm-orbit { background: #080c15; color: var(--paper-ink); --ink: #efeae0; --muted: #8e9bb2; --accent: #c9a55c; --line: rgba(201, 165, 92, 0.22); --line-strong: rgba(201, 165, 92, 0.4); padding: 0; }
+.hm-orbit .grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 0; }
+.hm-orbit figure { margin: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; background: radial-gradient(ellipse at 50% 100%, #0e1a33 0%, #080c15 70%); }
+.hm-orbit figure .fig { width: 100%; max-width: none; height: auto; }
+.hm-orbit .txt { padding: 84px 28px 84px 56px; max-width: 560px; }
+.hm-orbit .hm-k { color: var(--gold); }
+.hm-orbit .num { font-family: var(--display); font-weight: 400; font-size: clamp(54px, 7.4vw, 104px); line-height: 0.95; letter-spacing: -0.04em; color: var(--gold); margin: 18px 0 8px; font-variant-numeric: lining-nums; }
+.hm-orbit h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.12; letter-spacing: -0.02em; margin: 0 0 18px; }
+.hm-orbit p { font-size: 18px; line-height: 1.55; color: #c5cddb; margin: 0 0 18px; }
+.hm-orbit ol { list-style: none; margin: 26px 0 0; padding: 0; counter-reset: ch; font-family: var(--sans); }
+.hm-orbit li { border-top: 1px solid rgba(201, 165, 92, 0.25); }
+.hm-orbit li a { display: grid; grid-template-columns: 34px 1fr; gap: 8px; padding: 12px 0; color: #efeae0; font-size: 15px; line-height: 1.35; }
+.hm-orbit li a:hover { color: var(--gold); }
+.hm-orbit li i { font-style: normal; color: var(--gold); font-family: var(--display); font-size: 17px; }
+.hm-orbit .cred { font-family: var(--sans); font-size: 11.5px; color: #7f8ba0; margin: 0; padding: 10px 28px 14px; }
+
+/* ---------- a shock wave ---------- */
+.hm-flow { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); background: var(--bg); }
+.hm-flow figure { margin: 0; position: relative; min-height: 560px; background: #6f6f6f; }
+.hm-flow figure img { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 100%; object-fit: cover; object-position: 38% 55%; filter: contrast(0.92) brightness(0.92); }
+.hm-flow figure::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(0deg, rgba(0,0,0,0.72), rgba(0,0,0,0)); pointer-events: none; }
+.hm-flow figcaption { z-index: 1; }
+.hm-flow figcaption { position: absolute; left: 20px; bottom: 16px; right: 20px; font-family: var(--sans); font-size: 11.5px; line-height: 1.5; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.75); }
+.hm-flow .txt { padding: 84px 56px 84px 56px; max-width: 640px; }
+.hm-flow h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4.6vw, 64px); line-height: 1; letter-spacing: -0.03em; margin: 16px 0 22px; text-wrap: balance; }
+.hm-flow p { font-size: 19px; line-height: 1.55; color: var(--ink-2); margin: 0 0 18px; }
+.hm-trio { display: grid; grid-template-columns: repeat(3, auto); gap: 6px 26px; align-items: end; justify-content: start; margin: 28px 0 8px; padding: 18px 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+.hm-trio b { font-family: var(--display); font-weight: 400; font-size: clamp(40px, 5vw, 68px); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums tabular-nums; }
+.hm-trio b.hi { color: var(--accent); }
+.hm-trio span { font-family: var(--sans); font-size: 11.5px; line-height: 1.4; color: var(--muted); max-width: 11em; }
+.hm-flow .unit { font-family: var(--sans); font-size: 12px; color: var(--muted); margin: 0 0 20px; }
+.hm-flow .more { font-family: var(--sans); font-size: 14px; font-weight: 500; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+
+/* ---------- atlas ---------- */
+.hm-atlas { background: var(--night); color: var(--paper-ink); padding: 78px 0 70px; }
+.hm-atlas .head { display: flex; align-items: end; justify-content: space-between; gap: 30px; flex-wrap: wrap; margin-bottom: 26px; }
+.hm-atlas h2 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 5vw, 72px); line-height: 1; letter-spacing: -0.03em; margin: 12px 0 0; }
+.hm-atlas .hm-k { color: var(--gold); }
+.hm-atlas .sub { max-width: 30em; font-size: 17px; line-height: 1.5; color: #b6bdca; margin: 0; }
+
+/* ---------- two clocks ---------- */
+.hm-clocks { padding: 96px 0 86px; }
+.hm-clocks .pair { display: grid; grid-template-columns: 1fr 1fr; margin: 26px 0 22px; }
+.hm-clocks .pair > div { padding: 24px 0 18px; border-top: 3px solid var(--ink); }
+.hm-clocks .pair > div + div { border-top-color: var(--accent); padding-left: 40px; }
+.hm-clocks .big { font-family: var(--display); font-weight: 400; font-size: clamp(54px, 10.5vw, 156px); line-height: 0.92; letter-spacing: -0.045em; font-variant-numeric: lining-nums; }
+.hm-clocks .pair > div + div .big { color: var(--accent); }
+.hm-clocks .what { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 12px; max-width: 24em; }
+.hm-clocks h2 { font-family: var(--display); font-weight: 400; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 8px; max-width: 24ch; text-wrap: balance; }
+.hm-clocks .more { font-family: var(--sans); font-size: 14px; font-weight: 500; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px; }
+
+/* ---------- plain headlines ---------- */
+.hm-heads { border-top: 1px solid var(--line-strong); padding: 64px 0 40px; }
+.hm-heads h2 { font-family: var(--sans); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; margin: 0 0 8px; }
+.hm-heads ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 64px; }
+.hm-heads li { break-inside: avoid; border-top: 1px solid var(--line); }
+.hm-heads li a { display: block; padding: 20px 0 22px; }
+.hm-heads li q { quotes: none; display: block; font-family: var(--display); font-size: clamp(25px, 2.6vw, 34px); line-height: 1.12; letter-spacing: -0.02em; margin-bottom: 8px; text-wrap: balance; }
+.hm-heads li a:hover q { color: var(--accent); }
+.hm-heads li span { font-family: var(--sans); font-size: 12.5px; color: var(--muted); }
+
+/* ---------- provenance and credentials ---------- */
+.hm-prov { padding: 20px 0 20px; }
+.hm-end { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 18px 0 8px; }
+.hm-end p { font-size: 17px; line-height: 1.55; color: var(--ink-2); margin: 10px 0 0; }
+.hm-end a.ln { border-bottom: 1.5px solid var(--line-strong); }
+.hm-end a.ln:hover { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 980px) {
+  .hm-try .grid, .hm-orbit .grid, .hm-flow, .hm-end { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .hm-orbit .txt, .hm-flow .txt { padding: 40px 28px 56px; max-width: none; }
+  .hm-orbit .txt { padding-top: 12px; }
+  .hm-flow figure { min-height: 360px; }
+  .hm-cover .under { grid-template-columns: 1fr; gap: 24px; }
+  .hm-cover .go { justify-self: start; }
+  .hm-cover .cap { display: none; }
+  .hm-heads ol { columns: 1; }
+}
+@media (max-width: 640px) {
+  .hm .wrap { padding: 0 20px; }
+  .hm-cover { min-height: 84vh; }
+  .hm-cover .wrap { padding-top: 90px; padding-bottom: 36px; }
+  .hm-cover p { font-size: 18.5px; }
+  .hm-try { padding: 60px 0 56px; }
+  .hm-miss { padding: 16px 16px 16px; }
+  .hm-miss-read b { font-size: 36px; }
+  .hm-clocks .pair { grid-template-columns: 1fr; }
+  .hm-clocks .pair > div + div { padding-left: 0; }
+  .hm-trio { grid-template-columns: repeat(3, auto); gap: 4px 14px; }
+  .hm-flow .txt { padding: 32px 20px 48px; }
+  .hm-orbit .txt { padding: 10px 20px 48px; }
+}
+
+/* the two clocks, drawn to the same time scale */
+.hm-clocks .bar { height: 10px; background: var(--ink); margin-top: 18px; }
+.hm-clocks .pair > div + div .bar { background: var(--accent); }

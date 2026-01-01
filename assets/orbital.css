@@ -1,0 +1,585 @@
+/* Orbital Research — Contemporary Celestial Atlas (html.orbital)
+   Inspired by historic astronomical atlases, observatories, and scientific journals.
+   Midnight navy (#080c15), archival ivory (#efeae0 / #f5f2ea), silver (#b7c2d2),
+   and restrained antique gold (#c9a55c). Genuine Newsreader optical serif throughout.
+   Scoped strictly to html.orbital so it never bleeds into html.site, html.abyssal, or html.mdo. */
+
+html.orbital {
+  --display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --measure: 670px;
+  --wide: 1120px;
+
+  /* Archival ivory light mode */
+  --bg: #f5f2ea;
+  --bg-raised: #fbf9f3;
+  --surface: #ebe6da;
+  --ink: #141923;
+  --ink-2: #2d3544;
+  --muted: #5d6676;
+  --line: rgba(20, 25, 35, 0.14);
+  --line-strong: rgba(20, 25, 35, 0.28);
+  --accent: #8c6a28;           /* restrained antique bronze on paper */
+  --accent-2: #234b78;         /* deep celestial blue */
+  --warn: #9c5221;
+  --danger: #9e2f2f;
+  --accent-soft: rgba(140, 106, 40, 0.10);
+  --code-bg: #ebe5d8;
+  --hero-bg: #080c15;
+  --hero-ink: #efeae0;
+  --hero-muted: #9aa7ba;
+  --shadow: 0 1px 2px rgba(8, 12, 21, 0.06), 0 14px 36px rgba(8, 12, 21, 0.07);
+  color-scheme: light;
+}
+
+html.orbital[data-theme="dark"] {
+  --bg: #080c15;
+  --bg-raised: #0d1322;
+  --surface: #121a2d;
+  --ink: #efeae0;
+  --ink-2: #c5cddb;
+  --muted: #8492a8;
+  --line: rgba(201, 165, 92, 0.18);
+  --line-strong: rgba(201, 165, 92, 0.36);
+  --accent: #c9a55c;           /* antique gold on midnight navy */
+  --accent-2: #8eb8e0;         /* pale starlight silver-blue */
+  --warn: #d49653;
+  --danger: #d47164;
+  --accent-soft: rgba(201, 165, 92, 0.12);
+  --code-bg: #101728;
+  --hero-bg: #060911;
+  --hero-ink: #f2ede3;
+  --hero-muted: #98a6bb;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 18px 44px rgba(0, 0, 0, 0.48);
+  color-scheme: dark;
+}
+
+html.orbital body {
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.74;
+  background: var(--bg);
+  color: var(--ink);
+}
+html.orbital ::selection { background: var(--accent-soft); }
+html.orbital .progress span { background: var(--accent); }
+
+/* ---------- topbar & sitebar: understated observatory chrome ---------- */
+html.orbital .sitebar {
+  background: color-mix(in srgb, var(--bg) 94%, var(--hero-bg));
+  border-bottom: 1px solid var(--line);
+}
+html.orbital .topbar.productbar {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  border-bottom: 1px solid var(--line-strong);
+}
+html.orbital .topbar .product {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--ink);
+}
+html.orbital .topbar .product .pmark {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: none;
+}
+html.orbital .topbar nav a {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  border-radius: 0;
+  padding: 4px 2px;
+  margin: 0 8px;
+  border-bottom: 1.5px solid transparent;
+  background: transparent;
+}
+html.orbital .topbar nav a:hover { color: var(--ink); background: transparent; }
+html.orbital .topbar nav a[aria-current="page"] {
+  color: var(--accent);
+  background: transparent;
+  border-bottom-color: var(--accent);
+}
+@media (max-width: 860px) {
+  html.orbital .topbar nav a { margin: 0; padding: 8px 0; border-bottom: 0; }
+}
+
+/* ---------- hero: quiet celestial monograph title block (NO canvas, NO glowing dots, NO orange pills) ---------- */
+html.orbital .hero {
+  background: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 68px 0 44px;
+}
+html.orbital .hero canvas.field,
+html.orbital .hero::after { display: none; }
+html.orbital .hero .in {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+html.orbital .hero .kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+html.orbital .hero .kicker .dot { display: none; }
+html.orbital .hero h1 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(36px, 5vw, 62px);
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  max-width: 22ch;
+  margin: 0 0 20px;
+}
+html.orbital .hero .dek {
+  font-family: var(--serif);
+  font-size: clamp(19px, 1.9vw, 23px);
+  line-height: 1.52;
+  color: var(--ink-2);
+  max-width: 58ch;
+  margin: 0;
+}
+html.orbital .hero .meta {
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+html.orbital .hero .meta b { color: var(--ink); font-weight: 600; }
+html.orbital .hero .cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+html.orbital .hero .btn,
+html.orbital .hero .btn.primary,
+html.orbital .hero .btn.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--accent);
+  border-radius: 0;
+  padding: 6px 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: none;
+}
+html.orbital .hero .btn.primary { color: var(--accent); }
+html.orbital .hero .btn:hover { color: var(--accent); border-bottom-color: var(--ink); }
+
+/* ---------- editorial article layout & prose ---------- */
+html.orbital .page {
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 44px 28px 64px;
+}
+html.orbital .article-grid {
+  display: grid;
+  grid-template-columns: 185px minmax(0, var(--measure)) 1fr;
+  gap: 0 44px;
+  align-items: start;
+}
+html.orbital .article-grid > * { min-width: 0; }
+@media (max-width: 1020px) {
+  html.orbital .article-grid { grid-template-columns: 1fr; }
+  html.orbital .toc { display: none; }
+}
+html.orbital .toc {
+  position: sticky;
+  top: 96px;
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+html.orbital .toc a {
+  display: block;
+  padding: 5px 0;
+  color: var(--muted);
+  text-decoration: none;
+  line-height: 1.4;
+}
+html.orbital .toc a:hover,
+html.orbital .toc a.on { color: var(--accent); }
+
+html.orbital .prose {
+  font-family: var(--serif);
+  font-size: 18.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+html.orbital .prose p { margin: 0 0 1.25em; }
+html.orbital .prose p.lead {
+  font-size: 21.5px;
+  line-height: 1.56;
+  color: var(--ink);
+  margin-bottom: 1.5em;
+}
+html.orbital .prose strong { color: var(--ink); font-weight: 600; }
+html.orbital .prose h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 2.5em 0 0.7em;
+  padding-top: 0.9em;
+  border-top: 1px solid var(--line-strong);
+}
+html.orbital .prose h2 .sec-no {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+html.orbital .prose ul, html.orbital .prose ol {
+  margin: 0 0 1.4em;
+  padding-left: 1.3em;
+}
+html.orbital .prose li { margin-bottom: 0.65em; }
+html.orbital .prose code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+/* Equations */
+html.orbital .eq {
+  margin: 1.8em 0;
+  padding: 18px 20px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+html.orbital .eq .tag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+/* ---------- breakout scientific plates & embedded WebGL2/Canvas simulations ---------- */
+html.orbital .atlas-plate,
+html.orbital .atlas-sim {
+  margin: 2.4em 0 2.6em;
+  width: min(980px, calc(100vw - 56px));
+  max-width: calc(100% + 260px);
+}
+@media (max-width: 1180px) {
+  html.orbital .atlas-plate,
+  html.orbital .atlas-sim { width: 100%; max-width: 100%; }
+}
+html.orbital .atlas-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+  background: #080c15;
+}
+html.orbital .atlas-plate figcaption {
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 72ch;
+}
+html.orbital .atlas-plate figcaption strong { color: var(--ink); font-weight: 600; }
+
+html.orbital .atlas-sim {
+  border: 1px solid var(--line-strong);
+  background: #050811;
+}
+html.orbital .atlas-sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 12px 18px;
+  background: var(--bg-raised);
+  border-bottom: 1px solid var(--line);
+}
+html.orbital .atlas-sim-head .t {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+html.orbital .atlas-sim-head a.fs-link {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+html.orbital .atlas-sim-head a.fs-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+html.orbital .atlas-sim iframe {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 0;
+  background: #04070d;
+}
+html.orbital .atlas-sim.grand iframe { height: 660px; }
+@media (max-width: 760px) {
+  html.orbital .atlas-sim iframe,
+  html.orbital .atlas-sim.grand iframe { height: 440px; }
+}
+html.orbital .atlas-sim-key {
+  padding: 14px 18px;
+  background: var(--bg-raised);
+  border-top: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ink-2);
+}
+html.orbital .atlas-sim-key strong { color: var(--ink); }
+
+/* ---------- ruled epistemic ledger (NO rounded cards) ---------- */
+.tier-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  margin: 2em 0 2.4em;
+}
+.tier-ledger > div {
+  padding: 18px 20px 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tier-ledger > div:nth-child(even) {
+  padding-left: 22px;
+  padding-right: 0;
+  border-left: 1px solid var(--line);
+}
+.tier-ledger > div:nth-last-child(-n+2) { border-bottom: 0; }
+.tier-ledger .k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.tier-ledger p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+@media (max-width: 640px) {
+  .tier-ledger { grid-template-columns: 1fr; }
+  .tier-ledger > div,
+  .tier-ledger > div:nth-child(even) { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .tier-ledger > div:last-child { border-bottom: 0; }
+}
+
+/* ---------- clean scientific tables (booktabs style, zero outer box) ---------- */
+.orb-table-wrap {
+  position: relative;
+  overflow-x: auto;
+  margin: 2em 0 2.4em;
+}
+.orb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+}
+.orb-table th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 600;
+}
+.orb-table td {
+  padding: 10px 12px 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
+  vertical-align: top;
+}
+.orb-table tr:last-child td { border-bottom: 0; }
+.orb-table td.num { font-family: var(--mono); font-size: 12.5px; white-space: nowrap; }
+.orb-table td.acc { font-family: var(--mono); font-size: 12.5px; color: var(--accent); font-weight: 600; white-space: nowrap; }
+.orb-table td.acc2 { font-family: var(--mono); font-size: 12.5px; color: var(--danger); font-weight: 600; white-space: nowrap; }
+
+/* ---------- book-style chapter index on orbital/index.html & article footers ---------- */
+.atlas-chapters {
+  list-style: none;
+  margin: 40px 0 24px;
+  padding: 0;
+  border-top: 1.5px solid var(--line-strong);
+}
+.atlas-chapters li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  gap: 12px 28px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+.atlas-chapters .num {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--accent);
+}
+.atlas-chapters h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(23px, 2.4vw, 30px);
+  line-height: 1.18;
+  margin: 0 0 8px;
+}
+.atlas-chapters h3 a { color: var(--ink); text-decoration: none; }
+.atlas-chapters h3 a:hover { color: var(--accent); }
+.atlas-chapters p {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+.atlas-chapters .sim-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+}
+.atlas-chapters .sim-link:hover { border-bottom-color: var(--accent); }
+@media (max-width: 760px) {
+  .atlas-chapters li { grid-template-columns: 1fr; gap: 6px; }
+}
+
+.orb-series-nav {
+  margin: 3.4em 0 1.4em;
+  padding-top: 1.6em;
+  border-top: 1.5px solid var(--line-strong);
+}
+.orb-series-nav .label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.orb-series-nav ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+@media (max-width: 760px) { .orb-series-nav ol { grid-template-columns: 1fr; } }
+.orb-series-nav li a {
+  display: block;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--ink-2);
+}
+.orb-series-nav li.cur a { border-top: 2px solid var(--accent); color: var(--ink); }
+.orb-series-nav li a:hover { border-top-color: var(--accent); color: var(--ink); }
+.orb-series-nav li .n {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.orb-series-nav li strong {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 16.5px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.orb-prevnext {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 1.8em 0 2em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--line);
+}
+.orb-prevnext a {
+  text-decoration: none;
+  color: var(--ink);
+}
+.orb-prevnext a.next { text-align: right; margin-left: auto; }
+.orb-prevnext small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.orb-prevnext b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 17px;
+}
+.orb-prevnext a:hover b { color: var(--accent); }
+
+/* ---------- footer ---------- */
+html.orbital .foot {
+  border-top: 1px solid var(--line-strong);
+  background: var(--bg);
+}
+html.orbital .foot b { font-family: var(--serif); font-weight: 500; }
+
+/* Audit note: where a chapter's model is optimistic (used on chapters that carry one; no effect elsewhere) */
+html.orbital .limits { margin: 2.2em 0; padding: 20px 24px 6px; border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); background: var(--bg-raised); max-width: var(--measure); }
+html.orbital .limits h3 { font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.13em; text-transform: uppercase; margin: 0 0 12px; color: var(--accent); }
+html.orbital .limits p { font-size: 17px; line-height: 1.55; }

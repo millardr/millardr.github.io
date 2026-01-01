@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 // ASAT &amp; Kessler Sandbox</title>
+<style>
+  :root {
+    --bg: #04070d;
+    --glass: rgba(6, 11, 20, 0.78);
+    --glass-hi: rgba(12, 21, 37, 0.88);
+    --border: rgba(126, 170, 232, 0.16);
+    --border-hi: rgba(56, 189, 248, 0.45);
+    --text: #dce7f7;
+    --muted: #6f84a3;
+    --cyan: #38bdf8;
+    --indigo: #6366f1;
+    --crimson: #f43f5e;
+    --amber: #f59e0b;
+    --emerald: #34d399;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.35;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #glCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    cursor: grab;
+    background: var(--bg);
+  }
+  #glCanvas:active {
+    cursor: grabbing;
+  }
+
+  /* Crisp hairline dark-glass panels */
+  .hud-panel {
+    position: fixed;
+    z-index: 10;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Top-Left Title Badge */
+  #titleBadge {
+    top: 14px;
+    left: 16px;
+    padding: 9px 13px;
+    pointer-events: none;
+  }
+  .badge-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #eaf2ff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    flex-shrink: 0;
+  }
+  .badge-sub {
+    margin-top: 2px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+
+  /* Top-Right Telemetry HUD */
+  #telemetryHud {
+    top: 14px;
+    right: 16px;
+    padding: 9px 13px;
+    min-width: 248px;
+    pointer-events: none;
+  }
+  .tel-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    row-gap: 4px;
+    align-items: center;
+  }
+  .tel-k {
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+  }
+  .tel-v {
+    text-align: right;
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: #e6effc;
+    letter-spacing: 0.03em;
+  }
+  .tel-v.ok { color: var(--emerald); }
+  .tel-v.warn { color: var(--amber); }
+  .tel-v.crit { color: var(--crimson); }
+  .tel-v.cyan { color: var(--cyan); }
+
+  .blowback-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 1px 7px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border: 1px solid rgba(126, 170, 232, 0.2);
+    background: rgba(15, 23, 42, 0.7);
+  }
+  .blowback-pill.standby { color: var(--muted); border-color: rgba(111, 132, 163, 0.28); }
+  .blowback-pill.zero { color: var(--cyan); border-color: rgba(56, 189, 248, 0.4); background: rgba(56, 189, 248, 0.09); }
+  .blowback-pill.subcrit { color: var(--emerald); border-color: rgba(52, 211, 153, 0.38); background: rgba(52, 211, 153, 0.09); }
+  .blowback-pill.runaway { color: var(--crimson); border-color: rgba(244, 63, 94, 0.52); background: rgba(244, 63, 94, 0.14); }
+
+  /* Bottom-Left War-Planner Controls (3 compact rows above 84px trace) */
+  #controlsPanel {
+    left: 16px;
+    bottom: 96px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: calc(100vw - 32px);
+  }
+  .ctrl-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+  .seg-group {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(4, 7, 13, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .seg-btn, .act-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    padding: 4px 8px;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    white-space: nowrap;
+  }
+  .seg-btn + .seg-btn {
+    border-left: 1px solid rgba(126, 170, 232, 0.12);
+  }
+  .seg-btn:hover {
+    color: var(--text);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .seg-btn.active {
+    color: #eef6ff;
+    background: rgba(56, 189, 248, 0.2);
+    font-weight: 600;
+  }
+  .seg-btn.active.solar-min {
+    color: #ffe4e8;
+    background: rgba(244, 63, 94, 0.22);
+  }
+  .ctrl-sep {
+    color: rgba(111, 132, 163, 0.45);
+    font-size: 10px;
+    padding: 0 1px;
+  }
+
+  .act-btn {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: rgba(9, 15, 27, 0.85);
+    color: #cfe0f5;
+    padding: 5px 10px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .act-btn:hover {
+    border-color: var(--border-hi);
+    background: rgba(20, 34, 58, 0.92);
+    color: #ffffff;
+  }
+  .act-btn.armed-asat {
+    border-color: rgba(244, 63, 94, 0.65);
+    background: rgba(244, 63, 94, 0.16);
+    color: #ffdce3;
+  }
+  .act-btn.armed-popup {
+    border-color: rgba(56, 189, 248, 0.65);
+    background: rgba(56, 189, 248, 0.16);
+    color: #e0f5ff;
+  }
+  .act-btn.armed-ring {
+    border-color: rgba(245, 158, 11, 0.65);
+    background: rgba(245, 158, 11, 0.16);
+    color: #ffefc8;
+  }
+  .act-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-crimson { background: var(--crimson); box-shadow: 0 0 6px var(--crimson); }
+  .dot-cyan { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
+  .dot-amber { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+
+  .reset-btn {
+    border: 1px solid rgba(126, 170, 232, 0.22);
+    border-radius: 4px;
+    background: rgba(8, 13, 24, 0.85);
+    color: #9cb0cc;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .reset-btn:hover {
+    color: #ffffff;
+    border-color: rgba(126, 170, 232, 0.5);
+    background: rgba(22, 34, 56, 0.9);
+  }
+  .cam-hint {
+    margin-left: 6px;
+    font-size: 9.5px;
+    letter-spacing: 0.06em;
+    color: rgba(111, 132, 163, 0.65);
+  }
+
+  /* Bottom 84px Live Trace Strip */
+  #traceBar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 84px;
+    z-index: 12;
+    background: rgba(4, 8, 15, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(126, 170, 232, 0.16);
+  }
+  #traceCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  body.embed #titleBadge { display: none; }
+  body.embed #telemetryHud { top: 12px; right: 12px; }
+</style>
+</head>
+<body>
+
+<canvas id="glCanvas"></canvas>
+
+<div id="titleBadge" class="hud-panel">
+  <div class="badge-title"><span class="badge-dot"></span>02 // ASAT &amp; KESSLER SANDBOX</div>
+  <div class="badge-sub">3D Orbital Shell + Heavy-Chunk Drag Dynamics</div>
+</div>
+
+<div id="telemetryHud" class="hud-panel">
+  <div class="tel-grid">
+    <span class="tel-k">SHELL</span>
+    <span class="tel-v cyan" id="hudShell">550 km</span>
+
+    <span class="tel-k">R0_CAT</span>
+    <span class="tel-v" id="hudR0">0.18</span>
+
+    <span class="tel-k">SURVIVAL</span>
+    <span class="tel-v ok" id="hudSurvival">100.0%</span>
+
+    <span class="tel-k">HEAVY CHUNKS</span>
+    <span class="tel-v" id="hudChunks">0</span>
+
+    <span class="tel-k">CLOCK</span>
+    <span class="tel-v" id="hudClock">T + 0.0 yr</span>
+
+    <span class="tel-k">BLOWBACK</span>
+    <span class="tel-v"><span id="hudBlowback" class="blowback-pill standby">STANDBY</span></span>
+  </div>
+</div>
+
+<div id="controlsPanel" class="hud-panel">
+  <!-- Row 1: Target Shell & Constellation -->
+  <div class="ctrl-row">
+    <div class="seg-group" id="shellGroup">
+      <button class="seg-btn" data-shell="350">350 km</button>
+      <button class="seg-btn active" data-shell="550">550 km</button>
+      <button class="seg-btn" data-shell="850">850 km</button>
+    </div>
+    <span class="ctrl-sep">·</span>
+    <div class="seg-group" id="constGroup">
+      <button class="seg-btn active" data-n="10000">10k</button>
+      <button class="seg-btn" data-n="100000">100k</button>
+      <button class="seg-btn" data-n="1000000">1M</button>
+    </div>
+    <span class="ctrl-sep">·</span>
+    <div class="seg-group" id="solarGroup">
+      <button class="seg-btn active" data-solar="solar_max">Solar Max (2025)</button>
+      <button class="seg-btn" data-solar="solar_min">Solar Min (2030)</button>
+    </div>
+  </div>
+
+  <!-- Row 2: Fire Weapon -->
+  <div class="ctrl-row">
+    <button class="act-btn" id="btnAsat">
+      <span class="act-dot dot-crimson"></span>Direct-Ascent / Dirty Bomb
+    </button>
+    <button class="act-btn" id="btnPopup">
+      <span class="act-dot dot-cyan"></span>Sub-Orbital Pop-Up Curtain
+    </button>
+    <button class="act-btn" id="btnRing">
+      <span class="act-dot dot-amber"></span>Crossing Pellet Ring
+    </button>
+  </div>
+
+  <!-- Row 3: Reset -->
+  <div class="ctrl-row">
+    <button class="reset-btn" id="btnReset">Reset</button>
+    <button class="reset-btn" id="btnPause">Pause</button>
+    <span class="cam-hint" id="modeHint">DRAG ORBIT · WHEEL ZOOM</span>
+  </div>
+</div>
+
+<div id="traceBar">
+  <canvas id="traceCanvas"></canvas>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // 1. EXACT PHYSICAL CONSTANTS & ORBITAL_SHELLS.PY / POP_UP_CURTAIN.PY MODEL
+  // =========================================================================
+  const R_EARTH = 6371000.0;
+  const MU_EARTH = 3.986004418e14;
+  const J2_EARTH = 1.08262668e-3;
+  const SECONDS_PER_DAY = 86400.0;
+  const SECONDS_PER_YEAR = 365.25 * SECONDS_PER_DAY;
+  const DEG2RAD = Math.PI / 180.0;
+
+  const ALT_KM_GRID = [
+    200, 250, 300, 350, 400, 450, 500, 550, 600,
+    650, 700, 750, 800, 900, 1000, 1200, 1500, 2000
+  ];
+  const RHO_MOD_GRID = [
+    2.789e-10, 7.248e-11, 2.418e-11, 9.518e-12, 3.725e-12, 1.585e-12,
+    6.967e-13, 3.160e-13, 1.454e-13, 7.100e-14, 3.614e-14, 1.950e-14,
+    1.170e-14, 5.245e-15, 3.019e-15, 1.400e-15, 5.500e-16, 1.800e-16
+  ];
+  const LOG_RHO_GRID = RHO_MOD_GRID.map(Math.log);
+  const SOLAR_SCALES = {
+    solar_min: 0.20,
+    moderate: 1.00,
+    solar_max: 3.20
+  };
+
+  function clamp(x, lo, hi) {
+    return x < lo ? lo : (x > hi ? hi : x);
+  }
+
+  function atmosphericDensity(altKm, solarActivity) {
+    const h = clamp(altKm, ALT_KM_GRID[0], ALT_KM_GRID[ALT_KM_GRID.length - 1]);
+    let idx = 0;
+    while (idx < ALT_KM_GRID.length - 2 && h > ALT_KM_GRID[idx + 1]) {
+      idx++;
+    }
+    const h0 = ALT_KM_GRID[idx];
+    const h1 = ALT_KM_GRID[idx + 1];
+    const t = (h - h0) / (h1 - h0);
+    const logRho = LOG_RHO_GRID[idx] + t * (LOG_RHO_GRID[idx + 1] - LOG_RHO_GRID[idx]);
+    const scale = SOLAR_SCALES[solarActivity] || 1.0;
+    const hWeight = clamp((h - 180.0) / 300.0, 0.2, 1.0);
+    const mult = Math.exp(Math.log(scale) * hWeight);
+    return Math.exp(logRho) * mult;
+  }
+
+  function dragDecayRateMS(altKm, bCoeff, solarActivity) {
+    const rho = atmosphericDensity(altKm, solarActivity);
+    const r = R_EARTH + altKm * 1000.0;
+    const v = Math.sqrt(MU_EARTH / r);
+    return rho * bCoeff * v * r;
+  }
+
+  function shellResidenceTimeYears(altKm, thicknessKm, bCoeff, solarActivity) {
+    const dhDt = dragDecayRateMS(altKm, bCoeff, solarActivity);
+    if (dhDt <= 0.0) return 1e6;
+    return (thicknessKm * 1000.0) / dhDt / SECONDS_PER_YEAR;
+  }
+
+  function shellVolume(altM, thicknessM) {
+    const rIn = R_EARTH + altM - 0.5 * thicknessM;
+    const rOut = R_EARTH + altM + 0.5 * thicknessM;
+    return (4.0 / 3.0) * Math.PI * (rOut * rOut * rOut - rIn * rIn * rIn);
+  }
+
+  function orbitalVelocity(altM) {
+    return Math.sqrt(MU_EARTH / (R_EARTH + altM));
+  }
+
+  function orbitalPeriod(altM) {
+    const r = R_EARTH + altM;
+    return 2.0 * Math.PI * Math.sqrt((r * r * r) / MU_EARTH);
+  }
+
+  function nasaBreakupFragments(targetMassKg, impactorMassKg, relVelKmS = 10.5, minSizeM = 0.01) {
+    const vMS = relVelKmS * 1000.0;
+    const eKinetic = 0.5 * impactorMassKg * vMS * vMS;
+    const specEnergyJPerG = (eKinetic / Math.max(targetMassKg, 1e-6)) / 1000.0;
+    const isCat = specEnergyJPerG >= 40.0;
+    const mEff = isCat ? (targetMassKg + impactorMassKg) : (impactorMassKg * relVelKmS * relVelKmS);
+    return {
+      count: 0.1 * Math.pow(mEff, 0.75) * Math.pow(minSizeM, -1.71),
+      isCat
+    };
+  }
+
+  function catastrophicFragmentFraction(satMassKg = 800.0, relVelKmS = 10.5, minLethalM = 0.01) {
+    const vMS = relVelKmS * 1000.0;
+    const mCatKg = (2.0 * 40000.0 * satMassKg) / (vMS * vMS);
+    const lCatM = Math.max(minLethalM, Math.pow(mCatKg / 150.0, 1.0 / 2.5));
+    const fracCat = Math.min(1.0, Math.pow(lCatM / minLethalM, -1.71));
+    return { mCatKg, lCatM, fracCat };
+  }
+
+  // Exact B_cat = 0.05, B_small = 0.22 shell R0_cat computation
+  const SAT_MASS_KG = 800.0;
+  const SAT_AREA_M2 = 20.0;
+  const REL_VEL_KMS = 10.5;
+  const B_SAT = 0.041;
+  const B_SMALL = 0.22;
+  const B_CAT = 0.05;
+  const AVOID_TRACK_NOM = 0.99;
+  const AVOID_CAT_NOM = 0.50;
+  const AVOID_SMALL = 0.05;
+  const AVOID_SAT_REF = 100000.0;
+  const AVOID_FRAG_REF = 5.0e6;
+  const AVOID_TRACK_MIN = 0.50;
+  const AVOID_CAT_MIN = 0.10;
+
+  const { count: N_LETHAL_REF } = nasaBreakupFragments(SAT_MASS_KG, 10.0, REL_VEL_KMS, 0.01);
+  const { fracCat: P_CAT_GIVEN_HIT } = catastrophicFragmentFraction(SAT_MASS_KG, REL_VEL_KMS, 0.01);
+  const N_FRAG_CAT_SS = nasaBreakupFragments(SAT_MASS_KG, SAT_MASS_KG, REL_VEL_KMS, 0.01).count;
+  const N_FRAG_CAT_SF = nasaBreakupFragments(SAT_MASS_KG, 1.0, REL_VEL_KMS, 0.01).count;
+  const N_FRAG_NONCAT_SF = nasaBreakupFragments(SAT_MASS_KG, 0.015, REL_VEL_KMS, 0.01).count;
+  const N_FRAG_BREAKUP_50KG = nasaBreakupFragments(SAT_MASS_KG, 50.0, REL_VEL_KMS, 0.01).count;
+
+  function computeShellR0Cat(altKm, nSats, solarActivity, effAvoidCatOverride = null) {
+    const thicknessKm = 50.0;
+    const inShellFrac = 0.40;
+    const tauCatYr = shellResidenceTimeYears(altKm, thicknessKm, B_CAT, solarActivity);
+    const vShell = shellVolume(altKm * 1000.0, thicknessKm * 1000.0);
+    const vRelMS = REL_VEL_KMS * 1000.0;
+    const pHitCat = (nSats / vShell) * SAT_AREA_M2 * vRelMS * (tauCatYr * SECONDS_PER_YEAR);
+    const r0Derelict = (N_LETHAL_REF * P_CAT_GIVEN_HIT * inShellFrac) * pHitCat;
+    const av = effAvoidCatOverride === null ? AVOID_CAT_NOM : effAvoidCatOverride;
+    return {
+      r0Active: r0Derelict * (1.0 - av),
+      r0Derelict,
+      tauCatYr
+    };
+  }
+
+  function computeBallisticPopupMetrics(apogeeKm) {
+    const rA = R_EARTH + apogeeKm * 1000.0;
+    const rBot = rA - 25000.0;
+    const rKarman = R_EARTH + 100000.0;
+    function halfTime(r0) {
+      const x = clamp(r0 / rA, 0.0, 1.0);
+      return Math.sqrt((rA * rA * rA) / (2.0 * MU_EARTH)) * (Math.acos(Math.sqrt(x)) + Math.sqrt(x * (1.0 - x)));
+    }
+    const hangInShellS = 2.0 * halfTime(rBot);
+    const exoatmS = 2.0 * halfTime(rKarman);
+    const totalMin = exoatmS / 60.0 + 3.0;
+    const vSat = orbitalVelocity(apogeeKm * 1000.0);
+    return {
+      rA,
+      rKarman,
+      hangInShellS,
+      exoatmS,
+      totalMin,
+      closingKmS: vSat / 1000.0
+    };
+  }
+
+  function computeCrossingRingMetrics(altKm) {
+    const vOrb = orbitalVelocity(altKm * 1000.0);
+    const cosG = Math.cos(53.0 * DEG2RAD) * Math.cos(97.6 * DEG2RAD);
+    const vRel = vOrb * Math.sqrt(Math.max(0.1, 2.0 * (1.0 - cosG)));
+    const tOrb = orbitalPeriod(altKm * 1000.0);
+    const rOrb = R_EARTH + altKm * 1000.0;
+    const rTube = 7500.0;
+    const vRing = (2.0 * Math.PI * rOrb) * Math.PI * rTube * rTube;
+    const sinCross = Math.sqrt(Math.max(0.05, 1.0 - cosG * cosG));
+    const timeInRingS = 2.0 * (2.0 * rTube) / (vOrb * sinCross);
+    const duty = timeInRingS / tOrb;
+    const nPellets = 2000000.0;
+    const rhoPel = nPellets / vRing;
+    const killsPerSatPerYr = rhoPel * SAT_AREA_M2 * vRel * duty * SECONDS_PER_YEAR;
+    return { vRelKmS: vRel / 1000.0, killsPerSatPerYr, refPellets: nPellets };
+  }
+
+  // Visual radius mapping: exact 1.08 (350 km), 1.16 (550 km), 1.26 (850 km)
+  function altKmToVisR(altKm) {
+    if (altKm <= 0) return 1.0;
+    if (altKm <= 100) return 1.0 + (altKm / 100.0) * 0.022;
+    if (altKm <= 350) return 1.022 + ((altKm - 100.0) / 250.0) * (1.080 - 1.022);
+    if (altKm <= 550) return 1.080 + ((altKm - 350.0) / 200.0) * (1.160 - 1.080);
+    if (altKm <= 850) return 1.160 + ((altKm - 550.0) / 300.0) * (1.260 - 1.160);
+    return 1.260 + ((altKm - 850.0) / 350.0) * 0.105;
+  }
+
+  // =========================================================================
+  // 2. MULTI-SHELL COUPLED ODE STATE (250 km .. 950 km, 50 km bins -> 15 shells)
+  // =========================================================================
+  const SHELL_ALTS = [];
+  for (let a = 250; a <= 950; a += 50) SHELL_ALTS.push(a);
+  const M_SHELLS = SHELL_ALTS.length;
+  const SHELL_DH = 50.0;
+  const SHELL_VOLS = SHELL_ALTS.map(a => shellVolume(a * 1000.0, SHELL_DH * 1000.0));
+  const V_REL_YR = REL_VEL_KMS * 1000.0 * SECONDS_PER_YEAR;
+  const A_SS = 4.0 * SAT_AREA_M2;
+  const A_SF = SAT_AREA_M2;
+
+  function shellIndexForAlt(altKm) {
+    let best = 0;
+    let dBest = Infinity;
+    for (let i = 0; i < M_SHELLS; i++) {
+      const d = Math.abs(SHELL_ALTS[i] - altKm);
+      if (d < dBest) { dBest = d; best = i; }
+    }
+    return best;
+  }
+
+  const ode = {
+    S: new Float64Array(M_SHELLS),
+    D: new Float64Array(M_SHELLS),
+    F_small: new Float64Array(M_SHELLS),
+    F_cat: new Float64Array(M_SHELLS),
+    ringPellets: new Float64Array(M_SHELLS),
+    dS: new Float64Array(M_SHELLS),
+    dD: new Float64Array(M_SHELLS),
+    dF_small: new Float64Array(M_SHELLS),
+    dF_cat: new Float64Array(M_SHELLS),
+    pendingCatVisual: 0,
+    pendingKillVisual: 0,
+    lastEffCat: AVOID_CAT_NOM
+  };
+
+  function resetOde(targetAltKm, constellationN) {
+    ode.S.fill(0);
+    ode.D.fill(0);
+    ode.F_small.fill(0);
+    ode.F_cat.fill(0);
+    ode.ringPellets.fill(0);
+    ode.S[shellIndexForAlt(targetAltKm)] = constellationN;
+    ode.pendingCatVisual = 0;
+    ode.pendingKillVisual = 0;
+    ode.lastEffCat = AVOID_CAT_NOM;
+  }
+
+  function stepOde(dtYr, solarActivity, targetShellIdx) {
+    if (dtYr <= 0) return;
+    // Adaptive sub-stepping so 1M constellations never overshoot or go negative
+    let totalS = 0, totalD = 0, totalF = 0;
+    for (let k = 0; k < M_SHELLS; k++) {
+      totalS += ode.S[k];
+      totalD += ode.D[k];
+      totalF += ode.F_small[k] + ode.F_cat[k];
+    }
+    if (totalS + totalD + totalF <= 0) return;
+
+    const nSub = clamp(Math.ceil(dtYr * (totalS > 200000 ? 36 : (totalS > 20000 ? 18 : 8))), 4, 48);
+    const h = dtYr / nSub;
+
+    const kDragSat = new Float64Array(M_SHELLS);
+    const kDragSmall = new Float64Array(M_SHELLS);
+    const kDragCat = new Float64Array(M_SHELLS);
+    for (let k = 0; k < M_SHELLS; k++) {
+      kDragSat[k] = 1.0 / Math.max(1e-4, shellResidenceTimeYears(SHELL_ALTS[k], SHELL_DH, B_SAT, solarActivity));
+      kDragSmall[k] = 1.0 / Math.max(1e-4, shellResidenceTimeYears(SHELL_ALTS[k], SHELL_DH, B_SMALL, solarActivity));
+      kDragCat[k] = 1.0 / Math.max(1e-4, shellResidenceTimeYears(SHELL_ALTS[k], SHELL_DH, B_CAT, solarActivity));
+    }
+
+    const ringFactor = new Float64Array(M_SHELLS);
+    for (let k = 0; k < M_SHELLS; k++) {
+      if (ode.ringPellets[k] > 0) {
+        const m = computeCrossingRingMetrics(SHELL_ALTS[k]);
+        ringFactor[k] = m.killsPerSatPerYr * (ode.ringPellets[k] / m.refPellets);
+      }
+    }
+
+    for (let sub = 0; sub < nSub; sub++) {
+      ode.dS.fill(0);
+      ode.dD.fill(0);
+      ode.dF_small.fill(0);
+      ode.dF_cat.fill(0);
+
+      for (let k = 0; k < M_SHELLS; k++) {
+        const s = Math.max(0, ode.S[k]);
+        const d = Math.max(0, ode.D[k]);
+        const fs = Math.max(0, ode.F_small[k]);
+        const fc = Math.max(0, ode.F_cat[k]);
+
+        // Coupled avoidance saturation
+        const load = (s + d + fc) / AVOID_SAT_REF + (fs + fc) / AVOID_FRAG_REF;
+        const avail = 1.0 / (1.0 + load * load);
+        const effTrack = AVOID_TRACK_MIN + (AVOID_TRACK_NOM - AVOID_TRACK_MIN) * avail;
+        const effCat = AVOID_CAT_MIN + (AVOID_CAT_NOM - AVOID_CAT_MIN) * avail;
+        if (k === targetShellIdx) ode.lastEffCat = effCat;
+
+        const invVol = V_REL_YR / SHELL_VOLS[k];
+        const c_ss = 0.5 * s * s * A_SS * invVol * (1.0 - effTrack);
+        const c_sd = s * d * A_SS * invVol * (1.0 - effTrack);
+        const c_dd = 0.5 * d * d * A_SS * invVol;
+        const c_sf_s = s * fs * A_SF * invVol * (1.0 - AVOID_SMALL);
+        const c_sf_c = s * fc * A_SF * invVol * (1.0 - effCat);
+        const c_df_s = d * fs * A_SF * invVol;
+        const c_df_c = d * fc * A_SF * invVol;
+
+        // Crossing pellet ring kills
+        const c_ring_s = ringFactor[k] * s;
+        const c_ring_d = ringFactor[k] * d;
+
+        const sCatLoss = 2.0 * c_ss + c_sd + c_sf_c;
+        const sKillLoss = c_sf_s + c_ring_s;
+
+        ode.dS[k] -= (sCatLoss + sKillLoss);
+        ode.dD[k] += sKillLoss - c_sd - 2.0 * c_dd - c_df_c - c_ring_d;
+
+        if (k === targetShellIdx) {
+          ode.pendingCatVisual += sCatLoss * h;
+          ode.pendingKillVisual += sKillLoss * h;
+        }
+
+        const fragGenCat = (c_ss + c_sd + c_dd) * N_FRAG_CAT_SS + (c_sf_c + c_df_c) * N_FRAG_CAT_SF;
+        const genCat = fragGenCat * P_CAT_GIVEN_HIT;
+        const genSmall = fragGenCat * (1.0 - P_CAT_GIVEN_HIT) + (c_sf_s + c_df_s + c_ring_s + c_ring_d) * N_FRAG_NONCAT_SF;
+
+        // 50% parent, 25% k-1, 25% k+1
+        if (k === 0) {
+          ode.dF_small[k] += 0.75 * genSmall;
+          ode.dF_cat[k] += 0.75 * genCat;
+          ode.dF_small[k + 1] += 0.25 * genSmall;
+          ode.dF_cat[k + 1] += 0.25 * genCat;
+        } else if (k === M_SHELLS - 1) {
+          ode.dF_small[k] += 0.75 * genSmall;
+          ode.dF_cat[k] += 0.75 * genCat;
+          ode.dF_small[k - 1] += 0.25 * genSmall;
+          ode.dF_cat[k - 1] += 0.25 * genCat;
+        } else {
+          ode.dF_small[k] += 0.50 * genSmall;
+          ode.dF_cat[k] += 0.50 * genCat;
+          ode.dF_small[k - 1] += 0.25 * genSmall;
+          ode.dF_cat[k - 1] += 0.25 * genCat;
+          ode.dF_small[k + 1] += 0.25 * genSmall;
+          ode.dF_cat[k + 1] += 0.25 * genCat;
+        }
+
+        // Downward drag transport
+        ode.dD[k] -= kDragSat[k] * d;
+        ode.dF_small[k] -= kDragSmall[k] * fs;
+        ode.dF_cat[k] -= kDragCat[k] * fc;
+        if (k < M_SHELLS - 1) {
+          ode.dD[k] += kDragSat[k + 1] * Math.max(0, ode.D[k + 1]);
+          ode.dF_small[k] += kDragSmall[k + 1] * Math.max(0, ode.F_small[k + 1]);
+          ode.dF_cat[k] += kDragCat[k + 1] * Math.max(0, ode.F_cat[k + 1]);
+        }
+      }
+
+      for (let k = 0; k < M_SHELLS; k++) {
+        ode.S[k] = Math.max(0, ode.S[k] + ode.dS[k] * h);
+        ode.D[k] = Math.max(0, ode.D[k] + ode.dD[k] * h);
+        ode.F_small[k] = Math.max(0, ode.F_small[k] + ode.dF_small[k] * h);
+        ode.F_cat[k] = Math.max(0, ode.F_cat[k] + ode.dF_cat[k] * h);
+
+        if (ode.ringPellets[k] > 0) {
+          // Ring pellets drag down into lower shells over time
+          const loss = Math.min(ode.ringPellets[k], ode.ringPellets[k] * kDragCat[k] * 1.4 * h);
+          ode.ringPellets[k] -= loss;
+          if (k > 0) ode.ringPellets[k - 1] += loss * 0.85;
+          if (ode.ringPellets[k] < 1.0) ode.ringPellets[k] = 0;
+        }
+      }
+    }
+  }
+
+  // =========================================================================
+  // 3. WEBGL2 ENGINE & SHADERS
+  // =========================================================================
+  const glCanvas = document.getElementById("glCanvas");
+  const gl = glCanvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
+  if (!gl) {
+    document.body.innerHTML = '<div style="padding:24px;color:#f43f5e;font-family:monospace;">WebGL2 is required to run this sandbox.</div>';
+    return;
+  }
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      const log = gl.getShaderInfoLog(sh);
+      console.error("Shader compile error:", log, "\n", src);
+      throw new Error("Shader compile error: " + log);
+    }
+    return sh;
+  }
+
+  function createProgram(vsSrc, fsSrc) {
+    const vs = compileShader(gl.VERTEX_SHADER, vsSrc);
+    const fs = compileShader(gl.FRAGMENT_SHADER, fsSrc);
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      const log = gl.getProgramInfoLog(prog);
+      console.error("Program link error:", log);
+      throw new Error("Program link error: " + log);
+    }
+    gl.deleteShader(vs);
+    gl.deleteShader(fs);
+    return prog;
+  }
+
+  // --- Earth Shader ---
+  const EARTH_VS = `#version 300 es
+layout(location = 0) in vec3 a_pos;
+layout(location = 1) in vec3 a_norm;
+
+uniform mat4 u_mvp;
+uniform mat4 u_model;
+
+out vec3 v_worldPos;
+out vec3 v_worldNorm;
+out vec3 v_localPos;
+
+void main() {
+  vec4 wp = u_model * vec4(a_pos, 1.0);
+  v_worldPos = wp.xyz;
+  v_worldNorm = normalize(mat3(u_model) * a_norm);
+  v_localPos = a_pos;
+  gl_Position = u_mvp * vec4(a_pos, 1.0);
+}`;
+
+  const EARTH_FS = `#version 300 es
+precision highp float;
+
+in vec3 v_worldPos;
+in vec3 v_worldNorm;
+in vec3 v_localPos;
+
+uniform vec3 u_camPos;
+uniform vec3 u_sunDir;
+uniform float u_reentryGlow;
+
+out vec4 fragColor;
+
+// Smooth procedural spherical harmonics continent silhouette
+float continentField(vec3 p) {
+  float f = 0.0;
+  f += 0.55 * sin(p.x * 3.1 + 0.4) * cos(p.z * 2.7 - 0.3) * sin(p.y * 2.2 + 0.5);
+  f += 0.32 * cos(p.x * 5.8 - p.z * 4.3 + 1.1) * cos(p.y * 4.1 - 0.4);
+  f += 0.18 * sin(p.x * 11.0 + p.y * 8.5) * cos(p.z * 9.7 + 0.8);
+  f += 0.10 * sin(p.z * 17.3 - p.x * 13.1) * sin(p.y * 14.0);
+  return f;
+}
+
+void main() {
+  vec3 N = normalize(v_worldNorm);
+  vec3 V = normalize(u_camPos - v_worldPos);
+  vec3 L = normalize(u_sunDir);
+  vec3 P = normalize(v_localPos);
+
+  float land = smoothstep(0.06, 0.14, continentField(P));
+  float coast = smoothstep(0.04, 0.09, continentField(P)) * (1.0 - smoothstep(0.09, 0.16, continentField(P)));
+
+  // Dark matte tactical globe palette anchored at #070c16
+  vec3 oceanCol = vec3(0.020, 0.036, 0.068);
+  vec3 landCol  = vec3(0.044, 0.072, 0.125);
+  vec3 baseCol  = mix(oceanCol, landCol, land);
+  baseCol += vec3(0.08, 0.18, 0.32) * coast * 0.45;
+
+  // Seamless spherical graticule (sin(6*theta) = 0 every 30 deg, zero seam at +-PI)
+  float lat = asin(clamp(P.y, -1.0, 1.0));
+  float lon = atan(P.z, P.x);
+  float dLat = abs(sin(lat * 6.0));
+  float dLon = abs(sin(lon * 6.0)) * max(0.18, cos(lat));
+  float gridLat = 1.0 - smoothstep(0.0, 0.022, dLat);
+  float gridLon = 1.0 - smoothstep(0.0, 0.022, dLon);
+  float equator = 1.0 - smoothstep(0.0, 0.012, abs(P.y));
+  float grid = max(gridLat, gridLon);
+  baseCol += vec3(0.14, 0.30, 0.52) * grid * 0.22;
+  baseCol += vec3(0.22, 0.58, 0.88) * equator * 0.24;
+
+  // Subtle terminator shading so dark side retains crisp instrument legibility
+  float ndl = dot(N, L);
+  float shade = 0.48 + 0.52 * smoothstep(-0.35, 0.70, ndl);
+  vec3 col = baseCol * shade;
+
+  // Fresnel atmospheric rim
+  float ndv = max(dot(N, V), 0.0);
+  float fresnel = pow(1.0 - ndv, 3.4);
+  vec3 rimCol = mix(vec3(0.14, 0.48, 0.96), vec3(0.22, 0.74, 0.98), 0.5);
+  col += rimCol * fresnel * (0.62 + 0.25 * max(0.0, ndl));
+
+  // Atmospheric burnup warmth during Sub-Orbital Pop-Up Curtain reentry
+  if (u_reentryGlow > 0.001) {
+    float burnRim = pow(1.0 - ndv, 2.5);
+    col += vec3(1.0, 0.46, 0.14) * burnRim * u_reentryGlow * 0.9;
+  }
+
+  fragColor = vec4(col, 1.0);
+}`;
+
+  // --- Line Shader (Shell rings, ascent arc, shockwave rings) ---
+  const LINE_VS = `#version 300 es
+layout(location = 0) in vec3 a_pos;
+layout(location = 1) in vec4 a_color;
+
+uniform mat4 u_mvp;
+out vec4 v_color;
+
+void main() {
+  v_color = a_color;
+  gl_Position = u_mvp * vec4(a_pos, 1.0);
+}`;
+
+  const LINE_FS = `#version 300 es
+precision highp float;
+in vec4 v_color;
+out vec4 fragColor;
+
+void main() {
+  fragColor = v_color;
+}`;
+
+  // --- Particle Shader (Stars, Satellites, Heavy Chunks, Light Flakes, Tungsten Pellets, Flares) ---
+  const PARTICLE_VS = `#version 300 es
+layout(location = 0) in vec3 a_pos;
+layout(location = 1) in float a_size;
+layout(location = 2) in float a_type;
+layout(location = 3) in float a_heat;
+
+uniform mat4 u_mvp;
+uniform float u_dpr;
+
+out float v_type;
+out float v_heat;
+
+void main() {
+  v_type = a_type;
+  v_heat = a_heat;
+  vec4 clip = u_mvp * vec4(a_pos, 1.0);
+  gl_Position = clip;
+  float distScale = 2.95 / max(0.35, clip.w);
+  float sz = a_size * u_dpr * distScale;
+  if (a_type > 6.5) {
+    // Background stars: screen-fixed crisp pixel size
+    sz = a_size * u_dpr;
+  }
+  gl_PointSize = clamp(sz, 1.15 * u_dpr, 26.0 * u_dpr);
+}`;
+
+  const PARTICLE_FS = `#version 300 es
+precision highp float;
+
+in float v_type;
+in float v_heat;
+
+out vec4 fragColor;
+
+void main() {
+  vec2 p = gl_PointCoord - vec2(0.5);
+  float r = length(p);
+  if (r > 0.5) discard;
+
+  float core = smoothstep(0.50, 0.08, r);
+  float hot  = smoothstep(0.26, 0.00, r);
+
+  vec3 col = vec3(1.0);
+  float alpha = core;
+
+  if (v_type < 0.5) {
+    // 0: Active satellite (indigo-cyan node)
+    col = mix(vec3(0.24, 0.56, 0.98), vec3(0.52, 0.86, 1.0), hot);
+    alpha = core * (0.62 + 0.38 * v_heat);
+  } else if (v_type < 1.5) {
+    // 1: Impact flash (intense crimson -> white core)
+    col = mix(vec3(1.0, 0.16, 0.34), vec3(1.0, 0.95, 0.96), hot);
+    alpha = core * clamp(0.6 + 0.65 * v_heat, 0.0, 1.0);
+  } else if (v_type < 2.5) {
+    // 2: Derelict satellite (amber)
+    col = mix(vec3(0.85, 0.45, 0.06), vec3(1.0, 0.78, 0.25), hot);
+    alpha = core * 0.85;
+  } else if (v_type < 3.5) {
+    // 3: Heavy catastrophic chunk >=10 cm (B_cat=0.05, crimson-red glow)
+    col = mix(vec3(0.96, 0.18, 0.34), vec3(1.0, 0.66, 0.56), hot);
+    alpha = core * (0.78 + 0.22 * v_heat);
+  } else if (v_type < 4.5) {
+    // 4: Light-flake fragment 1-5 cm (B_small=0.22, warm amber-gold)
+    col = mix(vec3(0.95, 0.55, 0.16), vec3(1.0, 0.85, 0.52), hot);
+    alpha = core * (0.58 + 0.32 * v_heat);
+  } else if (v_type < 5.5) {
+    // 5: Tungsten pellet (incandescent ice-cyan -> white-gold)
+    vec3 coldPellet = mix(vec3(0.28, 0.80, 1.0), vec3(0.92, 0.98, 1.0), hot);
+    vec3 hotPellet  = mix(vec3(1.0, 0.42, 0.12), vec3(1.0, 0.95, 0.75), hot);
+    col = mix(coldPellet, hotPellet, clamp(v_heat, 0.0, 1.0));
+    alpha = core * 0.92;
+  } else if (v_type < 6.5) {
+    // 6: Missile plume / atmospheric burnup flare
+    col = mix(vec3(1.0, 0.36, 0.08), vec3(1.0, 0.96, 0.84), hot);
+    alpha = core * clamp(v_heat, 0.15, 1.0);
+  } else {
+    // 7: Deep space star
+    col = mix(vec3(0.65, 0.78, 0.96), vec3(0.95, 0.97, 1.0), v_heat);
+    alpha = core * (0.28 + 0.42 * v_heat);
+  }
+
+  fragColor = vec4(col, alpha);
+}`;
+
+  const earthProg = createProgram(EARTH_VS, EARTH_FS);
+  const lineProg = createProgram(LINE_VS, LINE_FS);
+  const particleProg = createProgram(PARTICLE_VS, PARTICLE_FS);
+
+  // --- Earth Sphere Geometry ---
+  function createSphere(latSegs, lonSegs) {
+    const verts = [];
+    const indices = [];
+    for (let y = 0; y <= latSegs; y++) {
+      const v = y / latSegs;
+      const phi = v * Math.PI;
+      const sinP = Math.sin(phi);
+      const cosP = Math.cos(phi);
+      for (let x = 0; x <= lonSegs; x++) {
+        const u = x / lonSegs;
+        const theta = u * Math.PI * 2.0;
+        const nx = sinP * Math.cos(theta);
+        const ny = cosP;
+        const nz = sinP * Math.sin(theta);
+        verts.push(nx, ny, nz, nx, ny, nz);
+      }
+    }
+    for (let y = 0; y < latSegs; y++) {
+      for (let x = 0; x < lonSegs; x++) {
+        const a = y * (lonSegs + 1) + x;
+        const b = a + lonSegs + 1;
+        indices.push(a, b, a + 1, b, b + 1, a + 1);
+      }
+    }
+    return {
+      verts: new Float32Array(verts),
+      indices: new Uint16Array(indices)
+    };
+  }
+
+  const sphere = createSphere(54, 72);
+  const earthVao = gl.createVertexArray();
+  gl.bindVertexArray(earthVao);
+  const earthVbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, earthVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, sphere.verts, gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+  const earthIbo = gl.createBuffer();
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, earthIbo);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, sphere.indices, gl.STATIC_DRAW);
+  gl.bindVertexArray(null);
+
+  // --- Dynamic Line Buffers (Shell Rings + Ascent/Shockwave Arcs) ---
+  const MAX_LINE_VERTS = 4096;
+  const lineData = new Float32Array(MAX_LINE_VERTS * 7); // x,y,z, r,g,b,a
+  const lineVao = gl.createVertexArray();
+  gl.bindVertexArray(lineVao);
+  const lineVbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, lineVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, lineData.byteLength, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 28, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 28, 12);
+  gl.bindVertexArray(null);
+
+  // --- Dynamic Particle Buffer (Stars + Satellites + Debris + Pellets + Plumes) ---
+  const N_STARS = 1200;
+  const N_SATS_TARGET = 4200;
+  const N_SATS_WITNESS_PER_SHELL = 360;
+  const N_SATS_TOTAL = N_SATS_TARGET + N_SATS_WITNESS_PER_SHELL * 2;
+  const MAX_FRAGMENTS = 20000;
+  const MAX_PLUME = 600;
+  const MAX_PARTICLES = N_STARS + N_SATS_TOTAL + MAX_FRAGMENTS + MAX_PLUME;
+
+  // 6 floats per particle: x, y, z, size, type, heat
+  const particleData = new Float32Array(MAX_PARTICLES * 6);
+  const particleVao = gl.createVertexArray();
+  gl.bindVertexArray(particleVao);
+  const particleVbo = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, particleVbo);
+  gl.bufferData(gl.ARRAY_BUFFER, particleData.byteLength, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0);
+  gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(1);
+  gl.vertexAttribPointer(1, 1, gl.FLOAT, false, 24, 12);
+  gl.enableVertexAttribArray(2);
+  gl.vertexAttribPointer(2, 1, gl.FLOAT, false, 24, 16);
+  gl.enableVertexAttribArray(3);
+  gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 24, 20);
+  gl.bindVertexArray(null);
+
+  // Populate static deep-space starfield in first N_STARS slots
+  let seed = 133742;
+  function rand() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296.0;
+  }
+  function randNorm() {
+    const u1 = Math.max(1e-7, rand());
+    const u2 = rand();
+    return Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+  }
+
+  for (let i = 0; i < N_STARS; i++) {
+    const u = rand() * 2.0 - 1.0;
+    const phi = rand() * Math.PI * 2.0;
+    const s = Math.sqrt(1.0 - u * u);
+    const r = 18.0 + rand() * 8.0;
+    const off = i * 6;
+    particleData[off]     = r * s * Math.cos(phi);
+    particleData[off + 1] = r * u;
+    particleData[off + 2] = r * s * Math.sin(phi);
+    particleData[off + 3] = 0.8 + rand() * 1.15;
+    particleData[off + 4] = 7.0;
+    particleData[off + 5] = rand();
+  }
+
+  // =========================================================================
+  // 4. MATRIX MATH & ORBIT CAMERA
+  // =========================================================================
+  const cam = {
+    yaw: 0.58,
+    pitch: 0.34,
+    dist: 3.15,
+    targetYaw: 0.58,
+    targetPitch: 0.34,
+    targetDist: 3.15,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+    earthSpin: 0.0
+  };
+
+  function mat4Perspective(fovRad, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovRad * 0.5);
+    const nf = 1.0 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, 2 * far * near * nf, 0
+    ]);
+  }
+
+  function mat4LookAt(eye, target, up) {
+    let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+    let zLen = Math.hypot(zx, zy, zz) || 1;
+    zx /= zLen; zy /= zLen; zz /= zLen;
+
+    let xx = up[1] * zz - up[2] * zy;
+    let xy = up[2] * zx - up[0] * zz;
+    let xz = up[0] * zy - up[1] * zx;
+    let xLen = Math.hypot(xx, xy, xz) || 1;
+    xx /= xLen; xy /= xLen; xz /= xLen;
+
+    const yx = zy * xz - zz * xy;
+    const yy = zz * xx - zx * xz;
+    const yz = zx * xy - zy * xx;
+
+    return new Float32Array([
+      xx, yx, zx, 0,
+      xy, yy, zy, 0,
+      xz, yz, zz, 0,
+      -(xx * eye[0] + xy * eye[1] + xz * eye[2]),
+      -(yx * eye[0] + yy * eye[1] + yz * eye[2]),
+      -(zx * eye[0] + zy * eye[1] + zz * eye[2]),
+      1
+    ]);
+  }
+
+  function mat4Mul(a, b) {
+    const out = new Float32Array(16);
+    for (let c = 0; c < 4; c++) {
+      for (let r = 0; r < 4; r++) {
+        out[c * 4 + r] =
+          a[0 * 4 + r] * b[c * 4 + 0] +
+          a[1 * 4 + r] * b[c * 4 + 1] +
+          a[2 * 4 + r] * b[c * 4 + 2] +
+          a[3 * 4 + r] * b[c * 4 + 3];
+      }
+    }
+    return out;
+  }
+
+  function mat4RotY(angle) {
+    const c = Math.cos(angle), s = Math.sin(angle);
+    return new Float32Array([
+      c, 0, -s, 0,
+      0, 1,  0, 0,
+      s, 0,  c, 0,
+      0, 0,  0, 1
+    ]);
+  }
+
+  // =========================================================================
+  // 5. SIMULATION STATE (SATELLITES, GABBARD DEBRIS, BALLISTIC CURTAIN, RING)
+  // =========================================================================
+  const state = {
+    targetAltKm: 550,
+    constellationN: 10000,
+    solarActivity: "solar_max",
+    mode: "standby", // "standby" | "asat" | "popup" | "ring"
+    paused: false,
+    simYears: 0.0,
+    simMinutes: 0.0,
+    phaseTime: 0.0,
+    missilePhase: "none", // "ascent" | "active"
+    reentryGlow: 0.0,
+
+    // Launch / Burst parameters
+    launchSite: [0, 0, 0],
+    targetPos: [0, 0, 0],
+    targetPlaneIdx: 0,
+    apogeeDir: [0, 1, 0],
+    popupMetrics: null,
+    popupStartPos: [0, 0, 0],
+    popupHangDone: false,
+    popupBurnedUp: false,
+    popupKillsVisual: 0,
+    shockwaves: [], // { pos:[x,y,z], normal:[x,y,z], age, maxAge, radius }
+    ringDispenserAngle: 0.0,
+    ringDispenserActive: false,
+    ringRaan: 0.4,
+    ringPelletCountVisual: 0,
+
+    // Trace history arrays
+    history: [], // { t, survPct, heavyChunks, pellets }
+    lastHistorySampleT: -1
+  };
+
+  // Satellite SOA arrays (Y-up coordinate system: Y = North Pole, X-Z = Equator)
+  const satAltKm = new Float32Array(N_SATS_TOTAL);
+  const satInc   = new Float32Array(N_SATS_TOTAL);
+  const satRaan  = new Float32Array(N_SATS_TOTAL);
+  const satM     = new Float32Array(N_SATS_TOTAL);
+  const satState = new Uint8Array(N_SATS_TOTAL); // 0=active, 1=derelict, 2=dead
+  const satFlash = new Float32Array(N_SATS_TOTAL);
+  const satIsTarget = new Uint8Array(N_SATS_TOTAL);
+  const satPlane = new Uint16Array(N_SATS_TOTAL);
+  const satX = new Float32Array(N_SATS_TOTAL);
+  const satY = new Float32Array(N_SATS_TOTAL);
+  const satZ = new Float32Array(N_SATS_TOTAL);
+
+  // Fragment / Pellet SOA arrays
+  // kind: 0 = inactive, 1 = heavy chunk (B=0.05), 2 = light flake (B=0.22), 3 = ballistic tungsten pellet, 4 = ring pellet
+  const fragKind = new Uint8Array(MAX_FRAGMENTS);
+  const fragA_km = new Float32Array(MAX_FRAGMENTS);
+  const fragE    = new Float32Array(MAX_FRAGMENTS);
+  const fragInc  = new Float32Array(MAX_FRAGMENTS);
+  const fragRaan = new Float32Array(MAX_FRAGMENTS);
+  const fragArgP = new Float32Array(MAX_FRAGMENTS);
+  const fragM    = new Float32Array(MAX_FRAGMENTS);
+  const fragHeat = new Float32Array(MAX_FRAGMENTS);
+  // Ballistic curtain fields (when kind === 3)
+  const fragR_m  = new Float32Array(MAX_FRAGMENTS);
+  const fragVr   = new Float32Array(MAX_FRAGMENTS);
+  const fragDirX = new Float32Array(MAX_FRAGMENTS);
+  const fragDirY = new Float32Array(MAX_FRAGMENTS);
+  const fragDirZ = new Float32Array(MAX_FRAGMENTS);
+  const fragLatX = new Float32Array(MAX_FRAGMENTS);
+  const fragLatY = new Float32Array(MAX_FRAGMENTS);
+  const fragLatZ = new Float32Array(MAX_FRAGMENTS);
+  const fragVlat = new Float32Array(MAX_FRAGMENTS);
+  const fragSpread0 = new Float32Array(MAX_FRAGMENTS);
+
+  let fragCursor = 0;
+  let activeFragCount = 0;
+
+  // Plume / transient flare particles
+  const plumePos = new Float32Array(MAX_PLUME * 3);
+  const plumeLife = new Float32Array(MAX_PLUME);
+  const plumeSize = new Float32Array(MAX_PLUME);
+  let plumeCursor = 0;
+
+  function spawnPlume(x, y, z, size = 3.2, life = 1.0) {
+    const i = plumeCursor;
+    plumeCursor = (plumeCursor + 1) % MAX_PLUME;
+    plumePos[i * 3] = x;
+    plumePos[i * 3 + 1] = y;
+    plumePos[i * 3 + 2] = z;
+    plumeSize[i] = size;
+    plumeLife[i] = life;
+  }
+
+  function clearFragments() {
+    fragKind.fill(0);
+    fragCursor = 0;
+    activeFragCount = 0;
+    plumeLife.fill(0);
+    state.shockwaves.length = 0;
+  }
+
+  // Keplerian position + unit tangential velocity in Y-up inertial frame
+  function keplerianPos(aKm, e, inc, raan, argP, M, outPos, outIdx) {
+    // 2nd order Kepler approximation (fast & exact for e < 0.25)
+    const E = M + e * Math.sin(M) + 0.5 * e * e * Math.sin(2.0 * M);
+    const cosE = Math.cos(E);
+    const sinE = Math.sin(E);
+    const sqrt1e2 = Math.sqrt(Math.max(0.0, 1.0 - e * e));
+    const nu = Math.atan2(sqrt1e2 * sinE, cosE - e);
+    const rPhysKm = aKm * (1.0 - e * cosE);
+    const rVis = altKmToVisR(Math.max(0.0, rPhysKm));
+
+    const u = argP + nu;
+    const cosU = Math.cos(u), sinU = Math.sin(u);
+    const cosO = Math.cos(raan), sinO = Math.sin(raan);
+    const cosI = Math.cos(inc), sinI = Math.sin(inc);
+
+    // Orbital plane in standard equatorial (X, Z) with Y = North Pole:
+    // x_eq = cosO * cosU - sinO * sinU * cosI
+    // z_eq = sinO * cosU + cosO * sinU * cosI
+    // y_eq = sinU * sinI
+    const x = (cosO * cosU - sinO * sinU * cosI) * rVis;
+    const y = (sinU * sinI) * rVis;
+    const z = (sinO * cosU + cosO * sinU * cosI) * rVis;
+
+    outPos[outIdx] = x;
+    outPos[outIdx + 1] = y;
+    outPos[outIdx + 2] = z;
+    return rPhysKm;
+  }
+
+  function satCartesian(i) {
+    const rVis = altKmToVisR(Math.max(0, satAltKm[i]));
+    const u = satM[i];
+    const cosU = Math.cos(u), sinU = Math.sin(u);
+    const cosO = Math.cos(satRaan[i]), sinO = Math.sin(satRaan[i]);
+    const cosI = Math.cos(satInc[i]), sinI = Math.sin(satInc[i]);
+    satX[i] = (cosO * cosU - sinO * sinU * cosI) * rVis;
+    satY[i] = (sinU * sinI) * rVis;
+    satZ[i] = (sinO * cosU + cosO * sinU * cosI) * rVis;
+  }
+
+  function initConstellation() {
+    const nPlanes = 72;
+    const targetAlt = state.targetAltKm;
+    const otherAlts = [350, 550, 850].filter(a => a !== targetAlt);
+    const inc53 = 53.0 * DEG2RAD;
+
+    // Target shell satellites: 4,200 nodes in 72 Walker-Delta planes
+    for (let i = 0; i < N_SATS_TARGET; i++) {
+      const plane = i % nPlanes;
+      const slot = Math.floor(i / nPlanes);
+      const perPlane = Math.ceil(N_SATS_TARGET / nPlanes);
+      satPlane[i] = plane;
+      satAltKm[i] = targetAlt + (rand() - 0.5) * 14.0;
+      satInc[i] = inc53 + (rand() - 0.5) * 0.008;
+      satRaan[i] = (plane / nPlanes) * Math.PI * 2.0;
+      satM[i] = ((slot + (plane % 3) * 0.33) / perPlane) * Math.PI * 2.0 + (rand() - 0.5) * 0.03;
+      satState[i] = 0;
+      satFlash[i] = 0;
+      satIsTarget[i] = 1;
+      satCartesian(i);
+    }
+
+    // Ambient witness satellites in the other two shells (purely visual context)
+    for (let sIdx = 0; sIdx < 2; sIdx++) {
+      const base = N_SATS_TARGET + sIdx * N_SATS_WITNESS_PER_SHELL;
+      const alt = otherAlts[sIdx];
+      for (let j = 0; j < N_SATS_WITNESS_PER_SHELL; j++) {
+        const i = base + j;
+        const plane = j % 36;
+        satPlane[i] = plane;
+        satAltKm[i] = alt + (rand() - 0.5) * 12.0;
+        satInc[i] = inc53;
+        satRaan[i] = (plane / 36) * Math.PI * 2.0;
+        satM[i] = (j / N_SATS_WITNESS_PER_SHELL) * Math.PI * 2.0 + rand() * 0.3;
+        satState[i] = 0;
+        satFlash[i] = 0;
+        satIsTarget[i] = 0;
+        satCartesian(i);
+      }
+    }
+  }
+
+  function spawnGabbardCloud(satIdx, countTotal, heavyFraction = 0.22) {
+    const a0Km = satAltKm[satIdx];
+    const r0M = R_EARTH + a0Km * 1000.0;
+    const v0 = Math.sqrt(MU_EARTH / r0M);
+    const inc0 = satInc[satIdx];
+    const raan0 = satRaan[satIdx];
+    const u0 = satM[satIdx];
+
+    for (let k = 0; k < countTotal; k++) {
+      const idx = fragCursor;
+      fragCursor = (fragCursor + 1) % MAX_FRAGMENTS;
+      const isHeavy = rand() < heavyFraction;
+
+      // NASA EVOLVE-inspired delta-v spread (km/s -> m/s)
+      const dvMag = isHeavy ? (20.0 + Math.abs(randNorm()) * 130.0) : (40.0 + Math.abs(randNorm()) * 280.0);
+      const dvT = randNorm() * dvMag * 0.72; // tangential (shifts semi-major axis -> Gabbard spread!)
+      const dvR = randNorm() * dvMag * 0.45; // radial
+      const dvN = randNorm() * dvMag * 0.38; // out-of-plane
+
+      // Linearized orbital element perturbations from (dvT, dvR, dvN)
+      const daM = (2.0 * r0M / v0) * dvT;
+      const aNewKm = clamp(a0Km + daM / 1000.0, 140.0, 1300.0);
+      const ex = (2.0 * dvT / v0) * Math.cos(u0) + (dvR / v0) * Math.sin(u0);
+      const ey = (2.0 * dvT / v0) * Math.sin(u0) - (dvR / v0) * Math.cos(u0);
+      const e = clamp(Math.hypot(ex, ey), 0.0005, 0.14);
+      const argP = Math.atan2(ey, ex);
+      const dInc = (dvN / v0) * Math.cos(u0);
+      const dRaan = (dvN / (v0 * Math.max(0.15, Math.sin(inc0)))) * Math.sin(u0);
+
+      fragKind[idx] = isHeavy ? 1 : 2;
+      fragA_km[idx] = aNewKm;
+      fragE[idx] = e;
+      fragInc[idx] = clamp(inc0 + dInc, 0.05, Math.PI - 0.05);
+      fragRaan[idx] = raan0 + dRaan;
+      fragArgP[idx] = argP;
+      fragM[idx] = u0 - argP;
+      fragHeat[idx] = 1.0;
+    }
+  }
+
+  function resetSimulation(keepMode = false) {
+    if (!keepMode) state.mode = "standby";
+    state.missilePhase = "none";
+    state.simYears = 0.0;
+    state.simMinutes = 0.0;
+    state.phaseTime = 0.0;
+    state.reentryGlow = 0.0;
+    state.popupHangDone = false;
+    state.popupBurnedUp = false;
+    state.popupKillsVisual = 0;
+    state.ringDispenserActive = false;
+    state.ringPelletCountVisual = 0;
+    state.history = [{ t: 0, survPct: 100.0, heavyChunks: 0, pellets: 0 }];
+    state.lastHistorySampleT = 0;
+
+    resetOde(state.targetAltKm, state.constellationN);
+    clearFragments();
+    initConstellation();
+    updateButtonsUI();
+    updateHudUI();
+  }
+
+  // =========================================================================
+  // 6. WEAPON TRIGGERS
+  // =========================================================================
+  function fireDirectAscent() {
+    if (state.mode !== "asat") {
+      resetSimulation(true);
+      state.mode = "asat";
+    }
+    state.missilePhase = "ascent";
+    state.phaseTime = 0.0;
+
+    // Pick a crisp active target satellite on the camera-facing side if possible
+    let bestIdx = 0;
+    let bestScore = -1e9;
+    const eyeDir = [
+      Math.cos(cam.pitch) * Math.sin(cam.yaw),
+      Math.sin(cam.pitch),
+      Math.cos(cam.pitch) * Math.cos(cam.yaw)
+    ];
+    for (let i = 0; i < N_SATS_TARGET; i++) {
+      if (satState[i] !== 0) continue;
+      const dot = satX[i] * eyeDir[0] + satY[i] * eyeDir[1] + satZ[i] * eyeDir[2];
+      // Prefer mid-latitude front-facing satellite
+      const score = dot - Math.abs(satY[i]) * 0.35 + rand() * 0.25;
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = i;
+      }
+    }
+
+    const rLen = Math.hypot(satX[bestIdx], satY[bestIdx], satZ[bestIdx]) || 1;
+    state.targetIdx = bestIdx;
+    state.launchSite = [
+      (satX[bestIdx] / rLen) * 1.0,
+      (satY[bestIdx] / rLen) * 1.0,
+      (satZ[bestIdx] / rLen) * 1.0
+    ];
+    // Slight ground-range lead
+    state.launchSite[0] *= 0.96;
+    state.launchSite[2] *= 0.96;
+    const lsLen = Math.hypot(state.launchSite[0], state.launchSite[1], state.launchSite[2]) || 1;
+    state.launchSite[0] /= lsLen;
+    state.launchSite[1] /= lsLen;
+    state.launchSite[2] /= lsLen;
+
+    updateButtonsUI();
+  }
+
+  function triggerAsatBreakup() {
+    state.missilePhase = "active";
+    state.phaseTime = 0.0;
+    const centerIdx = state.targetIdx < N_SATS_TARGET ? state.targetIdx : 0;
+    const cx = satX[centerIdx], cy = satY[centerIdx], cz = satZ[centerIdx];
+    const rNorm = Math.hypot(cx, cy, cz) || 1;
+
+    state.shockwaves.push({
+      pos: [cx, cy, cz],
+      normal: [cx / rNorm, cy / rNorm, cz / rNorm],
+      age: 0.0,
+      maxAge: 1.4,
+      maxRadius: 0.24
+    });
+
+    // Dirty Bomb / multi-kill ASAT cluster: shatters 6-8 nearby sats at 10k/100k (1-3 at 1M)
+    const nInitialHits = state.constellationN >= 1000000 ? 2 : 8;
+    const candidates = [];
+    for (let i = 0; i < N_SATS_TARGET; i++) {
+      if (satState[i] !== 0) continue;
+      const dx = satX[i] - cx, dy = satY[i] - cy, dz = satZ[i] - cz;
+      candidates.push({ i, d2: dx * dx + dy * dy + dz * dz });
+    }
+    candidates.sort((a, b) => a.d2 - b.d2);
+
+    const hits = Math.min(nInitialHits, candidates.length);
+    for (let h = 0; h < hits; h++) {
+      const idx = candidates[h].i;
+      satState[idx] = 2;
+      satFlash[idx] = 1.0;
+      spawnGabbardCloud(idx, h === 0 ? 1500 : 420, 0.26);
+    }
+
+    // Inject matching NASA breakup fragments into target ODE shell
+    const kTgt = shellIndexForAlt(state.targetAltKm);
+    const totalFrags = nInitialHits * N_FRAG_BREAKUP_50KG;
+    const fCat = totalFrags * P_CAT_GIVEN_HIT;
+    const fSmall = totalFrags * (1.0 - P_CAT_GIVEN_HIT);
+    ode.S[kTgt] = Math.max(0, ode.S[kTgt] - nInitialHits);
+    ode.F_cat[kTgt] += fCat * 0.50;
+    ode.F_small[kTgt] += fSmall * 0.50;
+    if (kTgt > 0) {
+      ode.F_cat[kTgt - 1] += fCat * 0.25;
+      ode.F_small[kTgt - 1] += fSmall * 0.25;
+    }
+    if (kTgt < M_SHELLS - 1) {
+      ode.F_cat[kTgt + 1] += fCat * 0.25;
+      ode.F_small[kTgt + 1] += fSmall * 0.25;
+    }
+  }
+
+  function firePopupCurtain() {
+    resetSimulation(true);
+    state.mode = "popup";
+    state.missilePhase = "ascent";
+    state.phaseTime = 0.0;
+    state.popupMetrics = computeBallisticPopupMetrics(state.targetAltKm);
+
+    // Choose a camera-facing satellite plane and place apogee slightly ahead along its orbit!
+    const eyeDir = [
+      Math.cos(cam.pitch) * Math.sin(cam.yaw),
+      Math.sin(cam.pitch),
+      Math.cos(cam.pitch) * Math.cos(cam.yaw)
+    ];
+    let bestSat = 0;
+    let bestDot = -1e9;
+    for (let i = 0; i < N_SATS_TARGET; i++) {
+      const dot = satX[i] * eyeDir[0] + satY[i] * eyeDir[1] + satZ[i] * eyeDir[2];
+      if (dot > bestDot) {
+        bestDot = dot;
+        bestSat = i;
+      }
+    }
+    state.targetPlaneIdx = satPlane[bestSat];
+    // Lead phase ahead of bestSat so the plane hits the curtain squarely during apogee hang
+    const uLead = satM[bestSat] + 0.26;
+    const raan = satRaan[bestSat];
+    const inc = satInc[bestSat];
+    const ax = Math.cos(raan) * Math.cos(uLead) - Math.sin(raan) * Math.sin(uLead) * Math.cos(inc);
+    const ay = Math.sin(uLead) * Math.sin(inc);
+    const az = Math.sin(raan) * Math.cos(uLead) + Math.cos(raan) * Math.sin(uLead) * Math.cos(inc);
+    const len = Math.hypot(ax, ay, az) || 1;
+    state.apogeeDir = [ax / len, ay / len, az / len];
+    state.launchSite = [ax / len, ay / len, az / len];
+    state.simMinutes = 0.0;
+
+    updateButtonsUI();
+  }
+
+  function spawnPopupPellets() {
+    state.missilePhase = "active";
+    state.popupHangDone = false;
+    state.popupBurnedUp = false;
+
+    const pm = state.popupMetrics;
+    const dir = state.apogeeDir;
+    // Orthonormal basis perpendicular to radial direction for disk curtain
+    let ux = 0, uy = 1, uz = 0;
+    if (Math.abs(dir[1]) > 0.9) { ux = 1; uy = 0; uz = 0; }
+    let tx = dir[1] * uz - dir[2] * uy;
+    let ty = dir[2] * ux - dir[0] * uz;
+    let tz = dir[0] * uy - dir[1] * ux;
+    const tLen = Math.hypot(tx, ty, tz) || 1;
+    tx /= tLen; ty /= tLen; tz /= tLen;
+    const bx = dir[1] * tz - dir[2] * ty;
+    const by = dir[2] * tx - dir[0] * tz;
+    const bz = dir[0] * ty - dir[1] * tx;
+
+    const nVisualPellets = 10500;
+    for (let k = 0; k < nVisualPellets; k++) {
+      const idx = fragCursor;
+      fragCursor = (fragCursor + 1) % MAX_FRAGMENTS;
+      const ang = rand() * Math.PI * 2.0;
+      const radSpread = Math.sqrt(rand()) * 0.048; // tight ~12-18km visual curtain
+      const lx = Math.cos(ang) * tx + Math.sin(ang) * bx;
+      const ly = Math.cos(ang) * ty + Math.sin(ang) * by;
+      const lz = Math.cos(ang) * tz + Math.sin(ang) * bz;
+
+      fragKind[idx] = 3;
+      fragR_m[idx] = pm.rA + (rand() - 0.5) * 18000.0;
+      fragVr[idx] = (rand() - 0.5) * 140.0; // slight initial burst spread
+      fragDirX[idx] = dir[0];
+      fragDirY[idx] = dir[1];
+      fragDirZ[idx] = dir[2];
+      fragLatX[idx] = lx;
+      fragLatY[idx] = ly;
+      fragLatZ[idx] = lz;
+      fragSpread0[idx] = radSpread * (0.25 + 0.75 * rand());
+      fragVlat[idx] = (0.015 + 0.045 * rand()) * (1.0 / 600.0);
+      fragHeat[idx] = 0.12;
+    }
+
+    const rVisA = altKmToVisR(state.targetAltKm);
+    state.shockwaves.push({
+      pos: [dir[0] * rVisA, dir[1] * rVisA, dir[2] * rVisA],
+      normal: [dir[0], dir[1], dir[2]],
+      age: 0.0,
+      maxAge: 1.2,
+      maxRadius: 0.16
+    });
+  }
+
+  function fireCrossingRing() {
+    resetSimulation(true);
+    state.mode = "ring";
+    state.missilePhase = "ascent";
+    state.phaseTime = 0.0;
+    state.ringRaan = (cam.yaw + 1.1) % (Math.PI * 2.0);
+    state.ringDispenserAngle = 0.0;
+    state.ringDispenserActive = false;
+
+    const inc97 = 97.6 * DEG2RAD;
+    const ax = Math.cos(state.ringRaan);
+    const ay = 0.0;
+    const az = Math.sin(state.ringRaan);
+    state.launchSite = [ax, ay, az];
+    state.ringInc = inc97;
+
+    updateButtonsUI();
+  }
+
+  function spawnCrossingRingPellets() {
+    state.missilePhase = "active";
+    state.ringDispenserActive = true;
+    state.ringDispenserAngle = 0.0;
+    const kTgt = shellIndexForAlt(state.targetAltKm);
+    ode.ringPellets[kTgt] = 2000000.0;
+  }
+
+  function injectRingSlice(uStart, uEnd, count) {
+    const aKm = state.targetAltKm;
+    const inc = 97.6 * DEG2RAD;
+    const raan = state.ringRaan;
+    for (let k = 0; k < count; k++) {
+      const idx = fragCursor;
+      fragCursor = (fragCursor + 1) % MAX_FRAGMENTS;
+      fragKind[idx] = 4;
+      fragA_km[idx] = aKm + (rand() - 0.5) * 14.0;
+      fragE[idx] = 0.001 + rand() * 0.004;
+      fragInc[idx] = inc + (rand() - 0.5) * 0.025;
+      fragRaan[idx] = raan + (rand() - 0.5) * 0.028;
+      fragArgP[idx] = 0.0;
+      fragM[idx] = uStart + rand() * (uEnd - uStart);
+      fragHeat[idx] = 0.85;
+    }
+  }
+
+  // =========================================================================
+  // 7. VISUAL ODE SYNCHRONIZATION & FRAME STEPPING
+  // =========================================================================
+  function triggerVisualSatHit(isCatastrophic) {
+    // Pick an active target satellite (in ring mode, prefer satellites crossing the 97.6 deg ring nodes)
+    let start = Math.floor(rand() * N_SATS_TARGET);
+    let chosen = -1;
+    if (state.mode === "ring") {
+      const inc97 = 97.6 * DEG2RAD;
+      const nx = -Math.sin(state.ringRaan) * Math.sin(inc97);
+      const ny = -Math.cos(inc97);
+      const nz = Math.cos(state.ringRaan) * Math.sin(inc97);
+      let bestDist = Infinity;
+      for (let step = 0; step < 120; step++) {
+        const i = (start + step * 37) % N_SATS_TARGET;
+        if (satState[i] !== 0) continue;
+        const d = Math.abs(satX[i] * nx + satY[i] * ny + satZ[i] * nz);
+        if (d < bestDist) {
+          bestDist = d;
+          chosen = i;
+        }
+      }
+    } else {
+      for (let step = 0; step < 60; step++) {
+        const i = (start + step * 71) % N_SATS_TARGET;
+        if (satState[i] === 0) {
+          chosen = i;
+          break;
+        }
+      }
+    }
+    if (chosen < 0) return;
+
+    satFlash[chosen] = 1.0;
+    if (isCatastrophic) {
+      satState[chosen] = 2;
+      spawnGabbardCloud(chosen, 95, 0.24);
+    } else {
+      satState[chosen] = 1; // Amber derelict
+    }
+  }
+
+  function syncVisualSatsWithOde() {
+    const kTgt = shellIndexForAlt(state.targetAltKm);
+    const activeTargetRatio = ode.S[kTgt] / Math.max(1, state.constellationN);
+    const derelictRatio = Math.min(1.0 - activeTargetRatio, ode.D[kTgt] / Math.max(1, state.constellationN));
+
+    const targetActiveVis = Math.round(activeTargetRatio * N_SATS_TARGET);
+    const targetDerelictVis = Math.round(derelictRatio * N_SATS_TARGET);
+
+    let curActive = 0, curDerelict = 0;
+    for (let i = 0; i < N_SATS_TARGET; i++) {
+      if (satState[i] === 0) curActive++;
+      else if (satState[i] === 1) curDerelict++;
+    }
+
+    // Convert visual active -> dead/derelict to match ODE exactly
+    let toRemove = curActive - targetActiveVis;
+    let cap = 0;
+    while (toRemove > 0 && cap < 45) {
+      const wantDerelict = curDerelict < targetDerelictVis;
+      triggerVisualSatHit(!wantDerelict);
+      if (wantDerelict) curDerelict++;
+      toRemove--;
+      cap++;
+    }
+  }
+
+  function stepSimulation(dtReal) {
+    if (state.paused) return;
+    dtReal = Math.min(dtReal, 0.05);
+
+    // Subtle Earth spin
+    cam.earthSpin += dtReal * 0.045;
+
+    // 1. Update shockwaves & plumes
+    for (let i = state.shockwaves.length - 1; i >= 0; i--) {
+      state.shockwaves[i].age += dtReal;
+      if (state.shockwaves[i].age >= state.shockwaves[i].maxAge) {
+        state.shockwaves.splice(i, 1);
+      }
+    }
+    for (let i = 0; i < MAX_PLUME; i++) {
+      if (plumeLife[i] > 0) {
+        plumeLife[i] = Math.max(0, plumeLife[i] - dtReal * 1.45);
+      }
+    }
+
+    // 2. Time progression per mode
+    let dtYears = 0.0;
+    let satOrbitStepScale = 0.28; // visual orbital rad/sec in standby
+
+    if (state.mode === "asat") {
+      if (state.missilePhase === "ascent") {
+        state.phaseTime += dtReal;
+        const tFrac = clamp(state.phaseTime / 1.35, 0.0, 1.0);
+        // Track moving target satellite
+        const ti = state.targetIdx < N_SATS_TARGET ? state.targetIdx : 0;
+        const tx = satX[ti], ty = satY[ti], tz = satZ[ti];
+        const sx = state.launchSite[0], sy = state.launchSite[1], sz = state.launchSite[2];
+        const mx = sx + (tx - sx) * Math.pow(tFrac, 0.85);
+        const my = sy + (ty - sy) * Math.pow(tFrac, 0.85);
+        const mz = sz + (tz - sz) * Math.pow(tFrac, 0.85);
+        // Keep outside Earth surface
+        const minR = 1.0 + tFrac * (altKmToVisR(state.targetAltKm) - 1.0);
+        const mLen = Math.hypot(mx, my, mz) || 1;
+        const px = (mx / mLen) * minR;
+        const py = (my / mLen) * minR;
+        const pz = (mz / mLen) * minR;
+        state.missilePos = [px, py, pz];
+        spawnPlume(px, py, pz, 4.4, 1.0);
+
+        if (tFrac >= 1.0) {
+          triggerAsatBreakup();
+        }
+      } else if (state.missilePhase === "active") {
+        state.phaseTime += dtReal;
+        // Smooth ramp: first 2.5s shows rapid Gabbard ring smear, then accelerated multi-year drag/cascade
+        const speedYrPerSec = state.targetAltKm >= 800 ? 1.15 : (state.targetAltKm >= 500 ? 0.65 : 0.35);
+        const ramp = clamp(state.phaseTime / 2.2, 0.06, 1.0);
+        dtYears = dtReal * speedYrPerSec * ramp;
+        state.simYears += dtYears;
+        satOrbitStepScale = 0.42 + 0.55 * ramp;
+      }
+    } else if (state.mode === "popup") {
+      const pm = state.popupMetrics;
+      if (state.missilePhase === "ascent") {
+        state.phaseTime += dtReal;
+        const tFrac = clamp(state.phaseTime / 0.50, 0.0, 1.0);
+        const riseMinutes = tFrac * (pm.totalMin * 0.44);
+        state.simMinutes = riseMinutes;
+
+        const rVis = 1.0 + Math.sin(tFrac * Math.PI * 0.5) * (altKmToVisR(state.targetAltKm) - 1.0);
+        const px = state.apogeeDir[0] * rVis;
+        const py = state.apogeeDir[1] * rVis;
+        const pz = state.apogeeDir[2] * rVis;
+        state.missilePos = [px, py, pz];
+        spawnPlume(px, py, pz, 4.2, 1.0);
+
+        if (tFrac >= 1.0) {
+          spawnPopupPellets();
+        }
+      } else if (state.missilePhase === "active") {
+        state.phaseTime += dtReal;
+        // Hang phase slows down for plane interception visual clarity; descent accelerates through burnup
+        const hangMin = pm.hangInShellS / 60.0;
+        const apogeeMin = pm.totalMin * 0.50;
+        const inHangWindow = state.simMinutes < apogeeMin + hangMin * 0.65;
+        const minPerSec = inHangWindow ? 0.52 : 1.75;
+        const dtMin = state.popupBurnedUp ? 0.0 : dtReal * minPerSec;
+        state.simMinutes = Math.min(pm.totalMin, state.simMinutes + dtMin);
+        satOrbitStepScale = inHangWindow ? 0.36 : 0.25;
+      }
+    } else if (state.mode === "ring") {
+      if (state.missilePhase === "ascent") {
+        state.phaseTime += dtReal;
+        const tFrac = clamp(state.phaseTime / 1.15, 0.0, 1.0);
+        const rVis = 1.0 + Math.sin(tFrac * Math.PI * 0.5) * (altKmToVisR(state.targetAltKm) - 1.0);
+        const px = state.launchSite[0] * rVis;
+        const py = state.launchSite[1] * rVis;
+        const pz = state.launchSite[2] * rVis;
+        state.missilePos = [px, py, pz];
+        spawnPlume(px, py, pz, 4.0, 1.0);
+        if (tFrac >= 1.0) {
+          spawnCrossingRingPellets();
+        }
+      } else if (state.missilePhase === "active") {
+        state.phaseTime += dtReal;
+        if (state.ringDispenserActive) {
+          const prevA = state.ringDispenserAngle;
+          const nextA = Math.min(Math.PI * 2.0, prevA + dtReal * 3.6);
+          injectRingSlice(prevA, nextA, Math.floor((nextA - prevA) / (Math.PI * 2.0) * 7500) + 12);
+          state.ringDispenserAngle = nextA;
+          if (nextA >= Math.PI * 2.0) state.ringDispenserActive = false;
+        }
+        const speedYr = state.targetAltKm >= 800 ? 0.60 : 0.28;
+        const ramp = clamp(state.phaseTime / 2.5, 0.08, 1.0);
+        dtYears = dtReal * speedYr * ramp;
+        state.simYears += dtYears;
+        satOrbitStepScale = 0.42;
+      }
+    }
+
+    // 3. Step ODE when running ASAT or RING
+    if (dtYears > 0.0) {
+      stepOde(dtYears, state.solarActivity, shellIndexForAlt(state.targetAltKm));
+      syncVisualSatsWithOde();
+    }
+
+    // 4. Propagate 3D satellites
+    const dtOrbitVisual = dtReal * satOrbitStepScale;
+    const dragFactorVis = dtYears;
+    for (let i = 0; i < N_SATS_TOTAL; i++) {
+      if (satFlash[i] > 0) satFlash[i] = Math.max(0, satFlash[i] - dtReal * 1.8);
+      if (satState[i] === 2) continue;
+
+      const rM = R_EARTH + satAltKm[i] * 1000.0;
+      const nScale = Math.pow((R_EARTH + 550000.0) / rM, 1.5);
+      satM[i] = (satM[i] + dtOrbitVisual * nScale) % (Math.PI * 2.0);
+
+      // J2 nodal precession in accelerated-year modes
+      if (dragFactorVis > 0.0) {
+        const j2DotYr = -1.5 * J2_EARTH * Math.pow(R_EARTH / rM, 2.0) *
+          Math.sqrt(MU_EARTH / (rM * rM * rM)) * Math.cos(satInc[i]) * SECONDS_PER_YEAR;
+        satRaan[i] += j2DotYr * dragFactorVis * 0.25;
+      }
+
+      // Derelict downward drag decay
+      if (satState[i] === 1 && dragFactorVis > 0.0) {
+        const dhKm = (dragDecayRateMS(satAltKm[i], B_SAT, state.solarActivity) * SECONDS_PER_YEAR * dragFactorVis) / 1000.0;
+        satAltKm[i] -= dhKm;
+        if (satAltKm[i] <= 115.0) {
+          satState[i] = 2;
+          spawnPlume(satX[i], satY[i], satZ[i], 4.5, 0.9);
+          continue;
+        }
+      }
+
+      satCartesian(i);
+
+      // Pop-Up Curtain direct 3D plane-shredding check!
+      if (state.mode === "popup" && state.missilePhase === "active" && satState[i] === 0 && satIsTarget[i] === 1) {
+        if (satPlane[i] === state.targetPlaneIdx && activeFragCount > 50) {
+          const rCurVis = altKmToVisR(state.targetAltKm);
+          const cx = state.apogeeDir[0] * rCurVis;
+          const cy = state.apogeeDir[1] * rCurVis;
+          const cz = state.apogeeDir[2] * rCurVis;
+          const dx = satX[i] - cx, dy = satY[i] - cy, dz = satZ[i] - cz;
+          const dist2 = dx * dx + dy * dy + dz * dz;
+          // Check if curtain still spans target altitude
+          if (dist2 < 0.068 * 0.068 && state.simMinutes < state.popupMetrics.totalMin * 0.65) {
+            satState[i] = 2;
+            satFlash[i] = 1.0;
+            state.popupKillsVisual++;
+            spawnPlume(satX[i], satY[i], satZ[i], 6.5, 1.0);
+            const kTgt = shellIndexForAlt(state.targetAltKm);
+            const satPerVisual = state.constellationN / N_SATS_TARGET;
+            ode.S[kTgt] = Math.max(0, ode.S[kTgt] - satPerVisual);
+          }
+        }
+      }
+    }
+
+    // 5. Propagate 3D debris fragments & tungsten pellets
+    let nActiveFrags = 0;
+    let nActivePellets = 0;
+    let burnupCountFrame = 0;
+    const posTmp = [0, 0, 0];
+    const dtBallisticS = (state.mode === "popup" && state.missilePhase === "active")
+      ? ((state.simMinutes < state.popupMetrics.totalMin * 0.5 + (state.popupMetrics.hangInShellS / 120.0)) ? 0.52 * 60.0 : 1.75 * 60.0) * dtReal
+      : 0.0;
+
+    for (let i = 0; i < MAX_FRAGMENTS; i++) {
+      const kind = fragKind[i];
+      if (kind === 0) continue;
+
+      if (kind === 1 || kind === 2 || kind === 4) {
+        // Orbital fragment (1: B_cat=0.05, 2: B_small=0.22, 4: Ring pellet)
+        const aKm = fragA_km[i];
+        const rM = R_EARTH + aKm * 1000.0;
+        const nScale = Math.pow((R_EARTH + 550000.0) / rM, 1.5);
+        // Differential orbital speed creates the classic Gabbard stretch!
+        fragM[i] = (fragM[i] + dtOrbitVisual * 1.15 * nScale) % (Math.PI * 2.0);
+
+        if (dtYears > 0.0) {
+          // J2 precession smears orbital planes into a full shell ring
+          const j2Raan = -1.5 * J2_EARTH * Math.pow(R_EARTH / rM, 2.0) *
+            Math.sqrt(MU_EARTH / (rM * rM * rM)) * Math.cos(fragInc[i]) * SECONDS_PER_YEAR;
+          const j2ArgP = 0.75 * J2_EARTH * Math.pow(R_EARTH / rM, 2.0) *
+            Math.sqrt(MU_EARTH / (rM * rM * rM)) * (5.0 * Math.cos(fragInc[i]) * Math.cos(fragInc[i]) - 1.0) * SECONDS_PER_YEAR;
+          fragRaan[i] += j2Raan * dtYears * 0.35;
+          fragArgP[i] += j2ArgP * dtYears * 0.35;
+
+          const bVal = kind === 1 ? B_CAT : (kind === 2 ? B_SMALL : B_CAT * 1.4);
+          const dhKm = (dragDecayRateMS(aKm, bVal, state.solarActivity) * SECONDS_PER_YEAR * dtYears) / 1000.0;
+          fragA_km[i] = aKm - dhKm;
+          // Circularization under drag
+          fragE[i] *= Math.max(0.0, 1.0 - 0.15 * dtYears * (dhKm / Math.max(1.0, aKm)));
+        }
+
+        if (fragHeat[i] > 0.25) fragHeat[i] = Math.max(0.25, fragHeat[i] - dtReal * 0.25);
+
+        const rPhysKm = keplerianPos(fragA_km[i], fragE[i], fragInc[i], fragRaan[i], fragArgP[i], fragM[i], posTmp, 0);
+        if (fragA_km[i] <= 125.0 || rPhysKm <= 105.0) {
+          fragKind[i] = 0;
+          burnupCountFrame++;
+          if (burnupCountFrame < 12) spawnPlume(posTmp[0], posTmp[1], posTmp[2], 3.4, 0.7);
+          continue;
+        }
+        nActiveFrags++;
+      } else if (kind === 3) {
+        // Sub-orbital ballistic tungsten pellet (exact radial free-fall!)
+        const rM = fragR_m[i];
+        const grav = MU_EARTH / (rM * rM);
+        fragVr[i] -= grav * dtBallisticS;
+        fragR_m[i] += fragVr[i] * dtBallisticS;
+        fragSpread0[i] += fragVlat[i] * dtBallisticS;
+
+        const altKm = (fragR_m[i] - R_EARTH) / 1000.0;
+        if (altKm <= 92.0) {
+          fragKind[i] = 0;
+          burnupCountFrame++;
+          if (burnupCountFrame <= 18) {
+            const rv = altKmToVisR(98.0);
+            const sp = fragSpread0[i];
+            spawnPlume(
+              (fragDirX[i] + fragLatX[i] * sp) * rv,
+              (fragDirY[i] + fragLatY[i] * sp) * rv,
+              (fragDirZ[i] + fragLatZ[i] * sp) * rv,
+              4.2, 0.85
+            );
+          }
+          continue;
+        }
+        // Reentry heating glow below 165 km
+        if (altKm < 165.0 && fragVr[i] < 0) {
+          fragHeat[i] = clamp((165.0 - altKm) / 65.0, 0.15, 1.0);
+          burnupCountFrame++;
+        } else {
+          fragHeat[i] = 0.08;
+        }
+        nActivePellets++;
+        nActiveFrags++;
+      }
+    }
+
+    activeFragCount = nActiveFrags;
+    if (state.mode === "popup") {
+      state.reentryGlow = clamp(state.reentryGlow * 0.92 + (burnupCountFrame > 0 ? 0.25 : 0.0), 0.0, 1.0);
+      if (state.missilePhase === "active" && nActivePellets === 0 && state.simMinutes > 2.0) {
+        state.popupBurnedUp = true;
+        state.simMinutes = state.popupMetrics.totalMin;
+      }
+    } else {
+      state.reentryGlow = clamp(state.reentryGlow * 0.90 + (burnupCountFrame > 0 ? 0.08 : 0.0), 0.0, 0.5);
+    }
+
+    // 6. Record 2D Trace history sample
+    const curT = state.mode === "popup" ? state.simMinutes : state.simYears;
+    const minStep = state.mode === "popup" ? 0.12 : 0.06;
+    if (state.missilePhase === "active" && curT - state.lastHistorySampleT >= minStep) {
+      state.lastHistorySampleT = curT;
+      const kTgt = shellIndexForAlt(state.targetAltKm);
+      const survPct = (ode.S[kTgt] / Math.max(1, state.constellationN)) * 100.0;
+      let totalCat = 0;
+      for (let k = 0; k < M_SHELLS; k++) totalCat += ode.F_cat[k];
+      state.history.push({
+        t: curT,
+        survPct,
+        heavyChunks: totalCat,
+        pellets: state.mode === "popup" ? nActivePellets : 0
+      });
+      if (state.history.length > 600) {
+        // Downsample oldest half gently to keep memory bounded
+        const trimmed = [];
+        for (let i = 0; i < state.history.length; i += 2) trimmed.push(state.history[i]);
+        if (trimmed[trimmed.length - 1] !== state.history[state.history.length - 1]) {
+          trimmed.push(state.history[state.history.length - 1]);
+        }
+        state.history = trimmed;
+      }
+    }
+  }
+
+  // =========================================================================
+  // 8. WEBGL2 RENDERER
+  // =========================================================================
+  function pushRingVertices(out, count, rVis, incRad, raanRad, r, g, b, a, segs = 128) {
+    const cosO = Math.cos(raanRad), sinO = Math.sin(raanRad);
+    const cosI = Math.cos(incRad), sinI = Math.sin(incRad);
+    for (let s = 0; s < segs; s++) {
+      const u0 = (s / segs) * Math.PI * 2.0;
+      const u1 = ((s + 1) / segs) * Math.PI * 2.0;
+      const x0 = (cosO * Math.cos(u0) - sinO * Math.sin(u0) * cosI) * rVis;
+      const y0 = (Math.sin(u0) * sinI) * rVis;
+      const z0 = (sinO * Math.cos(u0) + cosO * Math.sin(u0) * cosI) * rVis;
+      const x1 = (cosO * Math.cos(u1) - sinO * Math.sin(u1) * cosI) * rVis;
+      const y1 = (Math.sin(u1) * sinI) * rVis;
+      const z1 = (sinO * Math.cos(u1) + cosO * Math.sin(u1) * cosI) * rVis;
+      const o0 = count * 7;
+      out[o0] = x0; out[o0 + 1] = y0; out[o0 + 2] = z0;
+      out[o0 + 3] = r; out[o0 + 4] = g; out[o0 + 5] = b; out[o0 + 6] = a;
+      count++;
+      const o1 = count * 7;
+      out[o1] = x1; out[o1 + 1] = y1; out[o1 + 2] = z1;
+      out[o1 + 3] = r; out[o1 + 4] = g; out[o1 + 5] = b; out[o1 + 6] = a;
+      count++;
+    }
+    return count;
+  }
+
+  function pushShockwave(out, count, sw) {
+    const t = clamp(sw.age / sw.maxAge, 0.0, 1.0);
+    const rad = sw.maxRadius * Math.pow(t, 0.55);
+    const alpha = (1.0 - t) * 0.85;
+    const n = sw.normal;
+    let ux = 0, uy = 1, uz = 0;
+    if (Math.abs(n[1]) > 0.9) { ux = 1; uy = 0; uz = 0; }
+    let tx = n[1] * uz - n[2] * uy;
+    let ty = n[2] * ux - n[0] * uz;
+    let tz = n[0] * uy - n[1] * ux;
+    const tl = Math.hypot(tx, ty, tz) || 1;
+    tx /= tl; ty /= tl; tz /= tl;
+    const bx = n[1] * tz - n[2] * ty;
+    const by = n[2] * tx - n[0] * tz;
+    const bz = n[0] * ty - n[1] * tx;
+
+    const segs = 48;
+    for (let s = 0; s < segs; s++) {
+      const a0 = (s / segs) * Math.PI * 2.0;
+      const a1 = ((s + 1) / segs) * Math.PI * 2.0;
+      const x0 = sw.pos[0] + (Math.cos(a0) * tx + Math.sin(a0) * bx) * rad;
+      const y0 = sw.pos[1] + (Math.cos(a0) * ty + Math.sin(a0) * by) * rad;
+      const z0 = sw.pos[2] + (Math.cos(a0) * tz + Math.sin(a0) * bz) * rad;
+      const x1 = sw.pos[0] + (Math.cos(a1) * tx + Math.sin(a1) * bx) * rad;
+      const y1 = sw.pos[1] + (Math.cos(a1) * ty + Math.sin(a1) * by) * rad;
+      const z1 = sw.pos[2] + (Math.cos(a1) * tz + Math.sin(a1) * bz) * rad;
+      let o = count * 7;
+      out[o] = x0; out[o + 1] = y0; out[o + 2] = z0;
+      out[o + 3] = 1.0; out[o + 4] = 0.25; out[o + 5] = 0.42; out[o + 6] = alpha;
+      count++;
+      o = count * 7;
+      out[o] = x1; out[o + 1] = y1; out[o + 2] = z1;
+      out[o + 3] = 1.0; out[o + 4] = 0.25; out[o + 5] = 0.42; out[o + 6] = alpha;
+      count++;
+    }
+    return count;
+  }
+
+  function renderGL() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.floor(glCanvas.clientWidth * dpr);
+    const h = Math.floor(glCanvas.clientHeight * dpr);
+    if (glCanvas.width !== w || glCanvas.height !== h) {
+      glCanvas.width = w;
+      glCanvas.height = h;
+    }
+
+    // Center globe in open viewport above the 84px bottom trace strip
+    const tracePx = 84 * dpr;
+    gl.viewport(0, tracePx * 0.5, w, h);
+    gl.clearColor(0.0157, 0.0275, 0.0510, 1.0); // #04070d
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    // Smooth camera interpolation
+    cam.yaw += (cam.targetYaw - cam.yaw) * 0.14;
+    cam.pitch += (cam.targetPitch - cam.pitch) * 0.14;
+    cam.dist += (cam.targetDist - cam.dist) * 0.14;
+
+    const eye = [
+      cam.dist * Math.cos(cam.pitch) * Math.sin(cam.yaw),
+      cam.dist * Math.sin(cam.pitch),
+      cam.dist * Math.cos(cam.pitch) * Math.cos(cam.yaw)
+    ];
+    const proj = mat4Perspective(40 * DEG2RAD, w / Math.max(1, h), 0.08, 60.0);
+    const view = mat4LookAt(eye, [0, 0, 0], [0, 1, 0]);
+    const vp = mat4Mul(proj, view);
+    const earthModel = mat4RotY(cam.earthSpin);
+    const earthMvp = mat4Mul(vp, earthModel);
+
+    // 1. Draw Earth sphere with depth write ON
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    gl.useProgram(earthProg);
+    gl.bindVertexArray(earthVao);
+    gl.uniformMatrix4fv(gl.getUniformLocation(earthProg, "u_mvp"), false, earthMvp);
+    gl.uniformMatrix4fv(gl.getUniformLocation(earthProg, "u_model"), false, earthModel);
+    gl.uniform3f(gl.getUniformLocation(earthProg, "u_camPos"), eye[0], eye[1], eye[2]);
+    gl.uniform3f(gl.getUniformLocation(earthProg, "u_sunDir"), 0.72, 0.48, 0.50);
+    gl.uniform1f(gl.getUniformLocation(earthProg, "u_reentryGlow"), state.reentryGlow);
+    gl.drawElements(gl.TRIANGLES, sphere.indices.length, gl.UNSIGNED_SHORT, 0);
+
+    // 2. Draw concentric shell rings & shockwaves (translucent)
+    let lineCount = 0;
+    // Karman 100 km reentry horizon
+    lineCount = pushRingVertices(lineData, lineCount, altKmToVisR(100), 0.0, 0.0, 0.96, 0.45, 0.16, 0.12 + state.reentryGlow * 0.35, 96);
+
+    // 350 km, 550 km, 850 km shell rings (equatorial + 53 deg sample plane)
+    const shells = [350, 550, 850];
+    for (let s = 0; s < shells.length; s++) {
+      const alt = shells[s];
+      const rv = altKmToVisR(alt);
+      const isSel = alt === state.targetAltKm;
+      const aEq = isSel ? 0.34 : 0.10;
+      const aInc = isSel ? 0.22 : 0.06;
+      const rCol = isSel ? 0.22 : 0.48;
+      const gCol = isSel ? 0.74 : 0.65;
+      const bCol = isSel ? 0.97 : 0.90;
+      lineCount = pushRingVertices(lineData, lineCount, rv, 0.0, 0.0, rCol, gCol, bCol, aEq, 128);
+      lineCount = pushRingVertices(lineData, lineCount, rv, 53.0 * DEG2RAD, 0.0, rCol, gCol, bCol, aInc, 96);
+    }
+
+    // Crossing Pellet Ring 97.6 deg track marker
+    if (state.mode === "ring" && state.missilePhase === "active") {
+      lineCount = pushRingVertices(lineData, lineCount, altKmToVisR(state.targetAltKm), 97.6 * DEG2RAD, state.ringRaan, 0.98, 0.62, 0.12, 0.45, 128);
+    }
+
+    // Shockwaves
+    for (let i = 0; i < state.shockwaves.length; i++) {
+      if (lineCount + 120 < MAX_LINE_VERTS) {
+        lineCount = pushShockwave(lineData, lineCount, state.shockwaves[i]);
+      }
+    }
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthMask(false);
+    gl.useProgram(lineProg);
+    gl.bindVertexArray(lineVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, lineVbo);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, lineData.subarray(0, lineCount * 7));
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "u_mvp"), false, vp);
+    gl.drawArrays(gl.LINES, 0, lineCount);
+
+    // 3. Build dynamic particle buffer slice after N_STARS
+    let pCount = N_STARS;
+
+    // 3a. Satellites
+    for (let i = 0; i < N_SATS_TOTAL; i++) {
+      if (satState[i] === 2 && satFlash[i] <= 0.02) continue;
+      const off = pCount * 6;
+      particleData[off]     = satX[i];
+      particleData[off + 1] = satY[i];
+      particleData[off + 2] = satZ[i];
+
+      if (satFlash[i] > 0.02) {
+        particleData[off + 3] = 3.6 + satFlash[i] * 5.2;
+        particleData[off + 4] = 1.0; // Impact flash
+        particleData[off + 5] = satFlash[i];
+      } else if (satState[i] === 1) {
+        particleData[off + 3] = 3.2;
+        particleData[off + 4] = 2.0; // Derelict amber
+        particleData[off + 5] = 0.95;
+      } else {
+        particleData[off + 3] = satIsTarget[i] ? 3.5 : 2.35;
+        particleData[off + 4] = 0.0; // Active cyan-indigo
+        particleData[off + 5] = satIsTarget[i] ? 1.0 : 0.65;
+      }
+      pCount++;
+    }
+
+    // 3b. Active debris fragments & tungsten pellets
+    const posTmp = [0, 0, 0];
+    for (let i = 0; i < MAX_FRAGMENTS; i++) {
+      const kind = fragKind[i];
+      if (kind === 0) continue;
+      if (pCount >= MAX_PARTICLES - MAX_PLUME) break;
+
+      const off = pCount * 6;
+      if (kind === 1 || kind === 2 || kind === 4) {
+        keplerianPos(fragA_km[i], fragE[i], fragInc[i], fragRaan[i], fragArgP[i], fragM[i], posTmp, 0);
+        particleData[off]     = posTmp[0];
+        particleData[off + 1] = posTmp[1];
+        particleData[off + 2] = posTmp[2];
+        if (kind === 1) {
+          particleData[off + 3] = 3.65; // Heavy chunk >=10 cm
+          particleData[off + 4] = 3.0;
+        } else if (kind === 2) {
+          particleData[off + 3] = 2.25; // Light flake 1-5 cm
+          particleData[off + 4] = 4.0;
+        } else {
+          particleData[off + 3] = 2.45; // Crossing ring pellet
+          particleData[off + 4] = 5.0;
+        }
+        particleData[off + 5] = fragHeat[i];
+      } else if (kind === 3) {
+        const altKm = Math.max(0.0, (fragR_m[i] - R_EARTH) / 1000.0);
+        const rVis = altKmToVisR(altKm);
+        const sp = fragSpread0[i];
+        const px = fragDirX[i] + fragLatX[i] * sp;
+        const py = fragDirY[i] + fragLatY[i] * sp;
+        const pz = fragDirZ[i] + fragLatZ[i] * sp;
+        const norm = Math.hypot(px, py, pz) || 1;
+        particleData[off]     = (px / norm) * rVis;
+        particleData[off + 1] = (py / norm) * rVis;
+        particleData[off + 2] = (pz / norm) * rVis;
+        particleData[off + 3] = 2.75 + fragHeat[i] * 1.85;
+        particleData[off + 4] = 5.0;
+        particleData[off + 5] = fragHeat[i];
+      }
+      pCount++;
+    }
+
+    // 3c. Plumes & reentry burnup flares
+    for (let i = 0; i < MAX_PLUME; i++) {
+      if (plumeLife[i] <= 0.01 || pCount >= MAX_PARTICLES) continue;
+      const off = pCount * 6;
+      particleData[off]     = plumePos[i * 3];
+      particleData[off + 1] = plumePos[i * 3 + 1];
+      particleData[off + 2] = plumePos[i * 3 + 2];
+      particleData[off + 3] = plumeSize[i] * plumeLife[i];
+      particleData[off + 4] = 6.0;
+      particleData[off + 5] = plumeLife[i];
+      pCount++;
+    }
+
+    // Draw particles with additive glow & depth test occlusion behind Earth
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    gl.useProgram(particleProg);
+    gl.bindVertexArray(particleVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, particleVbo);
+    gl.bufferSubData(gl.ARRAY_BUFFER, N_STARS * 24, particleData.subarray(N_STARS * 6, pCount * 6));
+    gl.uniformMatrix4fv(gl.getUniformLocation(particleProg, "u_mvp"), false, vp);
+    gl.uniform1f(gl.getUniformLocation(particleProg, "u_dpr"), dpr);
+    gl.drawArrays(gl.POINTS, 0, pCount);
+    gl.bindVertexArray(null);
+  }
+
+  // =========================================================================
+  // 9. 2D CANVAS LIVE SURVIVAL & DEBRIS TRACE (84px STRIP)
+  // =========================================================================
+  const traceCanvas = document.getElementById("traceCanvas");
+  const ctx = traceCanvas.getContext("2d");
+
+  function formatCompact(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + "M";
+    if (n >= 1e4) return Math.round(n / 1e3) + "k";
+    if (n >= 1e3) return (n / 1e3).toFixed(1) + "k";
+    return Math.round(n).toLocaleString("en-US");
+  }
+
+  function renderTrace() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const cssW = traceCanvas.clientWidth;
+    const cssH = traceCanvas.clientHeight;
+    const w = Math.floor(cssW * dpr);
+    const h = Math.floor(cssH * dpr);
+    if (traceCanvas.width !== w || traceCanvas.height !== h) {
+      traceCanvas.width = w;
+      traceCanvas.height = h;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    const padL = 44;
+    const padR = 64;
+    const padT = 18;
+    const padB = 14;
+    const plotW = Math.max(40, cssW - padL - padR);
+    const plotH = Math.max(20, cssH - padT - padB);
+
+    // Subtle horizontal hairline grid (0%, 50%, 100%)
+    ctx.strokeStyle = "rgba(126, 170, 232, 0.10)";
+    ctx.lineWidth = 1;
+    [0, 0.5, 1].forEach(frac => {
+      const y = Math.round(padT + (1 - frac) * plotH) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(padL + plotW, y);
+      ctx.stroke();
+    });
+
+    // Left minimal ticks (Survival %)
+    ctx.font = "9.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.fillStyle = "rgba(111, 132, 163, 0.78)";
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillText("100%", padL - 6, padT + 1);
+    ctx.fillText("50%", padL - 6, padT + plotH * 0.5);
+    ctx.fillText("0%", padL - 6, padT + plotH);
+
+    const hist = state.history;
+    const lastPt = hist[hist.length - 1] || { t: 0, survPct: 100, heavyChunks: 0, pellets: 0 };
+    const tMax = Math.max(state.mode === "popup" ? (state.popupMetrics ? state.popupMetrics.totalMin : 14) : 1.0, lastPt.t);
+
+    let maxChunks = 5000;
+    let maxPellets = 10500;
+    for (let i = 0; i < hist.length; i++) {
+      if (hist[i].heavyChunks > maxChunks) maxChunks = hist[i].heavyChunks;
+      if (hist[i].pellets > maxPellets) maxPellets = hist[i].pellets;
+    }
+
+    // Right minimal ticks (Heavy Chunks)
+    ctx.textAlign = "left";
+    ctx.fillStyle = "rgba(244, 63, 94, 0.85)";
+    ctx.fillText(formatCompact(maxChunks), padL + plotW + 6, padT + 1);
+    ctx.fillStyle = "rgba(111, 132, 163, 0.68)";
+    ctx.fillText("0", padL + plotW + 6, padT + plotH);
+
+    // Top compact inline legend
+    ctx.textBaseline = "top";
+    ctx.textAlign = "left";
+    let lx = padL;
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillRect(lx, 5, 8, 3);
+    ctx.fillStyle = "rgba(220, 231, 247, 0.85)";
+    ctx.fillText("SURVIVAL %", lx + 12, 3);
+
+    lx += 88;
+    ctx.fillStyle = "#f43f5e";
+    ctx.fillRect(lx, 5, 8, 3);
+    ctx.fillStyle = "rgba(220, 231, 247, 0.85)";
+    ctx.fillText("HEAVY CHUNKS (>=10cm)", lx + 12, 3);
+
+    if (state.mode === "popup") {
+      lx += 146;
+      ctx.fillStyle = "#f59e0b";
+      ctx.fillRect(lx, 5, 8, 3);
+      ctx.fillStyle = "rgba(253, 224, 171, 0.85)";
+      ctx.fillText("BALLISTIC PELLETS (BURNS UP -> 0)", lx + 12, 3);
+    }
+
+    // Time span label on right top
+    ctx.textAlign = "right";
+    ctx.fillStyle = "rgba(111, 132, 163, 0.82)";
+    const unit = state.mode === "popup" ? "min" : "yr";
+    ctx.fillText(`0 -> ${tMax.toFixed(1)} ${unit}`, padL + plotW, 3);
+
+    if (hist.length >= 2) {
+      // 1. Survival % curve (indigo/cyan + soft fill)
+      ctx.beginPath();
+      for (let i = 0; i < hist.length; i++) {
+        const x = padL + (hist[i].t / tMax) * plotW;
+        const y = padT + (1.0 - clamp(hist[i].survPct / 100.0, 0, 1)) * plotH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 1.75;
+      ctx.stroke();
+
+      // Subtle fill under survival
+      ctx.lineTo(padL + (hist[hist.length - 1].t / tMax) * plotW, padT + plotH);
+      ctx.lineTo(padL + (hist[0].t / tMax) * plotW, padT + plotH);
+      ctx.closePath();
+      const gradS = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+      gradS.addColorStop(0, "rgba(99, 102, 241, 0.22)");
+      gradS.addColorStop(1, "rgba(56, 189, 248, 0.0)");
+      ctx.fillStyle = gradS;
+      ctx.fill();
+
+      // 2. Heavy chunks curve (crimson/amber)
+      ctx.beginPath();
+      for (let i = 0; i < hist.length; i++) {
+        const x = padL + (hist[i].t / tMax) * plotW;
+        const y = padT + (1.0 - clamp(hist[i].heavyChunks / maxChunks, 0, 1)) * plotH;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      const gradC = ctx.createLinearGradient(padL, 0, padL + plotW, 0);
+      gradC.addColorStop(0, "#fb923c");
+      gradC.addColorStop(1, "#f43f5e");
+      ctx.strokeStyle = gradC;
+      ctx.lineWidth = 1.75;
+      ctx.stroke();
+
+      // 3. Transient tungsten pellet pulse in Pop-Up mode
+      if (state.mode === "popup") {
+        ctx.beginPath();
+        for (let i = 0; i < hist.length; i++) {
+          const x = padL + (hist[i].t / tMax) * plotW;
+          const y = padT + (1.0 - clamp(hist[i].pellets / maxPellets, 0, 1)) * plotH;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    } else {
+      // Standby baseline
+      ctx.beginPath();
+      ctx.moveTo(padL, padT);
+      ctx.lineTo(padL + plotW, padT);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(padL, padT + plotH);
+      ctx.lineTo(padL + plotW, padT + plotH);
+      ctx.strokeStyle = "rgba(244, 63, 94, 0.35)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 10. HUD & CONTROLS WIRING
+  // =========================================================================
+  const hudShell = document.getElementById("hudShell");
+  const hudR0 = document.getElementById("hudR0");
+  const hudSurvival = document.getElementById("hudSurvival");
+  const hudChunks = document.getElementById("hudChunks");
+  const hudClock = document.getElementById("hudClock");
+  const hudBlowback = document.getElementById("hudBlowback");
+  const btnAsat = document.getElementById("btnAsat");
+  const btnPopup = document.getElementById("btnPopup");
+  const btnRing = document.getElementById("btnRing");
+  const btnPause = document.getElementById("btnPause");
+
+  function updateButtonsUI() {
+    document.querySelectorAll("#shellGroup .seg-btn").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.shell) === state.targetAltKm);
+    });
+    document.querySelectorAll("#constGroup .seg-btn").forEach(b => {
+      b.classList.toggle("active", Number(b.dataset.n) === state.constellationN);
+    });
+    document.querySelectorAll("#solarGroup .seg-btn").forEach(b => {
+      const isActive = b.dataset.solar === state.solarActivity;
+      b.classList.toggle("active", isActive);
+      b.classList.toggle("solar-min", isActive && b.dataset.solar === "solar_min");
+    });
+
+    btnAsat.classList.toggle("armed-asat", state.mode === "asat");
+    btnPopup.classList.toggle("armed-popup", state.mode === "popup");
+    btnRing.classList.toggle("armed-ring", state.mode === "ring");
+    btnPause.textContent = state.paused ? "Resume" : "Pause";
+  }
+
+  function updateHudUI() {
+    const kTgt = shellIndexForAlt(state.targetAltKm);
+    const activeN = ode.S[kTgt];
+    const survPct = (activeN / Math.max(1, state.constellationN)) * 100.0;
+
+    let totalCat = 0;
+    for (let k = 0; k < M_SHELLS; k++) totalCat += ode.F_cat[k];
+
+    // Live R0_cat evaluated at current shell density & coupled avoidance saturation
+    const liveR0 = computeShellR0Cat(
+      state.targetAltKm,
+      Math.max(activeN, state.mode === "standby" ? state.constellationN : activeN),
+      state.solarActivity,
+      state.mode === "standby" ? AVOID_CAT_NOM : ode.lastEffCat
+    ).r0Active;
+    const nominalR0 = computeShellR0Cat(state.targetAltKm, state.constellationN, state.solarActivity).r0Active;
+    const shownR0 = state.mode === "standby" ? nominalR0 : liveR0;
+
+    hudShell.textContent = `${state.targetAltKm} km`;
+    hudR0.textContent = shownR0 >= 50.0 ? ">50" : shownR0.toFixed(2);
+    hudR0.className = "tel-v " + (shownR0 >= 1.0 ? "crit" : (shownR0 >= 0.45 ? "warn" : "ok"));
+
+    hudSurvival.textContent = survPct.toFixed(1) + "%";
+    hudSurvival.className = "tel-v " + (survPct > 90 ? "ok" : (survPct > 45 ? "warn" : "crit"));
+
+    hudChunks.textContent = Math.round(totalCat).toLocaleString("en-US");
+    hudChunks.className = "tel-v " + (totalCat > 10000 ? "crit" : (totalCat > 0 ? "warn" : ""));
+
+    if (state.mode === "popup") {
+      hudClock.textContent = `T + ${state.simMinutes.toFixed(1)} min`;
+    } else {
+      hudClock.textContent = `T + ${state.simYears.toFixed(1)} yr`;
+    }
+
+    // Blowback status badge
+    hudBlowback.className = "blowback-pill";
+    if (state.mode === "standby") {
+      hudBlowback.classList.add("standby");
+      hudBlowback.textContent = "STANDBY";
+    } else if (state.mode === "popup") {
+      hudBlowback.classList.add("zero");
+      hudBlowback.textContent = "ZERO (BURNED UP)";
+    } else if (nominalR0 >= 1.0 || liveR0 >= 1.0) {
+      hudBlowback.classList.add("runaway");
+      hudBlowback.textContent = "RUNAWAY CASCADE";
+    } else {
+      hudBlowback.classList.add("subcrit");
+      hudBlowback.textContent = "SUBCRITICAL";
+    }
+  }
+
+  document.querySelectorAll("#shellGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.targetAltKm = Number(btn.dataset.shell);
+      resetSimulation(false);
+    });
+  });
+
+  document.querySelectorAll("#constGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.constellationN = Number(btn.dataset.n);
+      resetSimulation(false);
+    });
+  });
+
+  document.querySelectorAll("#solarGroup .seg-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.solarActivity = btn.dataset.solar;
+      updateButtonsUI();
+      updateHudUI();
+    });
+  });
+
+  btnAsat.addEventListener("click", () => {
+    state.paused = false;
+    fireDirectAscent();
+  });
+  btnPopup.addEventListener("click", () => {
+    state.paused = false;
+    firePopupCurtain();
+  });
+  btnRing.addEventListener("click", () => {
+    state.paused = false;
+    fireCrossingRing();
+  });
+  document.getElementById("btnReset").addEventListener("click", () => {
+    state.paused = false;
+    resetSimulation(false);
+  });
+  btnPause.addEventListener("click", () => {
+    state.paused = !state.paused;
+    updateButtonsUI();
+  });
+
+  // Pointer-drag orbit camera & wheel zoom
+  glCanvas.addEventListener("pointerdown", e => {
+    cam.dragging = true;
+    cam.lastX = e.clientX;
+    cam.lastY = e.clientY;
+    glCanvas.setPointerCapture(e.pointerId);
+  });
+  glCanvas.addEventListener("pointermove", e => {
+    if (!cam.dragging) return;
+    const dx = e.clientX - cam.lastX;
+    const dy = e.clientY - cam.lastY;
+    cam.lastX = e.clientX;
+    cam.lastY = e.clientY;
+    cam.targetYaw -= dx * 0.0055;
+    cam.targetPitch = clamp(cam.targetPitch + dy * 0.0055, -1.42, 1.42);
+  });
+  glCanvas.addEventListener("pointerup", e => {
+    cam.dragging = false;
+    if (glCanvas.hasPointerCapture(e.pointerId)) glCanvas.releasePointerCapture(e.pointerId);
+  });
+  glCanvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    cam.targetDist = clamp(cam.targetDist + e.deltaY * 0.0022, 1.65, 6.2);
+  }, { passive: false });
+
+  // =========================================================================
+  // 11. MAIN 60FPS LOOP
+  // =========================================================================
+  resetSimulation(false);
+
+  let lastTs = performance.now();
+  let hudTick = 0;
+  if (location.search.includes("embed=1")) document.body.classList.add("embed");
+  let externalPaused = false;
+  window.addEventListener("message", (ev) => {
+    if (ev.data && ev.data.type === "sim-pause") {
+      externalPaused = !!ev.data.paused;
+      if (!externalPaused) lastTs = performance.now();
+    }
+  });
+
+  function frame(ts) {
+    requestAnimationFrame(frame);
+    if (externalPaused || document.hidden) return;
+    const dt = (ts - lastTs) * 0.001;
+    lastTs = ts;
+
+    stepSimulation(dt);
+    renderGL();
+
+    hudTick++;
+    if (hudTick % 2 === 0) {
+      updateHudUI();
+      renderTrace();
+    }
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

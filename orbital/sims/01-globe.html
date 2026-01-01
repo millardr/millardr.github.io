@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 // 1M-Satellite Globe — GPU Keplerian + J2 Propagator</title>
+  <style>
+    :root {
+      --bg: #04070d;
+      --glass: rgba(7, 12, 22, 0.74);
+      --glass-hover: rgba(14, 23, 40, 0.88);
+      --border: rgba(148, 178, 212, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #e2edf8;
+      --muted: #7f94ae;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --amber: #f59e0b;
+      --crimson: #ff3b5c;
+      --crimson-soft: rgba(255, 59, 92, 0.18);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      user-select: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    canvas:active {
+      cursor: grabbing;
+    }
+
+    .hud-panel {
+      position: fixed;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 6px;
+      pointer-events: auto;
+    }
+
+    /* Top-left title badge */
+    .title-badge {
+      top: 16px;
+      left: 16px;
+      padding: 10px 14px;
+      pointer-events: none;
+    }
+
+    .title-main {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text);
+    }
+
+    .title-sub {
+      margin-top: 3px;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    /* Top-right telemetry corner */
+    .telemetry {
+      top: 16px;
+      right: 16px;
+      padding: 10px 14px;
+      min-width: 268px;
+      pointer-events: none;
+    }
+
+    .tele-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 16px;
+      row-gap: 5px;
+      font-size: 11px;
+      line-height: 1.35;
+    }
+
+    .tele-k {
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .tele-v {
+      text-align: right;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .tele-v.cyan { color: var(--cyan); }
+    .tele-v.amber { color: var(--amber); }
+    .tele-v.crimson {
+      color: var(--crimson);
+      font-weight: 600;
+      text-shadow: 0 0 10px rgba(255, 59, 92, 0.45);
+    }
+
+    /* Bottom-left compact pill dock (3 groups max) */
+    .dock {
+      bottom: 16px;
+      left: 16px;
+      padding: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      padding: 8px 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-size: 10px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .leg-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+    @media (max-width: 1120px) {
+      .legend-bar { display: none; }
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px;
+      background: rgba(4, 7, 13, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+    }
+
+    button.pill {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+      padding: 5px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+      white-space: nowrap;
+    }
+
+    button.pill:hover {
+      color: var(--text);
+      background: rgba(148, 178, 212, 0.08);
+    }
+
+    button.pill.active {
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border-color: var(--border-strong);
+    }
+
+    button.pill.storm-btn.active {
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border-color: rgba(255, 59, 92, 0.55);
+    }
+
+    @media (max-width: 720px) {
+      .telemetry {
+        top: auto;
+        bottom: 72px;
+        right: 12px;
+        left: 12px;
+        min-width: 0;
+      }
+      .title-badge {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+      }
+      .dock {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+    body.embed .title-badge { display: none; }
+    body.embed .telemetry { top: 12px; right: 12px; }
+    body.embed .dock { bottom: 12px; left: 12px; }
+    body.embed .legend-bar { bottom: 12px; right: 12px; }
+  </style>
+</head>
+<body>
+  <canvas id="glcanvas"></canvas>
+
+  <div class="hud-panel title-badge">
+    <div class="title-main">01 // 1M-SATELLITE GLOBE</div>
+    <div class="title-sub">GPU Keplerian + J2 propagator (1,000,000 live bodies)</div>
+  </div>
+
+  <div class="hud-panel telemetry">
+    <div class="tele-grid">
+      <span class="tele-k">ACTIVE</span>
+      <span class="tele-v cyan" id="val-active">1,000,000</span>
+
+      <span class="tele-k">FPS</span>
+      <span class="tele-v" id="val-fps">--</span>
+
+      <span class="tele-k">45°N CAUSTIC</span>
+      <span class="tele-v cyan" id="val-caustic">2.11× density</span>
+
+      <span class="tele-k">STORM CLOCK</span>
+      <span class="tele-v" id="val-storm">Quiet</span>
+
+      <span class="tele-k">350 km SHEAR</span>
+      <span class="tele-v" id="val-shear">0 km</span>
+
+      <span class="tele-k">REGIME</span>
+      <span class="tele-v cyan" id="val-regime">Cooperative Slotted</span>
+    </div>
+  </div>
+
+  <div class="hud-panel dock" id="controls-dock">
+    <!-- Group 1: Fleet scale -->
+    <div class="pill-group" role="group" aria-label="Fleet scale">
+      <button class="pill" data-count="10000">10k</button>
+      <button class="pill" data-count="42000">42k</button>
+      <button class="pill" data-count="100000">100k</button>
+      <button class="pill active" data-count="1000000">1M</button>
+    </div>
+
+    <!-- Group 2: Storm & simulation playback -->
+    <div class="pill-group" role="group" aria-label="Storm and playback">
+      <button class="pill storm-btn" id="btn-storm">Trigger G5 Storm</button>
+      <button class="pill" id="btn-play">Pause</button>
+    </div>
+
+    <!-- Group 3: Camera focus -->
+    <div class="pill-group" role="group" aria-label="Camera focus">
+      <button class="pill active" data-cam="global">Global</button>
+      <button class="pill" data-cam="caustic">45°N Caustic</button>
+      <button class="pill" data-cam="vleo">VLEO Shear</button>
+    </div>
+  </div>
+
+  <div class="hud-panel legend-bar">
+    <span><i class="leg-dot" style="background:#38bdf8"></i>53°/70° Shells</span>
+    <span><i class="leg-dot" style="background:#e0f2fe;box-shadow:0 0 6px #38bdf8"></i>45°N Caustic (2.11×)</span>
+    <span><i class="leg-dot" style="background:#ff3b5c"></i>350 km G5 Shear</span>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const canvas = document.getElementById('glcanvas');
+      const gl = canvas.getContext('webgl2', {
+        antialias: true,
+        alpha: false,
+        powerPreference: 'high-performance'
+      });
+
+      if (!gl) {
+        document.body.innerHTML =
+          '<div style="padding:24px;color:#ff3b5c;font-family:monospace;">WebGL2 is required for this 1M-body GPU simulation.</div>';
+        return;
+      }
+
+      // --- Physical & Orbital Constants ---
+      const R_EARTH_KM = 6371.0;
+      const MU_KM3_S2 = 398600.4418;
+      const J2_EARTH = 1.08262668e-3;
+      const DEG2RAD = Math.PI / 180.0;
+      const N_MAX = 1_000_000;
+
+      // --- Matrix Math (Column-Major Float32Array) ---
+      function mat4Perspective(fovyRad, aspect, near, far) {
+        const f = 1.0 / Math.tan(fovyRad * 0.5);
+        const nf = 1.0 / (near - far);
+        const out = new Float32Array(16);
+        out[0] = f / aspect;
+        out[5] = f;
+        out[10] = (far + near) * nf;
+        out[11] = -1.0;
+        out[14] = 2.0 * far * near * nf;
+        return out;
+      }
+
+      function mat4LookAt(eye, target, up) {
+        let zx = eye[0] - target[0];
+        let zy = eye[1] - target[1];
+        let zz = eye[2] - target[2];
+        let len = Math.hypot(zx, zy, zz) || 1.0;
+        zx /= len; zy /= len; zz /= len;
+
+        let xx = up[1] * zz - up[2] * zy;
+        let xy = up[2] * zx - up[0] * zz;
+        let xz = up[0] * zy - up[1] * zx;
+        len = Math.hypot(xx, xy, xz) || 1.0;
+        xx /= len; xy /= len; xz /= len;
+
+        const yx = zy * xz - zz * xy;
+        const yy = zz * xx - zx * xz;
+        const yz = zx * xy - zy * xx;
+
+        const out = new Float32Array(16);
+        out[0] = xx; out[4] = xy; out[8]  = xz; out[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+        out[1] = yx; out[5] = yy; out[9]  = yz; out[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+        out[2] = zx; out[6] = zy; out[10] = zz; out[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+        out[15] = 1.0;
+        return out;
+      }
+
+      function mat4Mul(a, b) {
+        const out = new Float32Array(16);
+        for (let col = 0; col < 4; col++) {
+          const b0 = b[col * 4];
+          const b1 = b[col * 4 + 1];
+          const b2 = b[col * 4 + 2];
+          const b3 = b[col * 4 + 3];
+          out[col * 4]     = a[0] * b0 + a[4] * b1 + a[8]  * b2 + a[12] * b3;
+          out[col * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9]  * b2 + a[13] * b3;
+          out[col * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+          out[col * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+        }
+        return out;
+      }
+
+      // --- Shader Compilation Helpers ---
+      function compileShader(type, source) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+          const info = gl.getShaderInfoLog(shader);
+          gl.deleteShader(shader);
+          throw new Error('Shader compile error: ' + info);
+        }
+        return shader;
+      }
+
+      function createProgram(vsSource, fsSource) {
+        const vs = compileShader(gl.VERTEX_SHADER, vsSource);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fsSource);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          const info = gl.getProgramInfoLog(prog);
+          gl.deleteProgram(prog);
+          throw new Error('Program link error: ' + info);
+        }
+        gl.deleteShader(vs);
+        gl.deleteShader(fs);
+        return prog;
+      }
+
+      // =========================================================================
+      // 1. EARTH SPHERE SHADER
+      // =========================================================================
+      const earthVS = `#version 300 es
+        precision highp float;
+        layout(location = 0) in vec3 a_pos;
+        uniform mat4 u_viewProj;
+        out vec3 v_normal;
+        out vec3 v_worldPos;
+        void main() {
+          v_normal = normalize(a_pos);
+          v_worldPos = a_pos;
+          gl_Position = u_viewProj * vec4(a_pos, 1.0);
+        }
+      `;
+
+      const earthFS = `#version 300 es
+        precision highp float;
+        in vec3 v_normal;
+        in vec3 v_worldPos;
+        uniform vec3 u_camPos;
+        uniform vec3 u_sunDir;
+        uniform float u_stormFrac;
+        out vec4 fragColor;
+
+        void main() {
+          vec3 N = normalize(v_normal);
+          vec3 V = normalize(u_camPos - v_worldPos);
+          vec3 L = normalize(u_sunDir);
+
+          // Soft terminator shading between #070d18 (night) and #0e1726 (day)
+          float ndotl = dot(N, L);
+          float dayFactor = smoothstep(-0.22, 0.48, ndotl);
+          vec3 baseNight = vec3(0.0275, 0.0510, 0.0941); // #070d18
+          vec3 baseDay   = vec3(0.0549, 0.0902, 0.1490); // #0e1726
+          vec3 color = mix(baseNight, baseDay, dayFactor);
+
+          // Subtle specular ocean glint near terminator/day side
+          vec3 H = normalize(L + V);
+          float specBase = max(dot(N, H), 1e-4);
+          float spec = pow(specBase, 42.0) * dayFactor * 0.045;
+          color += vec3(0.18, 0.42, 0.65) * spec;
+
+          // Subtle Fresnel atmospheric limb (#38bdf8), faintly warmed near storm peak
+          float ndotv = clamp(dot(N, V), 0.0, 1.0);
+          float fresnel = pow(max(1.0 - ndotv, 1e-4), 3.6);
+          float limbSun = 0.38 + 0.62 * smoothstep(-0.45, 0.65, ndotl);
+          vec3 limbCyan = vec3(0.2196, 0.7412, 0.9725); // #38bdf8
+          vec3 limbStorm = vec3(0.75, 0.34, 0.48);
+          vec3 limbColor = mix(limbCyan, limbStorm, u_stormFrac * 0.38);
+          color += limbColor * fresnel * limbSun * 0.58;
+
+          fragColor = vec4(color, 1.0);
+        }
+      `;
+
+      // =========================================================================
+      // 2. LINE SHADER (Graticule + Highlighted 45N/53N + Coastlines)
+      // =========================================================================
+      const lineVS = `#version 300 es
+        precision highp float;
+        layout(location = 0) in vec3 a_pos;
+        uniform mat4 u_viewProj;
+        out vec3 v_worldPos;
+        void main() {
+          v_worldPos = a_pos;
+          gl_Position = u_viewProj * vec4(a_pos, 1.0);
+        }
+      `;
+
+      const lineFS = `#version 300 es
+        precision highp float;
+        in vec3 v_worldPos;
+        uniform vec4 u_color;
+        uniform vec3 u_camPos;
+        out vec4 fragColor;
+        void main() {
+          vec3 N = normalize(v_worldPos);
+          vec3 V = normalize(u_camPos - v_worldPos);
+          float fade = smoothstep(0.0, 0.25, dot(N, V));
+          fragColor = vec4(u_color.rgb, u_color.a * (0.45 + 0.55 * fade));
+        }
+      `;
+
+      // =========================================================================
+      // 3. 1,000,000-SATELLITE GPU KEPLERIAN + J2 + G5 STORM SHADER
+      // =========================================================================
+      const satVS = `#version 300 es
+        precision highp float;
+
+        layout(location = 0) in vec4 a_orbit1; // (rNorm, incRad, raan0Rad, meanAnom0Rad)
+        layout(location = 1) in vec4 a_orbit2; // (omegaRadS, bDiffFrac, shellClass, phaseSeed)
+
+        uniform mat4 u_viewProj;
+        uniform float u_simTime;
+        uniform float u_stormHours;
+        uniform float u_pointSize;
+        uniform float u_baseAlpha;
+
+        out vec3 v_color;
+        out float v_alpha;
+
+        const float J2 = ${J2_EARTH.toFixed(11)};
+
+        float j2Rate(float rNorm, float inc) {
+          // Exact secular J2 nodal precession rate [rad/s]
+          return -1.5 * J2 * (1.0 / (rNorm * rNorm)) * cos(inc);
+        }
+
+        float dragShear(float shellAltKm, float bDiff, float stormHours, float omega) {
+          if (stormHours <= 0.0) return 0.0;
+          // Smooth storm progression 0 -> 48h with 6h ramp
+          float tNorm = clamp(stormHours / 48.0, 0.0, 1.0);
+          float ramp = smoothstep(0.0, 6.0, stormHours);
+          float quad = tNorm * tNorm * (0.35 + 0.65 * ramp);
+
+          // Altitude-dependent thermospheric drag coupling (350 km peak -> exponential falloff)
+          float altExcess = max(0.0, shellAltKm - 350.0);
+          float altScale = exp(-altExcess / 58.0);
+
+          // Mean along-track advance + differential ballistic spread (breaks phase slots)
+          // Scaled for clear visual slot-ejection dynamics at 1.055..1.066 Earth radii
+          float meanAdvance = 0.14 * quad * altScale;
+          float diffSpread = 0.28 * bDiff * quad * altScale;
+          return meanAdvance + diffSpread;
+        }
+
+        void main() {
+          float rNorm = a_orbit1.x;
+          float inc = a_orbit1.y;
+          float raan0 = a_orbit1.z;
+          float meanAnom0 = a_orbit1.w;
+
+          float n = a_orbit2.x;
+          float bDiff = a_orbit2.y;
+          float shellClass = a_orbit2.z;
+          float phaseSeed = a_orbit2.w;
+
+          float altKm = (rNorm - 1.0) * ${R_EARTH_KM.toFixed(1)};
+          float shear = dragShear(altKm, bDiff, u_stormHours, n);
+
+          float meanAnom = meanAnom0 + n * u_simTime - shear;
+          float raan = raan0 + n * j2Rate(rNorm, inc) * u_simTime;
+
+          // Subtle orbital altitude decay in VLEO during storm
+          float stormT = clamp(u_stormHours / 48.0, 0.0, 1.0);
+          float vleoFactor = exp(-max(0.0, altKm - 350.0) / 58.0);
+          float rEff = rNorm - 0.0022 * stormT * vleoFactor;
+
+          float cO = cos(raan);
+          float sO = sin(raan);
+          float cu = cos(meanAnom);
+          float su = sin(meanAnom);
+          float ci = cos(inc);
+          float si = sin(inc);
+
+          float xEq = rEff * (cO * cu - sO * su * ci);
+          float yEq = rEff * (sO * cu + cO * su * ci);
+          float zPole = rEff * (su * si);
+
+          // Map ECI to globe coordinates: +Y North, +X lon=0, -Z lon=+90E
+          vec3 pos = vec3(xEq, zPole, -yEq);
+          gl_Position = u_viewProj * vec4(pos, 1.0);
+
+          // Color & conjunction hotspot logic
+          vec3 coolCyan = vec3(0.32, 0.78, 0.98);
+          vec3 iceWhite = vec3(0.78, 0.93, 1.00);
+          vec3 amber    = vec3(0.98, 0.62, 0.16);
+          vec3 crimson  = vec3(1.00, 0.231, 0.361); // #ff3b5c
+
+          // Slight shell variation in quiet mode so polar/VLEO have subtle depth
+          vec3 quietCol = mix(coolCyan, iceWhite, 0.18 * step(0.5, phaseSeed));
+          if (shellClass > 1.5 && shellClass < 2.5) {
+            quietCol = mix(quietCol, vec3(0.48, 0.85, 0.99), 0.35);
+          }
+
+          float stormActive = clamp(u_stormHours / 24.0, 0.0, 1.0);
+          float ejection = clamp((u_stormHours - 20.0) / 28.0, 0.0, 1.0);
+
+          // Shift VLEO (350-450 km) to amber then crimson during G5 storm
+          float vleoColorWeight = vleoFactor * stormActive;
+          vec3 stormCol = mix(amber, crimson, smoothstep(0.15, 0.95, ejection + 0.35 * abs(bDiff)));
+          vec3 col = mix(quietCol, stormCol, clamp(vleoColorWeight * 1.15, 0.0, 1.0));
+
+          // Phase-slot conjunction hotspots along sheared VLEO planes (NaN-free)
+          float s1 = max(0.0, sin(meanAnom * 18.0 + phaseSeed * 6.28318));
+          float s2 = s1 * s1;
+          float s4 = s2 * s2;
+          float slotInterference = s4 * s4 * s2;
+          float p1 = max(0.0, cos(raan * 12.0 - u_simTime * 0.008 + bDiff * 3.14159));
+          float p2 = p1 * p1;
+          float planeBeat = p2 * p2 * p2;
+          float pulseWave = 0.55 + 0.45 * sin(u_simTime * 0.035 + phaseSeed * 40.0);
+          float hotspot = vleoFactor * smoothstep(0.25, 1.0, stormActive) * slotInterference * (0.4 + 0.6 * planeBeat) * pulseWave;
+
+          col = mix(col, crimson, clamp(hotspot * 2.2, 0.0, 1.0));
+          col += vec3(0.35, 0.05, 0.10) * hotspot;
+
+          v_color = col;
+          v_alpha = u_baseAlpha * (1.12 + 1.55 * vleoColorWeight + 2.9 * hotspot);
+          gl_PointSize = u_pointSize + 1.05 * hotspot * u_pointSize;
+        }
+      `;
+
+      const satFS = `#version 300 es
+        precision highp float;
+        in vec3 v_color;
+        in float v_alpha;
+        out vec4 fragColor;
+
+        void main() {
+          vec2 c = gl_PointCoord - vec2(0.5);
+          float r2 = dot(c, c);
+          if (r2 > 0.25) discard;
+          float soft = exp(-r2 * 10.5);
+          fragColor = vec4(v_color, v_alpha * soft);
+        }
+      `;
+
+      // =========================================================================
+      // BUILD PROGRAMS
+      // =========================================================================
+      const earthProg = createProgram(earthVS, earthFS);
+      const lineProg = createProgram(lineVS, lineFS);
+      const satProg = createProgram(satVS, satFS);
+
+      // =========================================================================
+      // BUILD EARTH SPHERE GEOMETRY
+      // =========================================================================
+      function buildSphere(latSegs, lonSegs, radius) {
+        const verts = [];
+        const indices = [];
+        for (let y = 0; y <= latSegs; y++) {
+          const v = y / latSegs;
+          const phi = v * Math.PI;
+          const sinPhi = Math.sin(phi);
+          const cosPhi = Math.cos(phi);
+          for (let x = 0; x <= lonSegs; x++) {
+            const u = x / lonSegs;
+            const theta = u * 2.0 * Math.PI;
+            const px = radius * sinPhi * Math.cos(theta);
+            const py = radius * cosPhi;
+            const pz = -radius * sinPhi * Math.sin(theta);
+            verts.push(px, py, pz);
+          }
+        }
+        for (let y = 0; y < latSegs; y++) {
+          for (let x = 0; x < lonSegs; x++) {
+            const a = y * (lonSegs + 1) + x;
+            const b = a + lonSegs + 1;
+            indices.push(a, b, a + 1, b, b + 1, a + 1);
+          }
+        }
+        return {
+          vertices: new Float32Array(verts),
+          indices: new Uint16Array(indices)
+        };
+      }
+
+      const sphereData = buildSphere(64, 96, 1.0);
+      const earthVAO = gl.createVertexArray();
+      gl.bindVertexArray(earthVAO);
+      const earthVBO = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, earthVBO);
+      gl.bufferData(gl.ARRAY_BUFFER, sphereData.vertices, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+      const earthEBO = gl.createBuffer();
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, earthEBO);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, sphereData.indices, gl.STATIC_DRAW);
+
+      // =========================================================================
+      // BUILD 3D GRATICULE + HIGHLIGHTED 45N/53N + SIMPLIFIED CONTINENTS
+      // =========================================================================
+      function lonLatToXYZ(lonDeg, latDeg, r) {
+        const lon = lonDeg * DEG2RAD;
+        const lat = latDeg * DEG2RAD;
+        const clat = Math.cos(lat);
+        return [
+          r * clat * Math.cos(lon),
+          r * Math.sin(lat),
+          -r * clat * Math.sin(lon)
+        ];
+      }
+
+      function appendPolylineSegments(out, pts, r) {
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = lonLatToXYZ(pts[i][0], pts[i][1], r);
+          const p1 = lonLatToXYZ(pts[i + 1][0], pts[i + 1][1], r);
+          out.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2]);
+        }
+      }
+
+      function appendParallel(out, latDeg, r, stepDeg = 3) {
+        for (let lon = -180; lon < 180; lon += stepDeg) {
+          const p0 = lonLatToXYZ(lon, latDeg, r);
+          const p1 = lonLatToXYZ(lon + stepDeg, latDeg, r);
+          out.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2]);
+        }
+      }
+
+      function appendMeridian(out, lonDeg, r, stepDeg = 3) {
+        for (let lat = -87; lat < 87; lat += stepDeg) {
+          const p0 = lonLatToXYZ(lonDeg, lat, r);
+          const p1 = lonLatToXYZ(lonDeg, lat + stepDeg, r);
+          out.push(p0[0], p0[1], p0[2], p1[0], p1[1], p1[2]);
+        }
+      }
+
+      const R_SURF = 1.002;
+      const gratVerts = [];
+      for (let lat = -60; lat <= 60; lat += 30) {
+        if (lat === 0) continue;
+        appendParallel(gratVerts, lat, R_SURF);
+      }
+      for (let lon = -150; lon <= 180; lon += 30) {
+        appendMeridian(gratVerts, lon, R_SURF);
+      }
+
+      const eqVerts = [];
+      appendParallel(eqVerts, 0, R_SURF);
+
+      const causticLatVerts = [];
+      appendParallel(causticLatVerts, 45, R_SURF + 0.0005, 2);
+      appendParallel(causticLatVerts, 53, R_SURF + 0.0005, 2);
+
+      // Simplified continental & major island outlines [lon, lat]
+      const CONTINENT_POLYLINES = [
+        // North & Central America
+        [
+          [-168, 65], [-162, 70], [-141, 70], [-125, 71], [-110, 69], [-95, 70],
+          [-82, 66], [-78, 62], [-80, 53], [-76, 55], [-70, 62], [-64, 60],
+          [-56, 52], [-60, 46], [-67, 45], [-70, 42], [-74, 40], [-76, 35],
+          [-81, 31], [-80, 25], [-82, 27], [-84, 30], [-90, 29], [-97, 26],
+          [-96, 19], [-90, 21], [-87, 21], [-88, 16], [-83, 15], [-83, 10],
+          [-78, 8], [-80, 9], [-85, 11], [-92, 15], [-105, 20], [-110, 24],
+          [-114, 31], [-117, 32], [-122, 37], [-124, 42], [-124, 48],
+          [-130, 54], [-137, 58], [-148, 60], [-156, 57], [-163, 55], [-166, 60], [-168, 65]
+        ],
+        // Greenland
+        [
+          [-52, 60], [-44, 60], [-36, 66], [-22, 71], [-19, 77], [-25, 82],
+          [-45, 83], [-68, 77], [-56, 72], [-53, 66], [-52, 60]
+        ],
+        // Cuba
+        [[-85, 22], [-79, 23], [-74, 20], [-79, 21], [-85, 22]],
+        // South America
+        [
+          [-78, 9], [-72, 12], [-62, 10], [-52, 4], [-50, 0], [-42, -3],
+          [-35, -6], [-38, -13], [-41, -22], [-48, -26], [-53, -34], [-58, -38],
+          [-65, -43], [-67, -50], [-68, -55], [-74, -52], [-74, -44], [-72, -36],
+          [-71, -24], [-70, -18], [-77, -12], [-81, -5], [-79, 2], [-78, 9]
+        ],
+        // Europe Atlantic, North Sea, Scandinavia & Arctic into Siberia
+        [
+          [-6, 36], [-9, 37], [-9, 43], [-2, 43], [-4, 48], [2, 51], [8, 54],
+          [9, 57], [12, 56], [14, 54], [20, 54], [24, 57], [28, 60], [22, 60],
+          [21, 64], [18, 60], [16, 56], [12, 56], [10, 59], [5, 61], [11, 66],
+          [19, 70], [28, 71], [40, 68], [44, 66], [39, 64], [44, 67], [58, 69], [68, 70]
+        ],
+        // Mediterranean North Coast (Gibraltar -> Iberia -> Italy -> Greece -> Levant -> Suez)
+        [
+          [-6, 36], [-2, 37], [3, 41], [6, 43], [9, 44], [13, 42], [16, 38],
+          [18, 40], [14, 45], [19, 41], [23, 37], [26, 40], [29, 41],
+          [27, 37], [36, 36], [35, 32], [32, 31]
+        ],
+        // Black Sea
+        [
+          [29, 41], [28, 43], [31, 46], [36, 45], [41, 42], [36, 41], [29, 41]
+        ],
+        // Great Britain
+        [
+          [-5, 50], [-3, 51], [-4, 53], [-3, 55], [-6, 57], [-5, 59],
+          [-2, 58], [-2, 55], [1, 53], [1, 51], [-5, 50]
+        ],
+        // Ireland
+        [[-10, 52], [-10, 54], [-6, 55], [-6, 52], [-10, 52]],
+        // Iceland
+        [[-24, 65], [-19, 66], [-14, 65], [-18, 63], [-24, 65]],
+        // Africa
+        [
+          [-6, 36], [-9, 32], [-17, 21], [-17, 15], [-13, 8], [-8, 4], [2, 6],
+          [9, 4], [9, -2], [13, -12], [15, -26], [18, -34], [28, -33], [33, -26],
+          [40, -15], [41, -2], [51, 12], [43, 12], [38, 20], [34, 28], [32, 31],
+          [25, 32], [15, 32], [10, 37], [2, 37], [-6, 36]
+        ],
+        // Madagascar
+        [[44, -25], [47, -25], [50, -15], [49, -12], [44, -18], [44, -25]],
+        // Mainland Asia (Suez -> Arabia -> India -> Indochina -> China -> Korea -> Siberia -> Urals)
+        [
+          [32, 31], [35, 29], [43, 13], [52, 16], [59, 22], [56, 26], [51, 26],
+          [49, 30], [56, 27], [62, 25], [68, 24], [73, 19], [77, 8], [80, 14],
+          [87, 22], [92, 21], [96, 16], [99, 13], [103, 2], [104, 10], [109, 13],
+          [108, 21], [114, 22], [120, 25], [122, 31], [119, 35], [122, 37],
+          [118, 39], [122, 40], [125, 39], [127, 35], [129, 35], [129, 40],
+          [135, 44], [141, 52], [137, 56], [144, 59], [156, 51], [162, 56],
+          [163, 60], [178, 66], [170, 69], [140, 72], [110, 74], [95, 76], [72, 73], [68, 70]
+        ],
+        // Japan (Kyushu/Honshu + Hokkaido)
+        [[130, 32], [131, 34], [136, 34], [140, 36], [141, 41], [139, 40], [137, 37], [131, 34], [130, 32]],
+        [[140, 42], [145, 43], [142, 45], [140, 42]],
+        // Taiwan
+        [[120, 22], [122, 25], [121, 25], [120, 22]],
+        // Philippines
+        [[120, 14], [122, 18], [123, 14], [126, 8], [122, 7], [120, 14]],
+        // Sumatra, Java, Borneo
+        [[95, 5], [100, 1], [105, -5], [102, -4], [95, 5]],
+        [[105, -6], [114, -8], [114, -7], [105, -6]],
+        [[109, 1], [115, 6], [118, 5], [116, -3], [110, -3], [109, 1]],
+        // Australia & New Zealand
+        [
+          [114, -22], [122, -17], [130, -12], [136, -12], [137, -15], [141, -11],
+          [146, -18], [153, -27], [150, -37], [144, -38], [138, -35], [130, -32],
+          [121, -34], [115, -34], [114, -22]
+        ],
+        [[167, -46], [174, -41], [178, -38], [173, -35], [173, -41], [167, -46]]
+      ];
+
+      const coastVerts = [];
+      for (let i = 0; i < CONTINENT_POLYLINES.length; i++) {
+        appendPolylineSegments(coastVerts, CONTINENT_POLYLINES[i], R_SURF + 0.0003);
+      }
+
+      function createLineBuffer(arr) {
+        const vao = gl.createVertexArray();
+        gl.bindVertexArray(vao);
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        const f32 = new Float32Array(arr);
+        gl.bufferData(gl.ARRAY_BUFFER, f32, gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+        return { vao, count: f32.length / 3 };
+      }
+
+      const gratBuf = createLineBuffer(gratVerts);
+      const eqBuf = createLineBuffer(eqVerts);
+      const causticBuf = createLineBuffer(causticLatVerts);
+      const coastBuf = createLineBuffer(coastVerts);
+
+      // =========================================================================
+      // PRE-ALLOCATE 1,000,000 SATELLITES IN ONE STATIC VERTEX BUFFER
+      // =========================================================================
+      // Interleaved 8 floats per vertex (32 bytes/sat = 32 MB total)
+      const satData = new Float32Array(N_MAX * 8);
+
+      // Fast deterministic xorshift32 PRNG for reproducible stratified prefix slices
+      let rngState = 0x9e3779b9;
+      function rand() {
+        let x = rngState;
+        x ^= x << 13;
+        x ^= x >>> 17;
+        x ^= x << 5;
+        rngState = x >>> 0;
+        return rngState * 2.3283064365386963e-10;
+      }
+
+      const TWO_PI = Math.PI * 2.0;
+
+      for (let i = 0; i < N_MAX; i++) {
+        const base = i * 8;
+        const p = rand();
+        let altKm, incDeg, shellClass, planes;
+
+        if (p < 0.20) {
+          // ~20% VLEO (350-420 km, 53° / 42° incl)
+          shellClass = 0.0;
+          altKm = 350.0 + rand() * 70.0;
+          incDeg = rand() < 0.65 ? 53.0 + (rand() - 0.5) * 0.6 : 42.0 + (rand() - 0.5) * 0.6;
+          planes = 72;
+        } else if (p < 0.80) {
+          // ~60% Core Starlink band (530-560 km, 53° incl — lights up the 53° caustic rings!)
+          shellClass = 1.0;
+          altKm = 530.0 + rand() * 30.0;
+          incDeg = 53.0 + (rand() - 0.5) * 0.8;
+          planes = 144;
+        } else if (p < 0.90) {
+          // ~10% Polar / SSO (800-860 km, 97.6° incl)
+          shellClass = 2.0;
+          altKm = 800.0 + rand() * 60.0;
+          incDeg = 97.6 + (rand() - 0.5) * 0.5;
+          planes = 48;
+        } else {
+          // ~10% Mid-LEO (450-500 km, 43° / 70° incl)
+          shellClass = 3.0;
+          altKm = 450.0 + rand() * 50.0;
+          incDeg = rand() < 0.55 ? 43.0 + (rand() - 0.5) * 0.6 : 70.0 + (rand() - 0.5) * 0.6;
+          planes = 64;
+        }
+
+        const rKm = R_EARTH_KM + altKm;
+        const rNorm = rKm / R_EARTH_KM;
+        const omega = Math.sqrt(MU_KM3_S2 / (rKm * rKm * rKm)); // rad/s
+
+        // Quantized orbital planes + subtle jitter so 10k shows planes & 1M fills shells
+        const planeIdx = Math.floor(rand() * planes);
+        const raan0 = ((planeIdx + (rand() - 0.5) * 0.22) / planes) * TWO_PI;
+        const meanAnom0 = rand() * TWO_PI;
+        const bDiffFrac = rand() * 2.0 - 1.0; // [-1, +1] ballistic variation
+        const phaseSeed = rand();
+
+        satData[base]     = rNorm;
+        satData[base + 1] = incDeg * DEG2RAD;
+        satData[base + 2] = raan0;
+        satData[base + 3] = meanAnom0;
+        satData[base + 4] = omega;
+        satData[base + 5] = bDiffFrac;
+        satData[base + 6] = shellClass;
+        satData[base + 7] = phaseSeed;
+      }
+
+      const satVAO = gl.createVertexArray();
+      gl.bindVertexArray(satVAO);
+      const satVBO = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, satVBO);
+      gl.bufferData(gl.ARRAY_BUFFER, satData, gl.STATIC_DRAW);
+
+      const STRIDE = 8 * 4;
+      gl.enableVertexAttribArray(0);
+      gl.vertexAttribPointer(0, 4, gl.FLOAT, false, STRIDE, 0);
+      gl.enableVertexAttribArray(1);
+      gl.vertexAttribPointer(1, 4, gl.FLOAT, false, STRIDE, 16);
+      gl.bindVertexArray(null);
+
+      // =========================================================================
+      // UNIFORM LOCATIONS
+      // =========================================================================
+      const earthU = {
+        viewProj: gl.getUniformLocation(earthProg, 'u_viewProj'),
+        camPos: gl.getUniformLocation(earthProg, 'u_camPos'),
+        sunDir: gl.getUniformLocation(earthProg, 'u_sunDir'),
+        stormFrac: gl.getUniformLocation(earthProg, 'u_stormFrac')
+      };
+      const lineU = {
+        viewProj: gl.getUniformLocation(lineProg, 'u_viewProj'),
+        color: gl.getUniformLocation(lineProg, 'u_color'),
+        camPos: gl.getUniformLocation(lineProg, 'u_camPos')
+      };
+      const satU = {
+        viewProj: gl.getUniformLocation(satProg, 'u_viewProj'),
+        simTime: gl.getUniformLocation(satProg, 'u_simTime'),
+        stormHours: gl.getUniformLocation(satProg, 'u_stormHours'),
+        pointSize: gl.getUniformLocation(satProg, 'u_pointSize'),
+        baseAlpha: gl.getUniformLocation(satProg, 'u_baseAlpha')
+      };
+
+      // =========================================================================
+      // CAMERA, INTERACTION & SIMULATION STATE
+      // =========================================================================
+      const CAM_PRESETS = {
+        global:  { yaw: 50 * DEG2RAD, pitch: 28 * DEG2RAD, dist: 2.75 },
+        caustic: { yaw: 54 * DEG2RAD, pitch: 46 * DEG2RAD, dist: 1.86 },
+        vleo:    { yaw: 24 * DEG2RAD, pitch: 20 * DEG2RAD, dist: 2.15 }
+      };
+
+      const cam = {
+        yaw: CAM_PRESETS.global.yaw,
+        pitch: CAM_PRESETS.global.pitch,
+        dist: CAM_PRESETS.global.dist,
+        targetYaw: CAM_PRESETS.global.yaw,
+        targetPitch: CAM_PRESETS.global.pitch,
+        targetDist: CAM_PRESETS.global.dist,
+        velYaw: 0,
+        velPitch: 0,
+        lerping: false,
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      let activeCount = 1_000_000;
+      let isPlaying = true;
+      let simTime = 0.0;
+      let stormState = 'quiet'; // 'quiet' | 'running' | 'peak'
+      let stormHours = 0.0;
+
+      // Simulation speeds
+      const SIM_SPEED_S_PER_SEC = 150.0;   // 2.5 min/sec orbital speed
+      const STORM_RATE_H_PER_SEC = 5.5;    // 48h G5 storm traverses in ~8.7s
+
+      // Telemetry DOM elements
+      const elActive = document.getElementById('val-active');
+      const elFps = document.getElementById('val-fps');
+      const elStorm = document.getElementById('val-storm');
+      const elShear = document.getElementById('val-shear');
+      const elRegime = document.getElementById('val-regime');
+      const btnStorm = document.getElementById('btn-storm');
+      const btnPlay = document.getElementById('btn-play');
+
+      // Fleet scale buttons
+      const fleetButtons = document.querySelectorAll('[data-count]');
+      fleetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCount = Number(btn.dataset.count);
+          elActive.textContent = activeCount.toLocaleString('en-US');
+          fleetButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      // Camera preset buttons
+      const camButtons = document.querySelectorAll('[data-cam]');
+      function setCameraPreset(name) {
+        const p = CAM_PRESETS[name];
+        if (!p) return;
+        cam.targetYaw = p.yaw;
+        cam.targetPitch = p.pitch;
+        cam.targetDist = p.dist;
+        cam.velYaw = 0;
+        cam.velPitch = 0;
+        cam.lerping = true;
+        camButtons.forEach((b) => b.classList.toggle('active', b.dataset.cam === name));
+      }
+      camButtons.forEach((btn) => {
+        btn.addEventListener('click', () => setCameraPreset(btn.dataset.cam));
+      });
+
+      // Storm action button
+      btnStorm.addEventListener('click', () => {
+        if (stormState === 'quiet') {
+          stormState = 'running';
+          stormHours = 0.01;
+          if (!isPlaying) {
+            isPlaying = true;
+            btnPlay.textContent = 'Pause';
+          }
+          btnStorm.textContent = 'Reset Storm';
+          btnStorm.classList.add('active');
+        } else {
+          stormState = 'quiet';
+          stormHours = 0.0;
+          btnStorm.textContent = 'Trigger G5 Storm';
+          btnStorm.classList.remove('active');
+        }
+        updateStormTelemetry();
+      });
+
+      // Play / Pause button
+      btnPlay.addEventListener('click', () => {
+        isPlaying = !isPlaying;
+        btnPlay.textContent = isPlaying ? 'Pause' : 'Play';
+      });
+
+      // Pointer drag & wheel zoom
+      canvas.addEventListener('pointerdown', (e) => {
+        cam.dragging = true;
+        cam.lerping = false;
+        cam.velYaw = 0;
+        cam.velPitch = 0;
+        cam.lastX = e.clientX;
+        cam.lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+        camButtons.forEach((b) => b.classList.remove('active'));
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!cam.dragging) return;
+        const dx = e.clientX - cam.lastX;
+        const dy = e.clientY - cam.lastY;
+        cam.lastX = e.clientX;
+        cam.lastY = e.clientY;
+        const sens = 0.0045 * (cam.dist / 2.6);
+        const dYaw = -dx * sens;
+        const dPitch = dy * sens;
+        cam.yaw += dYaw;
+        cam.pitch = Math.max(-1.42, Math.min(1.42, cam.pitch + dPitch));
+        cam.velYaw = dYaw * 0.65;
+        cam.velPitch = dPitch * 0.65;
+      });
+
+      function endDrag(e) {
+        if (!cam.dragging) return;
+        cam.dragging = false;
+        if (canvas.hasPointerCapture(e.pointerId)) {
+          canvas.releasePointerCapture(e.pointerId);
+        }
+      }
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        cam.lerping = false;
+        const factor = Math.exp(e.deltaY * 0.0011);
+        cam.dist = Math.max(1.35, Math.min(4.2, cam.dist * factor));
+      }, { passive: false });
+
+      // Resize handling (devicePixelRatio capped at 2)
+      let dpr = 1.0;
+      function handleResize() {
+        dpr = Math.min(window.devicePixelRatio || 1.0, 2.0);
+        const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+        const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w;
+          canvas.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+      }
+      window.addEventListener('resize', handleResize);
+      handleResize();
+
+      // =========================================================================
+      // TELEMETRY UPDATE
+      // =========================================================================
+      function stormShearNorm(hours) {
+        if (hours <= 0.0) return 0.0;
+        const tNorm = Math.min(1.0, hours / 48.0);
+        const ramp = Math.min(1.0, hours / 6.0);
+        const smoothRamp = ramp * ramp * (3.0 - 2.0 * ramp);
+        return tNorm * tNorm * (0.35 + 0.65 * smoothRamp);
+      }
+
+      function updateStormTelemetry() {
+        if (stormHours <= 0.0) {
+          elStorm.textContent = 'Quiet';
+          elStorm.className = 'tele-v';
+          elShear.textContent = '0 km';
+          elShear.className = 'tele-v';
+          elRegime.textContent = 'Cooperative Slotted';
+          elRegime.className = 'tele-v cyan';
+          return;
+        }
+
+        elStorm.textContent = `T+${stormHours.toFixed(1)} h`;
+        elStorm.className = stormHours > 24.0 ? 'tele-v crimson' : 'tele-v amber';
+
+        const sNorm = stormShearNorm(stormHours);
+        const shearKm = Math.round(791.0 * sNorm);
+        const slots = 3.74 * sNorm;
+        elShear.textContent = `${shearKm.toLocaleString('en-US')} km (${slots.toFixed(2)} slots)`;
+        elShear.className = stormHours > 24.0 ? 'tele-v crimson' : 'tele-v amber';
+
+        if (stormHours > 24.0) {
+          elRegime.textContent = 'SLOT EJECTION';
+          elRegime.className = 'tele-v crimson';
+        } else {
+          elRegime.textContent = 'Cooperative Slotted';
+          elRegime.className = 'tele-v amber';
+        }
+      }
+
+      // =========================================================================
+      // RENDER LOOP (60fps)
+      // =========================================================================
+      let lastTime = performance.now();
+      let fpsFrames = 0;
+      let fpsAccum = 0;
+
+      // Sun direction for crisp soft terminator across Eurasia/Americas
+      const sunDir = new Float32Array([0.62, 0.34, -0.71]);
+      if (location.search.includes('embed=1')) document.body.classList.add('embed');
+      let externalPaused = false;
+      window.addEventListener('message', (ev) => {
+        if (ev.data && ev.data.type === 'sim-pause') {
+          externalPaused = !!ev.data.paused;
+          if (!externalPaused) lastTime = performance.now();
+        }
+      });
+
+      function frame(now) {
+        requestAnimationFrame(frame);
+        if (externalPaused || document.hidden) return;
+
+        const dt = Math.min(0.05, (now - lastTime) * 0.001);
+        lastTime = now;
+
+        // Live FPS measurement
+        fpsFrames++;
+        fpsAccum += dt;
+        if (fpsAccum >= 0.3) {
+          const fps = Math.round(fpsFrames / fpsAccum);
+          elFps.textContent = `${fps}`;
+          fpsFrames = 0;
+          fpsAccum = 0;
+        }
+
+        // Simulation clock & G5 storm progression
+        if (isPlaying) {
+          simTime += dt * SIM_SPEED_S_PER_SEC;
+          if (stormState === 'running') {
+            stormHours += dt * STORM_RATE_H_PER_SEC;
+            if (stormHours >= 48.0) {
+              stormHours = 48.0;
+              stormState = 'peak';
+            }
+            updateStormTelemetry();
+          }
+        }
+
+        // Camera inertia & preset lerp
+        if (cam.lerping) {
+          const k = 1.0 - Math.exp(-6.5 * dt);
+          let dYaw = (cam.targetYaw - cam.yaw) % TWO_PI;
+          if (dYaw > Math.PI) dYaw -= TWO_PI;
+          if (dYaw < -Math.PI) dYaw += TWO_PI;
+          cam.yaw += dYaw * k;
+          cam.pitch += (cam.targetPitch - cam.pitch) * k;
+          cam.dist += (cam.targetDist - cam.dist) * k;
+          if (
+            Math.abs(dYaw) < 0.0005 &&
+            Math.abs(cam.targetPitch - cam.pitch) < 0.0005 &&
+            Math.abs(cam.targetDist - cam.dist) < 0.0005
+          ) {
+            cam.yaw = cam.targetYaw;
+            cam.pitch = cam.targetPitch;
+            cam.dist = cam.targetDist;
+            cam.lerping = false;
+          }
+        } else if (!cam.dragging) {
+          cam.yaw += cam.velYaw;
+          cam.pitch = Math.max(-1.42, Math.min(1.42, cam.pitch + cam.velPitch));
+          const damp = Math.exp(-5.5 * dt);
+          cam.velYaw *= damp;
+          cam.velPitch *= damp;
+        }
+
+        // Camera position & View-Projection matrix
+        const cp = Math.cos(cam.pitch);
+        const camPos = [
+          cam.dist * cp * Math.cos(cam.yaw),
+          cam.dist * Math.sin(cam.pitch),
+          -cam.dist * cp * Math.sin(cam.yaw)
+        ];
+        const aspect = canvas.width / canvas.height;
+        const proj = mat4Perspective(42.0 * DEG2RAD, aspect, 0.05, 25.0);
+        const view = mat4LookAt(camPos, [0, 0, 0], [0, 1, 0]);
+        const viewProj = mat4Mul(proj, view);
+
+        // Clear space void (#04070d)
+        gl.clearColor(0.0157, 0.0275, 0.0510, 1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        // --- Pass 1: Earth Sphere ---
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LESS);
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+
+        gl.useProgram(earthProg);
+        gl.uniformMatrix4fv(earthU.viewProj, false, viewProj);
+        gl.uniform3fv(earthU.camPos, camPos);
+        gl.uniform3fv(earthU.sunDir, sunDir);
+        gl.uniform1f(earthU.stormFrac, Math.min(1.0, stormHours / 48.0));
+        gl.bindVertexArray(earthVAO);
+        gl.drawElements(gl.TRIANGLES, sphereData.indices.length, gl.UNSIGNED_SHORT, 0);
+
+        // --- Pass 2: Graticule, Highlighted 45N & 53N, and Continental Outlines ---
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.depthFunc(gl.LEQUAL);
+
+        gl.useProgram(lineProg);
+        gl.uniformMatrix4fv(lineU.viewProj, false, viewProj);
+        gl.uniform3fv(lineU.camPos, camPos);
+
+        // Standard 30° graticule
+        gl.uniform4f(lineU.color, 0.58, 0.70, 0.83, 0.11);
+        gl.bindVertexArray(gratBuf.vao);
+        gl.drawArrays(gl.LINES, 0, gratBuf.count);
+
+        // Equator subtle highlight
+        gl.uniform4f(lineU.color, 0.58, 0.70, 0.83, 0.20);
+        gl.bindVertexArray(eqBuf.vao);
+        gl.drawArrays(gl.LINES, 0, eqBuf.count);
+
+        // 45°N & 53°N turning-latitude caustic reference parallels
+        gl.uniform4f(lineU.color, 0.22, 0.74, 0.97, 0.36);
+        gl.bindVertexArray(causticBuf.vao);
+        gl.drawArrays(gl.LINES, 0, causticBuf.count);
+
+        // Continental outlines
+        gl.uniform4f(lineU.color, 0.58, 0.74, 0.90, 0.42);
+        gl.bindVertexArray(coastBuf.vao);
+        gl.drawArrays(gl.LINES, 0, coastBuf.count);
+
+        // --- Pass 3: Up to 1,000,000 Satellites (Additive GPU Propagation) ---
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.depthMask(false);
+        gl.depthFunc(gl.LESS);
+
+        // Scale point size & alpha smoothly by 1/sqrt(N) so 10k is crisp and 1M blazes on 53° caustics
+        const scaleRef = 10000.0 / activeCount;
+        const sqrtScale = Math.sqrt(scaleRef);
+        const pointSize = (2.15 + 1.95 * sqrtScale) * dpr;
+        const zoomBoost = Math.max(0.95, Math.min(1.65, 2.5 / cam.dist));
+        const baseAlpha = (0.075 + 0.68 * sqrtScale) * zoomBoost;
+
+        gl.useProgram(satProg);
+        gl.uniformMatrix4fv(satU.viewProj, false, viewProj);
+        gl.uniform1f(satU.simTime, simTime);
+        gl.uniform1f(satU.stormHours, stormHours);
+        gl.uniform1f(satU.pointSize, pointSize);
+        gl.uniform1f(satU.baseAlpha, baseAlpha);
+
+        gl.bindVertexArray(satVAO);
+        gl.drawArrays(gl.POINTS, 0, activeCount);
+        gl.bindVertexArray(null);
+
+        gl.depthMask(true);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

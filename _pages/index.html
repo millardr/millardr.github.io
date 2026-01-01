@@ -1,0 +1,138 @@
+<!--meta
+{"out": "index.html", "title": "Rory Millard — Investigations in physical systems, inference and engineering", "desc": "Independent technical investigations by Rory Millard (MEng Engineering Science, University of Oxford): searching under uncertainty, correlated failure, orbital debris, supersonic nozzle design and aerospace propulsion. One peer-reviewed paper; everything else labelled for what it is.", "active": "home", "layout": "home", "image": "mh370-ember-08-ops-wind-currents.webp", "assets": ["home.css", "home.js"]}
+-->
+<div class="hm">
+
+  <div class="hm-strip"><div class="wrap">
+    <span class="hm-k">Investigations in physical systems, inference and engineering</span>
+    <span class="hm-k">Rory Millard · Oxford · December 2026</span>
+  </div></div>
+
+  <!-- ============ COVER STORY ============ -->
+  <section class="hm-cover" aria-labelledby="cover-h">
+    <img src="assets/img/cover-mh370.webp" width="2400" height="1047" alt="A probability surface over the southern Indian Ocean, glowing amber along a narrow band, with the outlines of searched seabed drawn over it." fetchpriority="high">
+    <div class="cap">ABYSSAL’s probability surface along the MH370 seventh arc, with the sonar footprints already searched outlined. Exploratory model output.</div>
+    <div class="wrap">
+      <div class="tag hm-k"><span>ABYSSAL</span><span>Case study</span><span>Independent · exploratory · not found</span></div>
+      <h1 id="cover-h">The search found nothing. That is still a <em>measurement.</em></h1>
+      <div class="under">
+        <p>Satellite timing, winds, fuel burn, sonar coverage and ocean drift, rebuilt from public data on one map. The aim is not to point at the answer but to say, honestly, how much an empty search has already told us.</p>
+        <div class="go"><a href="abyssal/mh370-case-study.html">Read the MH370 case study</a><a href="abyssal/index.html">Open ABYSSAL</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE EXPERIMENT ============ -->
+  <section class="hm-try" aria-labelledby="try-h"><div class="wrap grid">
+    <div>
+      <span class="hm-k" style="color:var(--accent)">Working note 001 · try it</span>
+      <h2 id="try-h">Five misses in a row. How sure are you it <em>isn’t</em> there?</h2>
+      <p class="lede">The answer depends less on how good the sensor is than on <em>how it fails</em>. Move the sliders and watch two honest accounts of the same empty search drift apart.</p>
+      <a class="more" href="notes/the-fifth-miss.html">Read The Fifth Miss</a>
+    </div>
+    <div>
+      <div class="hm-miss" data-miss>
+        <noscript>{{INCLUDE:_svg/fig-fifth-miss.svg}}</noscript>
+      </div>
+      <p class="hm-miss-note">A toy model with even prior odds, not a sensor specification. With the defaults (80% detection, 20% chance of persistent blindness) five misses leave 0.6% under one account and 16.7% under the other.</p>
+    </div>
+  </div></section>
+
+  <!-- ============ LOW EARTH ORBIT, TO SCALE ============ -->
+  <section class="hm-orbit" aria-labelledby="orbit-h">
+    <div class="grid">
+      <figure>
+        {{INCLUDE:_svg/fig-shell-limb.svg}}
+        <p class="cred" style="padding-left:28px">Drawn from R = 6,371 km. Orbital Atlas, Chapter II.</p>
+      </figure>
+      <div class="txt">
+        <span class="hm-k">Orbital Atlas · four chapters</span>
+        <div class="num">1,000,000</div>
+        <h2 id="orbit-h">satellites authorised on 25 November 2026, for a shell 8.6% of an Earth radius thick.</h2>
+        <p>Authorised is not launched: the filing covers up to a million computing satellites over fourteen years. But everything that flies there shares one thin skin of thermosphere and one pool of debris, and the solar cycle quietly changes how fast that pool clears.</p>
+        <ol>
+          <li><a href="orbital/01-starlink-military.html"><i>I</i><span>The Accidental Spy Network</span></a></li>
+          <li><a href="orbital/02-where-space-breaks.html"><i>II</i><span>A Million Satellites, One Point of Failure</span></a></li>
+          <li><a href="orbital/03-bullets-of-steel-and-ice.html"><i>III</i><span>An Accident or an Act of War?</span></a></li>
+          <li><a href="orbital/04-ice-bullets.html"><i>IV</i><span>Bullets of Ice</span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ A SHOCK WAVE ============ -->
+  <section class="hm-flow" aria-labelledby="flow-h">
+    <figure>
+      <img src="assets/img/t38-schlieren.webp" width="1920" height="1539" alt="A schlieren photograph of a T-38 jet in supersonic flight: curved dark and light bands are its shock waves." loading="lazy">
+      <figcaption>Schlieren photograph of the shock waves of a T-38 in supersonic flight. Leonard Weinstein / NASA, 1994. Public domain. Not from this study.</figcaption>
+    </figure>
+    <div class="txt">
+      <span class="st peer">Peer-reviewed · GPPS Montreal 2026</span>
+      <h2 id="flow-h">The nozzle that was perfect on paper.</h2>
+      <p>Optimised for inviscid flow, a supersonic nozzle looks almost flawless: an exit-flow non-uniformity of 0.17 in the paper’s units at Mach 1.5. Put the boundary layer back and the same shape scores 3.50. Keeping the viscous solver inside the optimisation loop gave 1.28.</p>
+      <div class="hm-trio" aria-label="Exit-flow non-uniformity at Mach 1.5">
+        <b>0.17</b><b>3.50</b><b class="hi">1.28</b>
+        <span>inviscid optimum, judged in inviscid flow</span><span>the same nozzle, judged in viscous flow</span><span>viscous-in-the-loop design</span>
+      </div>
+      <p class="unit">Total exit-plane Mach non-uniformity, ×10⁻³, from Table 5 of the paper. The gain against the better inviscid design is 25% at Mach 2.5, not 66%.</p>
+      <a class="more" href="nozzle-optimisation/index.html">Read the paper</a>
+    </div>
+  </section>
+
+  <!-- ============ ATLAS ============ -->
+  <section class="hm-atlas" aria-labelledby="atlas-h"><div class="wrap">
+    <div class="head">
+      <div><span class="hm-k">Atlas</span><h2 id="atlas-h">Everything, as a map</h2></div>
+      <p class="sub">Each point is a paper, essay, model or note. Lines join ideas that recur: correlated failure, weak signals, a model meeting the real world. Search it, or just wander.</p>
+    </div>
+    <section class="rmap-section" aria-label="Interactive research map"><div data-research-map="inline"></div></section>
+  </div></section>
+
+  <!-- ============ TWO CLOCKS ============ -->
+  <section class="hm-clocks" aria-labelledby="clk-h"><div class="wrap">
+    <span class="hm-k" style="color:var(--accent)">Essay · The Inertia Deficit</span>
+    <div class="pair">
+      <div><div class="big">12–18<small style="font-size:.28em;letter-spacing:0"> months</small></div><div class="bar" style="width:54.5%"></div><div class="what">to build a large data centre</div></div>
+      <div><div class="big">143<small style="font-size:.28em;letter-spacing:0"> weeks</small></div><div class="bar" style="width:100%"></div><div class="what">lead time on a large power transformer. Bars share one time scale (18 months vs about 33).</div></div>
+    </div>
+    <h2 id="clk-h">What happens to the decade’s most strategic technology when its power arrives on the slower clock?</h2>
+    <p style="font-size:17px;color:var(--ink-2);max-width:34em;margin:10px 0 18px">Sources are the author’s workbook; the argument is an inference, labelled as one.</p>
+    <a class="more" href="notes/the-inertia-deficit.html">Read The Inertia Deficit</a>
+  </div></section>
+
+  <!-- ============ PLAIN HEADLINES ============ -->
+  <section class="hm-heads"><div class="wrap">
+    <h2>Questions worth an afternoon</h2>
+    <ol>
+      <li><a href="abyssal/04-five-echoes-one-witness.html"><q>Five retellings of one sighting: how many witnesses is that?</q><span>ABYSSAL · model</span></a></li>
+      <li><a href="abyssal/03-the-arithmetic-of-not-finding.html"><q>Why does an empty search make it likelier that the box was wrong?</q><span>ABYSSAL · model</span></a></li>
+      <li><a href="orbital/02-where-space-breaks.html"><q>Why doesn’t “solar minimum” mean what the simple model says?</q><span>Orbital Atlas II · model</span></a></li>
+      <li><a href="abyssal/evidence.html"><q>How would you know a detector works?</q><span>ABYSSAL · seven real-data studies</span></a></li>
+      <li><a href="abyssal/02-a-map-that-refuses-to-lie.html"><q>Can a map of probabilities be built so that it cannot overclaim?</q><span>ABYSSAL · model</span></a></li>
+      <li><a href="methodology.html"><q>What does a simulation have to survive before it counts as evidence?</q><span>Method · essay</span></a></li>
+    </ol>
+  </div></section>
+
+  <!-- ============ PROVENANCE AND CREDENTIALS ============ -->
+  <section class="hm-prov"><div class="wrap">
+    <div class="pb-sec"><h2>What kind of claim is this?</h2><a href="methodology.html">How the labels are decided →</a></div>
+    <div class="hm-end">
+      <div>
+        <span class="st peer">Peer-reviewed</span>
+        <p><b>One paper.</b> Written during my MEng at Oxford with Hideaki Ogawa (JAXA) and Thomas Povey (Oxford) and presented at GPPS Montreal in September 2026: <a class="ln" href="nozzle-optimisation/index.html">Efficient hybrid methods for supersonic nozzle optimisation</a>. It is the only work here that has been through peer review.</p>
+      </div>
+      <div>
+        <span class="st model">Independent work</span>
+        <p><b>Everything else.</b> Models, case studies and essays I built and wrote on my own. Each says what kind of claim it makes, what a model was checked against, and what it was not. <a class="ln" href="about.html">About and CV</a> · <a class="ln" href="projects.html">All programmes</a> · <a class="ln" href="contact.html">Contact</a></p>
+      </div>
+    </div>
+    <ul class="pb-keyline" aria-label="Key to labels">
+      <li><span class="st peer">Peer-reviewed</span></li>
+      <li><span class="st case">Case study on real data</span></li>
+      <li><span class="st model">Computational model</span></li>
+      <li><span class="st note">Working note</span></li>
+      <li><span class="st essay">Essay or argument</span></li>
+    </ul>
+  </div></section>
+
+</div>

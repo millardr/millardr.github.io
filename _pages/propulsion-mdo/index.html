@@ -1,0 +1,347 @@
+<!--meta
+{
+  "out": "propulsion-mdo/index.html",
+  "title": "Multi-Fidelity Propulsion & Flight-Vehicle MDO — Engineering Monograph — Rory Millard",
+  "desc": "An exploratory aeronautical engineering monograph coupling zero-order sizing, 3-DOF flight mechanics, 1D Cantera reacting-flow propulsion, transient thermal conduction, and Pareto trade-space discovery inside a constrained 150 mm cylindrical flight-vehicle envelope.",
+  "active": "thesis",
+  "layout": "note",
+  "maths": true,
+  "crumb": "Engineering Monograph",
+  "kicker": "Aeronautical Monograph · Multi-Fidelity Optimisation",
+  "h1": "Multi-Fidelity Propulsion &amp; Flight-Vehicle Optimisation",
+  "dek": "When does a fast analytical sizing model mislead you, and when does full reacting-flow chemistry become unavoidable? A four-level computational study inside a constrained 150 mm cylindrical flight-vehicle envelope.",
+  "meta": "<span>Four coupled fidelity levels</span><span>Eleven propulsion cycles</span><span>150-point Pareto sweep</span><span>December 2026</span>",
+  "hero_cls": ""
+}
+-->
+
+<div class="monograph-note">
+  <strong>Scope &amp; Provenance:</strong> This monograph documents an <em>exploratory computational multi-fidelity MDO study</em> investigating model coupling, reacting-flow cycle limits, transient wall heating, and Pareto trade-space discovery inside a constrained cylindrical flight-vehicle envelope. All performance figures are computational model outputs rather than physical flight-test measurements.
+</div>
+
+<p class="lead">Across high-speed flight-vehicle design, single-discipline rules of thumb routinely contradict one another the moment propulsion, aerodynamics, structures, thermal limits, and guidance drift are forced to close inside one shared volume.</p>
+
+<p>Inside a tight \(\varnothing 150\text{ mm} \times 2.0\text{ m}\) cylindrical flight-vehicle envelope, every kilogram of propellant steals space from structure, thermal protection, or guidance hardware. A subsonic air-breathing cycle offers nearly ten times the specific impulse of a solid rocket motor, yet stretches transit time by an order of magnitude—allowing inertial drift to grow quadratically. A supersonic ramjet compresses flight time into roughly a hundred seconds, yet demands an integral booster consuming half the vehicle's propellant mass merely to reach Mach 1.75 takeover.</p>
+
+<p>This monograph documents a four-level multi-fidelity simulation architecture built to study those coupled boundaries—comparing eleven propulsion cycles across analytical sizing, 3-DOF trajectory integration, 1D Cantera reacting-flow combustion, transient wall conduction, and Latin Hypercube Pareto optimisation.</p>
+
+<h2 id="thesis" data-toc="01 · Coupled design trade-offs"><span class="sec-no">Section I</span>Why constrained flight-vehicle envelopes break single-discipline intuition</h2>
+
+<p>Comparing heterogeneous propulsion cycles fairly requires a shared geometric envelope and objective metrics that do not penalise reach. Once propulsion, aerodynamics, and flight time are coupled, three textbook intuitions fail immediately:</p>
+
+<ul>
+  <li><strong>Specific impulse alone is a trap.</strong> A subsonic micro-turbojet delivers roughly ten times the specific impulse of a solid rocket motor and easily clears 150 km. Yet its 10-minute transit time lets inertial drift balloon to kilometres unless continuous terrain-aiding holds lock — and its slow approach gives point defences plenty of time.</li>
+  <li><strong>Air-breathing supersonic cruise has a steep entry fee.</strong> Using atmospheric oxygen triples effective \(I_{\text{sp}}\) over a solid rocket, but a ramjet produces zero static thrust. An integral solid booster has to consume roughly half the propellant mass just to push the round past Mach 1.75 takeover before the ramjet lights.</li>
+  <li><strong>Raw flight time cannot compare different ranges.</strong> Holding a 15 km flight and a 50 km flight to the same 90-second ceiling penalises higher-reach designs. Comparing designs on mean transit speed \(\bar{V} = R / t_f\) (alongside fixed-range gates such as time-to-35 km) separates reach from responsiveness.</li>
+</ul>
+
+<h2 id="fidelity-ladder" data-toc="02 · Multi-fidelity stack"><span class="sec-no">02 // MULTI-FIDELITY ARCHITECTURE</span>Four simulation levels, one coupled loop</h2>
+
+<p>You cannot put Cantera chemical kinetics inside a 1,000-point design sweep, and you cannot trust a constant-\(I_{\text{sp}}\) spreadsheet to tell you whether a 400 mm combustor will blow out. The codebase is therefore structured as a four-level fidelity ladder: fast low-order physics sweeps the global trade space, higher-fidelity 1D reacting-flow and thermal solvers audit the surviving candidates, and calibrated thrust tables feed straight back down into the flight kernel.</p>
+
+<figure class="mdo-svg-fig">
+  {{INCLUDE:_svg/mdo-fidelity-stack.svg}}
+  <figcaption>Figure 1 — Coupled multi-fidelity loop. Level 2 (1D oblique-shock inlet, Cantera equilibrium cycle, WSR/PFR combustor kinetics, and transient wall heating) exports a portable thrust/specific-impulse table \(T(M, z, \phi)\) back into the Level 1 3-DOF flight kernel, while Level 3 runs Latin Hypercube sweeps, Pareto frontier filtering, and Gmsh/SU2 CFD geometry export.</figcaption>
+</figure>
+
+<div class="mdo-ladder" data-mdo-ladder>
+  <div class="mdo-ladder-tabs" role="tablist" aria-label="Simulation fidelity levels">
+    <button type="button" role="tab" aria-selected="true" id="tab-l0" aria-controls="panel-l0">
+      <span class="lvl">Level 0</span>
+      <span class="nm">Analytical Sizing</span>
+      <span class="ms">~0.4 ms / eval</span>
+    </button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-l1" aria-controls="panel-l1">
+      <span class="lvl">Level 1</span>
+      <span class="nm">3-DOF &amp; GNC</span>
+      <span class="ms">~18 ms / eval</span>
+    </button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-l2" aria-controls="panel-l2">
+      <span class="lvl">Level 2</span>
+      <span class="nm">1D Reacting Flow</span>
+      <span class="ms">~240 ms / point</span>
+    </button>
+    <button type="button" role="tab" aria-selected="false" tabindex="-1" id="tab-l3" aria-controls="panel-l3">
+      <span class="lvl">Level 3</span>
+      <span class="nm">Pareto &amp; CFD Prep</span>
+      <span class="ms">LHS + Gmsh/SU2</span>
+    </button>
+  </div>
+
+  <div class="mdo-ladder-panel" role="tabpanel" id="panel-l0" aria-labelledby="tab-l0">
+    <div class="mdo-ladder-grid">
+      <div>
+        <h4>Envelope closure, cold-launch gas dynamics, and mass budgets</h4>
+        <p>Given an outer cylinder \((D, L)\), payload mass, casing alloy, and propulsion family, Level 0 allocates axial bay lengths across seeker/GNC, warhead, motor/tankage, and tail actuation. Thin-wall casing thickness is sized from Lamé hoop stress at \(1.5 \times \text{MEOP}\) plus Euler column buckling under launch compression, closing dry mass, propellant mass fraction, and CG travel from launch to burnout.</p>
+        <p>Cold-launch gas-generator ejection is solved to bound canister exit velocity (~30–40 m/s) and peak launch load (~40 g) before motor ignition.</p>
+      </div>
+      <div class="mdo-ladder-box">
+        <div class="bk">What Level 0 catches immediately</div>
+        <ul>
+          <li>Geometric non-closure when payload, seeker, and tail starve the motor bay.</li>
+          <li>Casing wall thickness penalising propellant fraction at high chamber pressure.</li>
+          <li>Booster-to-sustainer volume splits inside integral rocket-ramjets.</li>
+          <li>Bottom-up COTS subsystem cost floor before production-volume scaling.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mdo-ladder-panel" role="tabpanel" id="panel-l1" aria-labelledby="tab-l1" hidden>
+    <div class="mdo-ladder-grid">
+      <div>
+        <h4>Coupled 3-DOF trajectory, compressible drag, IMU drift, and radar horizon</h4>
+        <p>Integrates \((x, y, z, V, \gamma, m)\) through a 7-layer US Standard Atmosphere 1976 with boundary-layer and jet-stream wind shear. Aerodynamic coefficients \(C_{D0}(M, Re)\) and \(C_{N\alpha}(M)\) update at every step across ballistic loft, glide, low cruise, supersonic dash, and target-range terminal dives.</p>
+        <p>Every trajectory directly drives an IMU error-propagation budget, terminal optical seeker capture probability, and a counter-battery radar horizon / back-plot model.</p>
+      </div>
+      <div class="mdo-ladder-box">
+        <div class="bk">What Level 1 catches that Level 0 misses</div>
+        <ul>
+          <li>Transonic drag-rise trapping under-boosted ramjets below takeover Mach.</li>
+          <li>Static margin erosion (\(X_{CP} - X_{CG}\)) across burn and Mach transitions.</li>
+          <li>Altimeter ceiling loss and INS drift exceeding the terminal seeker swath.</li>
+          <li>Peak dynamic pressure \(q_{\max}\) and axial load factor envelopes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mdo-ladder-panel" role="tabpanel" id="panel-l2" aria-labelledby="tab-l2" hidden>
+    <div class="mdo-ladder-grid">
+      <div>
+        <h4>1D station-by-station propulsion, Cantera CRN kinetics, and transient wall heating</h4>
+        <p>Replaces empirical \(I_{\text{sp}}\) curves with a physical 1D engine model: oblique-shock inlet recovery, station-by-station cycle closure using <strong>Cantera</strong> chemical equilibrium, and a two-zone <strong>Chemical Reactor Network (CRN)</strong> — a pilot Well-Stirred Reactor (WSR) to find the lean-blowout residence-time cliff, feeding a Plug-Flow Reactor (PFR) with droplet evaporation to bound minimum combustor length.</p>
+        <p>Bartz convective heat flux drives a 1D transient multi-layer conduction solver through the thermal liner, 4130 steel casing, and adjacent avionics bay over 120 seconds.</p>
+      </div>
+      <div class="mdo-ladder-box">
+        <div class="bk">What Level 2 catches that Level 1 misses</div>
+        <ul>
+          <li>Inlet unstart and shock-train margin loss across off-design Mach and altitude.</li>
+          <li>Flameout or incomplete hydrocarbon burnout inside a ~400 mm combustor.</li>
+          <li>Casing thermal soak exceeding 450 K yield limits or overheating avionics.</li>
+          <li>Exports a portable <code>.npz</code> thrust table coupled straight back into Level 1.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="mdo-ladder-panel" role="tabpanel" id="panel-l3" aria-labelledby="tab-l3" hidden>
+    <div class="mdo-ladder-grid">
+      <div>
+        <h4>Latin Hypercube sweeps, Pareto filtering, and CFD geometry hand-off</h4>
+        <p>Wraps the fast L0–L1 pipeline inside a Latin Hypercube Sampling (LHS) sweep over diameter, length, warhead mass, launch elevation, wings, and propulsion family, then extracts the exact non-dominated Pareto frontier and projects it onto mission doctrines via TOPSIS.</p>
+        <p>For winning axisymmetric candidates, a parametric geometry script exports wall-coordinate CSVs and ready-to-mesh <strong>Gmsh <code>.geo</code></strong> files for SU2 compressible RANS verification.</p>
+      </div>
+      <div class="mdo-ladder-box">
+        <div class="bk">What Level 3 delivers</div>
+        <ul>
+          <li>Non-dominated trade-off curves across reach, mean speed, cost, and pod mass.</li>
+          <li>Clear knees in the design space where one propulsion class overtakes another.</li>
+          <li>Direct geometric hand-off from 1D cycle sizing to 2D/3D CFD without redrawing CAD.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 id="aero-kinetics" data-toc="03 · Level 0–1 physics"><span class="sec-no">03 // LEVEL 0–1 PHYSICS</span>Drag decomposition, nosecones, and why sustained burn gets a free aerodynamic lunch</h2>
+
+<p>Referenced to body cross-section \(S_{\text{ref}} = \pi D^2/4\), zero-lift drag is broken into physical components at every time step:</p>
+
+\[
+C_{D0}(M, Re) = C_{D,\text{fric}}(Re, M) + C_{D,\text{wave}}(M, f_n, \text{shape}) + C_{D,\text{base}}(M, \text{power}) + C_{D,\text{fins}} + C_{D,\text{inlets}} + C_{D,\text{wings}}
+\]
+
+<p>Turbulent skin friction follows Prandtl–Schlichting with an Eckert/van Driest compressibility factor \((1 + 0.144 M^2)^{-0.65}\). Supersonic nose wave drag scales with nose fineness \(f_n = L_n/D\) via the Hoerner/Sears–Haack correlation \(\propto [\arctan(0.5/f_n)]^{1.69}\), blended smoothly across the transonic drag rise (\(0.80 \le M \le 1.15\)).</p>
+
+<p>Two effects jump out immediately once drag and propulsion are coupled:</p>
+
+<ol>
+  <li><strong>Power-on base-drag relief rewards long burns.</strong> Unpowered base suction peaks near \(M = 1\) (\(C_{D,\text{base}} \approx 0.25\)) and decays as \(0.25/M\). An active exhaust plume pressurises the wake and cuts base drag by roughly 65%. A short impulsive boost pays full base suction for 90% of its flight; a sustained burn or throttleable ramjet collects that drag credit across the whole cruise leg.</li>
+  <li><strong>Sharp von Kármán ogive vs. blunted optical dome.</strong> Pure wave-drag minimisation wants a needle-sharp nose (\(f_n \ge 3.2\)). An uncooled LWIR/EO terminal seeker needs a blunted ZnS or sapphire dome (\(r_n/R \approx 0.15\text{–}0.22\)) to survive Mach 2.5 stagnation heating (\(T_0 \approx 550\text{–}620\text{ K}\)) and keep optical distortion low. A mildly blunted von Kármán ogive at \(f_n \approx 2.6\text{–}2.8\) keeps over 90% of the wave-drag benefit while preserving seeker aperture.</li>
+</ol>
+
+<div class="mdo-lab" data-mdo-lab="propulsion" id="lab-propulsion">
+  <div class="mdo-lab-head">
+    <div>
+      <div class="lk">Interactive Physics Model · Level 1 Aerodynamics &amp; Propulsion</div>
+      <div class="lt">Drag Decomposition, Inlet Recovery &amp; Architecture Explorer</div>
+    </div>
+  </div>
+  <div class="mdo-lab-body">
+    <div class="mdo-arch-bar" role="group" aria-label="Propulsion architecture">
+      <button type="button" data-arch="boost_sustain" aria-pressed="false">Boost-Sustain SRM</button>
+      <button type="button" data-arch="dual_pulse" aria-pressed="false">Dual-Pulse SRM</button>
+      <button type="button" data-arch="sfrj" aria-pressed="false">Solid-Fuel Ramjet</button>
+      <button type="button" data-arch="lfrj" aria-pressed="true">Liquid-Fuel Ramjet</button>
+      <button type="button" data-arch="micro_tj" aria-pressed="false">Micro-Turbojet</button>
+    </div>
+
+    <div class="mdo-controls">
+      <div class="mdo-ctrl">
+        <label for="sl-mach">Flight Mach <b data-out="mach">M 2.45</b></label>
+        <input id="sl-mach" name="mach" type="range" min="0.50" max="2.95" step="0.05" value="2.45">
+      </div>
+      <div class="mdo-ctrl">
+        <label for="sl-fn">Nose Fineness L<sub>n</sub>/D <b data-out="fn">2.8</b></label>
+        <input id="sl-fn" name="fn" type="range" min="1.6" max="3.8" step="0.1" value="2.8">
+      </div>
+      <div class="mdo-ctrl">
+        <label for="sl-pwr">Exhaust Plume <b data-out="power">Power-On (-65% base)</b></label>
+        <input id="sl-pwr" name="power" type="range" min="0" max="1" step="1" value="1">
+      </div>
+    </div>
+
+    <div class="mdo-readouts">
+      <div><span>Total C<sub>D0</sub></span><output data-read="cd0">0.340</output></div>
+      <div><span>MIL-E-5008B η<sub>r</sub></span><output data-read="eta">87.6%</output></div>
+      <div><span>Effective I<sub>sp</sub></span><output data-read="isp">842 s</output></div>
+      <div><span>Cruise Airspeed</span><output data-read="vavg">799 m/s</output></div>
+    </div>
+
+    <div class="mdo-canvas-wrap">
+      <canvas aria-label="Zero-lift drag coefficient decomposition versus Mach number"></canvas>
+    </div>
+    <p class="mdo-lab-cap" data-read="note"></p>
+  </div>
+</div>
+
+<h2 id="propulsion-1d" data-toc="04 · Level 2 1D propulsion"><span class="sec-no">04 // LEVEL 2 PROPULSION</span>1D reacting-flow cycles, chemical kinetics, and transient wall heating</h2>
+
+<p>Low-order trajectory codes almost always fudge air-breathing propulsion with a flat \(I_{\text{sp}}\) number. At 150 mm diameter, the physics is far less forgiving. Once Level 1 flags supersonic ramjet cruise as a compelling region of the trade space, Level 2 models the engine station-by-station from freestream to nozzle exit:</p>
+
+<ul>
+  <li><strong>Supersonic Inlet &amp; Diffuser:</strong> Oblique-shock compression and terminal normal-shock losses against the MIL-E-5008B recovery envelope \(\eta_r(M) = 1 - 0.075(M - 1)^{1.35}\), checking capture-area matching and diffuser exit Mach before the dump plane.</li>
+  <li><strong>1D Thermodynamic Cycle with Cantera Equilibrium:</strong> Combustion temperature, dissociation, and choked-throat expansion across equivalence ratios \(\phi \in [0.25, 0.70]\) are solved with Cantera chemical equilibrium rather than constant-\(\gamma\) ideal-gas approximations.</li>
+  <li><strong>Chemical Reactor Network (CRN) Flameholding &amp; Burnout:</strong> A ~400 mm combustor leaves only milliseconds of residence time. Modelling the pilot recirculation zone as a Well-Stirred Reactor (WSR) locates the lean-blowout cliff \(\tau_{\text{LBO}}\), while a downstream Plug-Flow Reactor (PFR) with \(d^2\)-law droplet evaporation bounds the minimum axial length \(L_{\min}\) needed to reach &gt;95% combustion efficiency before the nozzle throat.</li>
+  <li><strong>Bartz + 1D Transient Wall Conduction:</strong> Sustaining high-temperature cruise over 30–120 seconds turns structural integrity into a transient thermal-soak problem. Bartz convective heat flux feeds a 1D radial finite-difference conduction solver across the insulating liner, 4130 steel casing, and adjacent avionics bay — sizing minimum liner thickness directly against 450 K structural and 350 K electronics limits.</li>
+</ul>
+
+<p>When the 1D cycle finishes, it writes a portable characteristic table \(T(M, z, \phi)\) (<code>.npz</code>) that plugs straight back into the Level 1 flight kernel — so the 3-DOF trajectory flies the actual Cantera equilibrium engine rather than a curve-fit.</p>
+
+<h2 id="what-physics-forbids" data-toc="05 · Physics audit"><span class="sec-no">05 // FIRST-PRINCIPLES AUDIT</span>What physics permits — and what it forbids — at 150 mm scale</h2>
+
+<p>Running eleven propulsion cycles through the same constrained cylinder cleanly separates viable engineering trades from physical dead ends:</p>
+
+<figure class="mdo-plate">
+  {{INCLUDE:_svg/fig-isp-map.svg}}
+  <figcaption><strong>The same table, drawn.</strong> Each box spans the effective I<sub>sp</sub> and cruise-Mach range the table below gives for a Ø150 mm envelope; nothing here is new data. An air-breathing engine buys roughly a factor of two to four in I<sub>sp</sub> over a solid rocket, and pays for it in the narrow Mach band where its inlet and its booster hand-off both work. Red is for the starred rows, with the RDE dashed: model-output ranges outside the validated regime, not demonstrated performance. The turbojet’s ~2,800 s is a single value, shown as a line.</figcaption>
+</figure>
+
+<div class="mdo-table-wrap">
+  <table class="mdo-table">
+    <thead>
+      <tr>
+        <th>Architecture</th>
+        <th>Effective I<sub>sp</sub></th>
+        <th>Cruise Regime</th>
+        <th>Governing Physical Constraint at Ø150 mm</th>
+        <th>Verdict</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Boost-Sustain / Dual-Pulse SRM</strong></td>
+        <td class="num">234–242 s</td>
+        <td class="num">M 1.4–2.1</td>
+        <td>Highest volumetric loading (\(\eta_v \approx 0.78\text{–}0.81\)), zero inlet drag; capped by carrying its own oxidiser.</td>
+        <td><span class="mdo-badge pass">High TRL</span></td>
+      </tr>
+      <tr>
+        <td><strong>Solid-Fuel / Ducted Ramjet</strong></td>
+        <td class="num">560–820 s</td>
+        <td class="num">M 2.0–2.8</td>
+        <td>Integral booster consumes ~50% of propellant mass to cross Mach 1.75 takeover; self-throttling regression \(\dot{r} \propto G_{\text{air}}^{0.8}\).</td>
+        <td><span class="mdo-badge pass">Viable</span></td>
+      </tr>
+      <tr>
+        <td><strong>Liquid-Fuel Ramjet (Hydrocarbon)</strong></td>
+        <td class="num">850–1,050 s</td>
+        <td class="num">M 1.9–2.6</td>
+        <td>Active pump throttling tunes burn duration (15–70+ s) to target range and altitude; core challenge is compact atomisation and flameholding.</td>
+        <td><span class="mdo-badge pass">Viable</span></td>
+      </tr>
+      <tr>
+        <td><strong>Micro-Turbojet (Winged)</strong></td>
+        <td class="num">~2,800 s</td>
+        <td class="num">M 0.75–0.85</td>
+        <td>Exceptional range (&gt;150 km) and low pod mass, but 500–600 s subsonic transit amplifies INS drift and vulnerability.</td>
+        <td><span class="mdo-badge pass">Niche</span></td>
+      </tr>
+      <tr>
+        <td><strong>Air-Breathing RDE</strong></td>
+        <td class="num">700–950 s*</td>
+        <td class="num">M 2.0–3.0</td>
+        <td><strong>Detonation cell-size quenching:</strong> hydrocarbon-air cell width \(\lambda \approx 30\text{–}60\text{ mm}\) leaves annulus circumference \(\pi D_m/\lambda \sim 4\text{–}9\), sitting on the quenching boundary with 2–5 MW/m² wall heat flux.</td>
+        <td><span class="mdo-badge warn">Quench limit</span></td>
+      </tr>
+      <tr>
+        <td><strong>Scramjet</strong></td>
+        <td class="num">~1,100 s*</td>
+        <td class="num">M 4.5+</td>
+        <td>Takeover Mach &gt; 3.5 consumes &gt;70% of internal volume in booster propellant alone, leaving negligible cruise fuel or payload.</td>
+        <td><span class="mdo-badge warn">Volume wall</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="flight-gnc" data-toc="06 · Flight &amp; GNC"><span class="sec-no">06 // FLIGHT &amp; GNC COUPLING</span>How a broken altimeter assumption uncovered "speed is guidance"</h2>
+
+<p>The most useful result in this entire project did not come from a clean textbook derivation — it came from a bug hunt when the coupled solver refused to close.</p>
+
+<p>The original concept assumed a cheap £150 77 GHz automotive millimetre-wave radar altimeter could run terrain-contour matching (TERCOM) throughout mid-course flight, collapsing inertial drift so an inexpensive MEMS IMU could hit a target under full GNSS jamming. The moment I coupled the 77 GHz link budget to the 3-DOF trajectory, the assumption fell apart. Two things broke at once: the radar altimeter lost reliable ground return above ~1.5 km AGL (leaving every 2.5 km supersonic cruise and lofted solid trajectory completely blind), and over flat steppe or littoral water, 1D terrain elevation carries zero horizontal information anyway.</p>
+
+<p>Expecting the mission to fail without a £15,000 fibre-optic gyro, I turned TERCOM completely off and swept IMU grades across the supersonic trajectories. The numbers surprised me. Because inertial position error from accelerometer and gyro bias grows rapidly with time — \(\sigma_{\text{pos}}(t) \sim \frac{1}{2} b_a t^2 + \frac{1}{6} g b_g t^3\) — cutting transit time from 600 seconds (subsonic) down to 90–140 seconds (supersonic) shrank mid-course CEP<sub>50</sub> to roughly 310 m even on a vibration-isolated industrial MEMS IMU. During a steep terminal dive, a single-axis scanning uncooled LWIR/EO seeker sweeps a ~900–1,200 m capture basket, closing terminal acquisition above 95–98% with zero terrain aiding and zero RF datalink. <strong>High transit speed directly substitutes for expensive tactical-grade gyroscopes.</strong></p>
+
+<p>The same coupled check keeps launch survivability honest. Any trajectory climbing above a few hundred metres within 35 km of an active counter-battery radar will be seen above the radio horizon. Rather than pretending a lofted round is stealthy, the ballistics model flies a 15–25° post-boost dogleg manoeuvre: breaking the ballistic plane after booster burnout inflates parabolic back-plot error to several kilometres while the cold-launched crew scoots clear.</p>
+
+<h2 id="pareto-mdo" data-toc="07 // PARETO TRADE SPACE"><span class="sec-no">07 // PARETO RESULTS</span>Real 150-sample trade-space output — and where the knee sits</h2>
+
+<p>Below is actual output from a 150-sample Latin Hypercube sweep across six propulsion families (120–160 mm diameter, 1.6–2.1 m length, 3.5–6.5 kg warhead, 22–48° elevation, clean and winged airframes). Rather than running a standard genetic algorithm like NSGA-II — which loses selection pressure past 3–4 objectives without reference-point decomposition — the workbench pairs space-filling <strong>Latin Hypercube Sampling (LHS)</strong> with <strong>exact Pareto non-dominated filtering</strong> and interactive <strong>TOPSIS</strong> doctrine projection.</p>
+
+<p>Unit cost is anchored bottom-up from COTS subsystem floors (MEMS IMU, uncooled LWIR core, flow-formed 4130 steel tube, BLDC fin actuators, and solid grain vs. pump/inlet hardware) before applying Wright's-law production learning curves. Because preliminary unit-cost estimates depend on supplier quotes and volume, the plot normalises cost to the cheapest viable baseline (\(C / C_{\min}\)) so the structural trade-off stays honest.</p>
+
+<div class="mdo-lab" data-mdo-lab="pareto" id="lab-pareto">
+  <div class="mdo-lab-head">
+    <div>
+      <div class="lk">Real Simulation Data · 150-Sample LHS Sweep from mortar_sim</div>
+      <div class="lt">Pareto Frontier: Mean Transit Speed vs. Relative Unit Cost &amp; Range</div>
+    </div>
+  </div>
+  <div class="mdo-lab-body">
+    <div class="mdo-arch-bar" role="group" aria-label="Pareto projection view">
+      <button type="button" data-view="speed_cost" aria-pressed="true">Mean Speed vs. Relative Cost (Range ≥ 30 km)</button>
+      <button type="button" data-view="speed_range" aria-pressed="false">Mean Speed vs. Range (All 150 Samples)</button>
+    </div>
+
+    <div class="mdo-canvas-wrap">
+      <canvas aria-label="Interactive Pareto trade-space scatter plot from 150 Latin Hypercube samples"></canvas>
+    </div>
+    <p class="mdo-lab-cap" data-read="hover">Hover any point on the 150-sample LHS sweep to inspect diameter, range, mean speed, peak Mach, and relative unit cost.</p>
+  </div>
+</div>
+
+<p>Look at the knee in the <strong>Mean Speed vs. Relative Cost</strong> frontier for rounds achieving at least 30 km:</p>
+
+<ul>
+  <li><strong>Cheapest viable entry (1.08–1.09× baseline):</strong> A 142 mm Boost-Sustain SRM hits 41.0 km at 221 m/s mean speed with zero inlet drag and minimal mechanical complexity.</li>
+  <li><strong>The non-obvious knee (1.27× baseline):</strong> A slightly wider 154 mm Liquid-Fuel Ramjet jumps to <strong>264 m/s mean transit speed at 39.5 km</strong> — decisively faster than every solid motor in the sweep while undercutting a Boron Solid Ducted Rocket (257 m/s at 1.43× cost).</li>
+  <li><strong>The range outlier (All 150 view):</strong> Toggle to <em>Mean Speed vs. Range</em> and the winged Micro-Turbojet leaps out to 174 km at 290 m/s low cruise — unbeatable for long-range littoral/maritime reach if terrain or optical aiding is available, but a completely different GNC regime.</li>
+</ul>
+
+<h3>Where this model stops</h3>
+
+<p>Every result here carries four explicit model boundaries that define the hand-off to higher-fidelity analysis and hardware testing:</p>
+
+<ul>
+  <li><strong>3-DOF point-mass kinetics vs. 6-DOF aeroelasticity:</strong> The flight kernel checks static margin (\(X_{CP} &gt; X_{CG}\)) and normal-load limits, but does not resolve roll-pitch coupling, fin flutter, or actuator bandwidth during high-rate terminal dives.</li>
+  <li><strong>Semi-empirical drag vs. 3D RANS:</strong> Component drag buildup follows Missile DATCOM correlations (±8–12% transonic uncertainty); inlet-body shock interference and base-bleed interaction require 3D compressible RANS (SU2) verification.</li>
+  <li><strong>1D CRN vs. 3D reacting LES:</strong> The WSR/PFR combustor bounds residence-time blowout and droplet burnout scaling, not 3D thermoacoustic instabilities or local hot streaks.</li>
+  <li><strong>Connected-pipe ground rig validation:</strong> Before cutting flight hardware, the 1D cycle and thermal-liner predictions have to be anchored on a heated connected-pipe test stand reproducing Mach 2 stagnation pressure and temperature.</li>
+</ul>
+
+<div class="mdo-note teal">
+  <div class="nk">Connection to published research</div>
+  <p>The multi-fidelity philosophy here — pairing fast global trade-space search with higher-fidelity compressible-flow solvers — directly parallels my Oxford MEng thesis on high-dimensional aerodynamic shape optimisation (<em>Efficient Hybrid Methods for Supersonic Nozzle Optimisation</em>, GPPS Montreal, 2026).</p>
+</div>

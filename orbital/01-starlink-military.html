@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" class="orbital orbital-rf">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Accidental Spy Network — Orbital Atlas, Chapter I — Rory Millard</title>
+  <meta name="description" content="Can Starlink function as a distributed military sensing network right now? A first-principles physical audit of stealth-aircraft forward-scatter shadows (Starlink vs. China&#x27;s Qianfan/Guowang vs. Russia&#x27;s Rassvet), X-band SAR backhaul, hypersonic IR tracking, SIGINT geolocation, and submarine detection.">
+  <link rel="canonical" href="https://millardr.github.io/orbital/01-starlink-military.html">
+  <meta name="author" content="Rory Millard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:site_name" content="Rory Millard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://millardr.github.io/orbital/01-starlink-military.html">
+  <meta property="og:title" content="The Accidental Spy Network — Orbital Atlas, Chapter I — Rory Millard">
+  <meta property="og:description" content="Can Starlink function as a distributed military sensing network right now? A first-principles physical audit of stealth-aircraft forward-scatter shadows (Starlink vs. China&#x27;s Qianfan/Guowang vs. Russia&#x27;s Rassvet), X-band SAR backhaul, hypersonic IR tracking, SIGINT geolocation, and submarine detection.">
+  <meta property="og:image" content="https://millardr.github.io/assets/cards/orbital-01-starlink-military.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Accidental Spy Network — Orbital Atlas, Chapter I: Rory Millard">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:modified_time" content="2026-12-15">
+  <meta property="article:author" content="https://millardr.github.io/about.html">
+  <meta property="article:tag" content="orbital mechanics">
+  <meta property="article:tag" content="Kessler syndrome">
+  <meta property="article:tag" content="spaceborne SAR">
+  <meta property="article:tag" content="forward-scatter radar">
+  <meta property="article:tag" content="Starlink">
+  <meta property="article:tag" content="Starshield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Accidental Spy Network — Orbital Atlas, Chapter I — Rory Millard">
+  <meta name="twitter:description" content="Can Starlink function as a distributed military sensing network right now? A first-principles physical audit of stealth-aircraft forward-scatter shadows (Starlink vs. China&#x27;s Qianfan/Guowang vs. Russia&#x27;s Rassvet), X-band SAR backhaul, hypersonic IR tracking, SIGINT geolocation, and submarine detection.">
+  <meta name="twitter:image" content="https://millardr.github.io/assets/cards/orbital-01-starlink-military.jpg">
+  <meta name="twitter:image:alt" content="The Accidental Spy Network — Orbital Atlas, Chapter I: Rory Millard">
+  <link rel="alternate" type="application/rss+xml" title="Rory Millard — writing" href="https://millardr.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://millardr.github.io/orbital/01-starlink-military.html#webpage","url":"https://millardr.github.io/orbital/01-starlink-military.html","name":"The Accidental Spy Network — Orbital Atlas, Chapter I — Rory Millard","isPartOf":{"@id":"https://millardr.github.io/#website"},"breadcrumb":{"@id":"https://millardr.github.io/orbital/01-starlink-military.html#breadcrumb"},"inLanguage":"en-GB"},{"@type":"TechArticle","@id":"https://millardr.github.io/orbital/01-starlink-military.html#article","headline":"The Accidental Spy Network — Orbital Atlas, Chapter I","name":"The Accidental Spy Network — Orbital Atlas, Chapter I","description":"Can Starlink function as a distributed military sensing network right now? A first-principles physical audit of stealth-aircraft forward-scatter shadows (Starlink vs. China's Qianfan/Guowang vs. Russia's Rassvet), X-band SAR backhaul, hypersonic IR tracking, SIGINT geolocation, and submarine detection.","url":"https://millardr.github.io/orbital/01-starlink-military.html","mainEntityOfPage":{"@id":"https://millardr.github.io/orbital/01-starlink-military.html#webpage"},"image":["https://millardr.github.io/assets/cards/orbital-01-starlink-military.jpg"],"datePublished":"2026-12-14","dateModified":"2026-12-15","author":[{"@type":"Person","@id":"https://millardr.github.io/#person","name":"Rory Millard","url":"https://millardr.github.io/about.html"}],"publisher":{"@id":"https://millardr.github.io/#person"},"inLanguage":"en-GB","isAccessibleForFree":true,"keywords":["orbital mechanics","Kessler syndrome","spaceborne SAR","forward-scatter radar","Starlink","Starshield","Starmind","kinetic ASAT"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rory Millard","item":"https://millardr.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://millardr.github.io/writing.html"},{"@type":"ListItem","position":3,"name":"Orbital Warfare","item":"https://millardr.github.io/orbital/"},{"@type":"ListItem","position":4,"name":"I · The Accidental Spy Network"}],"@id":"https://millardr.github.io/orbital/01-starlink-military.html#breadcrumb"}]}</script>
+  <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080c15" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/rm.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme-orbital-rf')||'dark';if(t)document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+  <link rel="preload" href="../assets/fonts/inter-normal-latin-6ab57b19.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-normal-latin-f24c3215.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-italic-latin-97c9a2c1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-normal-latin-0a7197f9.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/series.css">
+  <link rel="stylesheet" href="../assets/orbital.css">
+  <link rel="stylesheet" href="../assets/research-map.css">
+  <link rel="stylesheet" href="../assets/labs.css">
+  <script defer src="../assets/series.js"></script>
+  <script defer src="../assets/research-map.js"></script>
+  <script defer src="../assets/orbital.js"></script>
+  <script defer src="../assets/labs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="sitebar">
+    <div class="in">
+      <a class="home" href="../index.html"><span aria-hidden="true">&larr;</span> Rory Millard</a>
+      <nav aria-label="Rory Millard's site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+    </div>
+  </div>
+  <header class="topbar productbar">
+    <div class="in">
+      <a class="product" href="../orbital/index.html" aria-label="ORBITAL ATLAS, overview"><span class="pmark" aria-hidden="true"></span>ORBITAL ATLAS</a>
+      <span class="crumb">I · The Accidental Spy Network</span>
+      <nav aria-label="ORBITAL ATLAS sections" id="site-nav"><span class="nav-k" aria-hidden="true">ORBITAL ATLAS</span><a href="../orbital/index.html">Overview</a><a href="../orbital/01-starlink-military.html" aria-current="page">01 · Spy Network</a><a href="../orbital/02-where-space-breaks.html">02 · 1M Satellites</a><a href="../orbital/03-bullets-of-steel-and-ice.html">03 · Act of War?</a><a href="../orbital/04-ice-bullets.html">04 · Ice Bullets</a><span class="nav-k site" aria-hidden="true">Rory Millard</span><span class="nav-site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></span></nav>
+      <button class="map-btn" type="button" data-open-map aria-label="Open interactive research map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="7" cy="7" r="2.2"/><path d="M8 16.5 16 7.5M9 7.5 16 16.5M8.2 18h7.6"/></svg>Map<span class="kbd">⌘K</span></button>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="in">
+      <div class="kicker"><span class="dot"></span>Orbital Atlas · Chapter I · Distributed Sensing Audit</div>
+      <h1>The Accidental Spy Network</h1>
+      <p class="dek">Can a commercial satellite megaconstellation double as a distributed military sensing network right now? Testing six candidate capabilities—from stealth-aircraft shadows and SAR to missile warning, SIGINT, and submarine detection—against the physics and the economics.</p>
+      <div class="meta"><span>3 Scientific Plates + Live Theatre Sim</span><span>Parameterised from ICEYE/Capella specifications and a reported 2024 Wuhan experiment</span><span>December 2026</span></div>
+      
+      
+    </div>
+  </section>
+  <main class="page" id="main">
+    <div class="article-grid">
+      <aside class="toc" aria-label="On this page"></aside>
+      <article class="prose">
+<p class="lead">Every few months, a provocative claim circulates through defence circles: that ten thousand Starlink satellites overhead are not merely beaming broadband internet, but secretly operating as a planetary radar and surveillance grid. It is an easy theory to dismiss if phrased naively—and a dangerous one to ignore if phrased properly.</p>
+
+<p>Commercial Starlink satellites are almost certainly not chirping secret monostatic radar waveforms over contested territory. Any coherent Ku-band radar pulse would light up spectrum analysers from Moscow to Hainan on its very first orbital pass, while erasing the legal firewall that separates civilian communications infrastructure from military targets. Meanwhile, SpaceX already builds and operates nearly 500 dedicated <strong>Starshield</strong> spacecraft for the National Reconnaissance Office and US Department of Defense under contracts exceeding $6 billion—sharing the same mass-produced chassis, solar arrays, electric propulsion, and optical laser crosslinks.</p>
+
+<p>That raises a much deeper scientific question: <em>what sensing missions can a proliferated low-Earth-orbit constellation actually perform—either by hosting dedicated payloads on a shared bus, or passively by exploiting commercial radio transmissions already flooding the sky?</em> To keep speculation honest, we separate every capability across four distinct tiers.</p>
+
+<div class="tier-ledger" aria-label="Four-tier epistemic framework">
+  <div>
+    <div class="k">I · Physically possible</div>
+    <p>Consistent with Maxwell's equations, Planck radiometry, and orbital mechanics—for instance, Ku-band forward scatter off stealth airframes (+77.6 dBsm) or LEO infrared tracking of hypersonic gliders.</p>
+  </div>
+  <div>
+    <div class="k">II · Technically feasible</div>
+    <p>Closes realistic hardware margins—power, mass, cooling, timing sync, and data backhaul—on a mass-produced 800 kg bus without exotic breakthroughs.</p>
+  </div>
+  <div>
+    <div class="k">III · Economically attractive</div>
+    <p>Outperforms legacy alternatives once launch cadence, fleet size, and ground infrastructure are priced in. Proliferated LEO missile trackers plausibly clear this bar. The $3M coastal passive picket is only a candidate: its economics rest on the optimistic assumptions listed at the end of Section IV.</p>
+  </div>
+  <div>
+    <div class="k">IV · Actually deployed</div>
+    <p>Supported by public record: ~500 Starshield spacecraft, SDA Tracking Layer OPIR satellites, and commercial LEO SIGINT formations (HawkEye 360, Unseenlabs).</p>
+  </div>
+</div>
+
+<h2 id="stealth-shadow" data-toc="01 · Stealth shadows (US, China, Russia)"><span class="sec-no">Section I</span>Detecting stealth aircraft by their shadow—and who actually benefits</h2>
+
+<p>The most counter-intuitive capability of a broadband megaconstellation requires no secret hardware on the satellite at all. Every stealth aircraft ever built—F-22, F-35, B-2, B-21, J-20—achieves low observability against conventional monostatic radars using two tricks: faceted shaping that reflects radio energy away from the transmitter, and radar-absorbing coatings that dissipate surface currents.</p>
+
+<p><strong>Forward scatter defeats both tricks simultaneously.</strong> When an aircraft flies across the straight line connecting an overhead satellite transmitter and a passive receiver on the ground (bistatic angle \(\beta \to 180^\circ\)), Babinet's principle from physical optics takes over. The airframe behaves like an opaque aperture cutting a hole in the incoming wavefront. Its forward-scattered diffraction peak depends only on its physical silhouette area \(A\) and the signal wavelength \(\lambda\)—not its stealth shaping or coatings:</p>
+
+<div class="eq"><span class="tag">Babinet forward-scatter peak</span>
+\[\sigma_{\text{FS}} \;=\; \frac{4\pi A^2}{\lambda^2}.\]
+</div>
+
+<p>Before any numbers, an old result in wave optics. The shadow of an opaque disc is not dark in the middle: Poisson predicted a bright spot there as an objection to Fresnel’s wave theory, and Arago went and found it. The same mathematics, through Babinet’s principle, is why a shadow carries as much scattered power forward as the object would scatter in any other direction.</p>
+
+<div class="xlab">
+  <p class="xl-k">Try it · a shadow with a bright centre</p>
+  <h3>Fresnel diffraction behind a disc, and behind a hole</h3>
+  <div data-xlab="poisson"></div>
+  <p class="xl-note">Scalar Fresnel diffraction of a plane wave, computed numerically from the Huygens–Fresnel integral. The dashed circle is the edge of the object. This is the physics of forward scatter, not a model of any sensor or aircraft.</p>
+</div>
+
+<p>At Starlink's \(11.7\text{ GHz}\) Ku-band (\(\lambda = 2.56\text{ cm}\)), a \(55\text{ m}^2\) fighter planform produces a forward-scatter peak of <strong>+77.6 dBsm</strong>—roughly ten billion times stronger than a \(-30\text{ dBsm}\) nose-on monostatic return. Yet when we first modelled this effect, two common assumptions fell apart immediately.</p>
+
+<p>First, <strong>space-to-space shadowing does not work.</strong> A satellite looking down at another satellite's reflection or shadow across thousands of kilometres of slant range suffers prohibitive inverse-square loss and fleeting microsecond alignment windows. You need passive receivers on the ground, on ships, or on airborne relays—staring upward through the constellation's beams.</p>
+
+<p>Second, <strong>the strategic incentives run backward from what most people expect.</strong> Ask who flies the world's largest fleet of stealth aircraft (the United States) and who has the strongest incentive to build a cheap anti-stealth tripwire (China and Russia). Starlink was not built as a US stealth detector; flooding the sky with Ku-band transmitters is an <em>unintended vulnerability</em> that an adversary can exploit passively. That is why researchers at <strong>Wuhan University (2024)</strong> published the landmark experimental demonstration detecting a small commercial drone using live Starlink Ku-band downlinks.</p>
+
+<p>We anchored our forward-scatter link budget (<code>stealth_shadow.py</code>) directly to that Wuhan measurement (\(0.5\text{ m}^2\) drone at \(100\text{ m}\) altitude, reproducing its \(155\text{–}491\text{ m}\) detection window under realistic beam duty cycles and atmospheric scintillation) and ran a full 3D orbital Monte Carlo (<code>orbital_mc.py</code>). Moving from a 1D spherical shell to 3D Keplerian orbits produced our biggest surprise: a \(53^\circ\) inclined shell lingers near its turning latitudes, creating a <strong>2.1× local satellite density caustic at 45°N</strong>—directly over Europe, the Black Sea, northern China, and the Korean Peninsula.</p>
+
+<p>Crucially, the exact same physics works in reverse against any nation that builds its own broadband megaconstellation. Using <code>isr_audit.py</code>, we compared the single-crossing trip probability of an identical 300 km coastal passive picket line (21 coherent receivers spaced every 15 km, ~$3.15M in commercial-grade hardware, 40 dB direct-path cancellation, 12 km aircraft altitude) across the world's major LEO constellations:</p>
+
+<figure class="atlas-plate">
+  <img src="../assets/orbital/plate-stealth-shadow.svg" width="960" height="480" alt="Two-panel celestial atlas plate showing Babinet forward-scatter stealth geometry (+77.6 dBsm) and single-crossing trip probabilities across Russia Rassvet (1.6% and 3.7%), Starlink Today (34.1%), China Qianfan/Guowang (41.9%), and Starlink Gen2 (82.7%)." loading="lazy">
+  <figcaption><strong>Plate I.1 — Babinet Forward-Scatter Geometry &amp; Global Constellation Comparison.</strong> Left: stealth shaping deflects monostatic radar yet cannot suppress the +77.6 dBsm forward diffraction lobe when crossing a satellite-to-ground baseline. Right: single-crossing detection probability for a 300 km coastal picket (21 passive receivers, ~$3.15M) at the 45°N caustic across Russian, Chinese, and US constellations.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>China &amp; Russia exploiting Starlink right now:</strong> Against today's ~10,000-satellite Starlink shell, the idealised model gives a modest $3.15M coastal receiver line a <strong>~34% single-crossing trip probability</strong> (an upper bound; see the limits after the verdict table) (climbing rapidly across multi-pass patrols or denser 10 km spacing). Against a 42,000-satellite Gen2 shell, the same model reaches <strong>~83%</strong>—an emission-free tripwire that cannot be targeted by anti-radiation missiles and cannot be switched off without blinding Starlink's own users.</li>
+  <li><strong>The US &amp; allies exploiting China's Qianfan / Guowang:</strong> As China deploys its planned ~13,000-satellite Qianfan (Thousand Sails) and Guowang broadband shells, the exact same passive coastal receiver geometry yields a <strong>~42% single-crossing trip probability</strong> against Chinese J-20 or J-35 stealth airframes—using China's own commercial downlinks as the illuminator.</li>
+  <li><strong>What about Russia's Bureau 1440 <em>Rassvet</em>?</strong> Russia's planned LEO broadband constellation—roughly 383 satellites initially, scaling toward ~900—is simply <strong>too sparse</strong> to power a continuous stealth fence. At 383 to 900 spacecraft, single-crossing probability sits at just <strong>1.6% to 3.7%</strong>. Forward-scatter stealth fencing is a unique emergent property of 10,000-plus megaconstellations.</li>
+</ul>
+
+<h2 id="active-sar" data-toc="02 · Dedicated SAR &amp; the backhaul wall"><span class="sec-no">Section II</span>Dedicated X-band SAR: power is easy, backhaul is the gate</h2>
+
+<p>Turning from passive exploitation of commercial beams to <em>dedicated military buses</em> built on the Starlink production line (Starshield), the first question is synthetic aperture radar (SAR). Classic spaceborne radar satellites were billion-dollar singletons whose orbits left predictable multi-hour gaps between passes. When I began sizing an X-band SAR on an 800 kg, 4 kW Starlink v2 Mini bus, I assumed power or antenna mass would be the hard constraint. Both turned out to be easy.</p>
+
+<p>First, we calibrated our Curlander &amp; McDonough radar model against published <strong>ICEYE and Capella</strong> smallsat benchmarks (110 kg bus, 9.6 m² reflector, realistic 3.0 dB phased-array scan loss and 0.5 dB atmospheric loss): the solver reproduces their published −17 to −20 dB stripmap sensitivity and ~0.34 m spotlight resolution. Scaling the same physics to a 4.0 × 1.2 m X-band array on an 800 kg Starshield-class chassis consumes just <strong>~11% of orbit-average bus power</strong> (at 25% duty) and <strong>~14% of bus mass</strong>, while resolving ground targets to <strong>~0.3 m</strong> through cloud cover and night.</p>
+
+<figure class="atlas-plate">
+  <img src="../assets/orbital/plate-sar-backhaul.svg" width="960" height="400" alt="Comparison showing X-band SAR uses 10.7% power and 13.8% mass on an 800 kg bus, while raw 103.7 Tb/day I/Q data overwhelms a 3.24 Tb/day ground downlink until 20x onboard FPGA focusing and 100 Gbps optical relays reduce egress to 5.18 Tb/day." loading="lazy">
+  <figcaption><strong>Plate I.2 — The Data-Rate Bottleneck on Proliferated SAR.</strong> Bus power and mass leave wide margin on a v2 Mini chassis, yet raw 600 MHz I/Q radar sampling generates ~104 Tb/day per satellite—32× above a conventional X-band ground downlink. Onboard FPGA focusing paired with 100 Gbps optical inter-satellite links (OISL) is what unlocks continuous theatre persistence.</figcaption>
+</figure>
+
+<p>The real wall is moving <strong>~104 terabits per day</strong> of raw I/Q data off each satellite. A conventional 3.2 Tb/day X-band ground downlink throttles imaging duty below 2% and tethers every pass to a vulnerable in-theatre ground dish. Pairing <strong>20× onboard FPGA SAR focusing</strong> (~5.2 Tb/day per bus) with SpaceX's existing <strong>100 Gbps optical inter-satellite laser links</strong> breaks that wall completely: focused frames hop across the laser mesh straight out of theatre, needing only three continuous 20 Gbps gateways for a 724-satellite fleet. Scaling from 100 to 3,000 buses collapses revisit intervals over a contested maritime corridor from over an hour to roughly thirty seconds.</p>
+
+<figure class="atlas-sim">
+  <div class="atlas-sim-head">
+    <span class="t">Interactive Plate I · Revisit Geometry, Optical Relays &amp; Forward-Scatter Cones</span>
+    <a class="fs-link" href="sims/03-killweb.html" target="_blank" rel="noopener">Open full-screen ↗</a>
+  </div>
+  <iframe src="sims/03-killweb.html?embed=1" title="Interactive Orbital Revisit and Forward-Scatter Geometry Simulation" loading="lazy"></iframe>
+  <figcaption class="atlas-sim-key">
+    <strong>Reading this plate:</strong> Cyan diamonds mark dedicated X-SAR spacecraft; sky-blue dots mark Ku-band communications nodes. Adjust <strong>Fleet Scale (100 → 3,000)</strong> to watch target revisit timers collapse as 18.5 km swaths pass overhead and relay frames out of theatre across green 100 Gbps optical links. Switch to <strong>Black Sea / Baltic</strong> and <strong>Stealth Fence</strong> to watch a low-observable track cross the 30 km amber forward-scatter cones of a coastal passive receiver line.
+  </figcaption>
+</figure>
+
+<h2 id="opir-sigint-sub" data-toc="03 · Early warning, SIGINT &amp; submarines"><span class="sec-no">Section III</span>Early warning, SIGINT, and the submarine myth</h2>
+
+<p>Radar is only one sensor. What happens when we run every other frequently speculated space-ISR mission—hypersonic missile warning, passive SIGINT geolocation, electro-optical imaging, and submarine detection—through the same first-principles audit (<code>kessler_sim/isr_audit.py</code>)?</p>
+
+<figure class="atlas-plate">
+  <img src="../assets/orbital/plate-isr-physics.svg" width="960" height="440" alt="Two-panel scientific plate contrasting the +28 dB (635x) LEO flux advantage for 1,600 K hypersonic glide vehicle infrared tracking and 16 m SIGINT TDOA against the exponential seawater attenuation of 532 nm LiDAR (-26 dB at 50 m, -52 dB at 100 m, -104 dB at 200 m) and the 1/r^3 collapse of magnetic anomaly detection." loading="lazy">
+  <figcaption><strong>Plate I.3 — Six LEO Sensing Modalities Under First-Principles Physics.</strong> Left: 550 km LEO enjoys a +28 dB (635×) inverse-square flux advantage over GEO for tracking dim hypersonic glide vehicles, and OISL clock sync enables ~16 m passive SIGINT geolocation. Right: seawater Beer-Lambert absorption and 1/r³ magnetic dipole decay place hard physical walls against deep submarine detection from orbit.</figcaption>
+</figure>
+
+<ul>
+  <li><strong>Missile Early Warning &amp; Hypersonic Glide Vehicle (HGV) Tracking (OPIR):</strong> Legacy early-warning satellites sit in geostationary orbit (35,786 km), designed to spot bright ICBM rocket plumes. A Mach 10–15 hypersonic glider cruising in the upper atmosphere has no rocket plume—only an aerodynamically heated skin (~1,600 K, ~150 kW/sr in the 3–5 μm mid-wave infrared band). Moving the sensor down to 550 km LEO yields a <strong>+28 dB (635×) inverse-square flux advantage</strong> over GEO: a modest 25 cm MWIR telescope (~40 kg, ~150 W) achieves <strong>~40 dB SNR</strong> at 1,500 km slant range (versus 11.9 dB from GEO). That radiometric windfall is precisely why the US Space Development Agency (SDA) Tracking Layer is already deploying proliferated LEO OPIR buses built on commercial-derived chassis.</li>
+  <li><strong>Passive SIGINT &amp; RF Geolocation (TDOA / FDOA):</strong> Intercepting a ground emitter requires tiny antennas and modest power (~25 kg, ~80 W). At 900 km slant range from 550 km LEO, a 100 kW S-band air-defence radar arrives at <strong>+25.4 dB SNR</strong>, and even a 10 W tactical UHF radio clears the noise floor (+2.9 dB). Pair three or four LEO buses using optical inter-satellite links for <strong>~15 ns clock synchronisation</strong>, and time-difference-of-arrival (TDOA) fixes the emitter within <strong>~16 metres</strong> on a single pulse—a capability already demonstrated commercially by HawkEye 360 and Unseenlabs.</li>
+  <li><strong>Electro-Optical Imaging:</strong> Pure Rayleigh diffraction (\(\theta = 1.22 \lambda / D\) at 550 nm) from 550 km yields <strong>0.74 m ground resolution</strong> from a 0.5 m telescope and <strong>0.37 m</strong> from a 1.0 m mirror—comfortably inside a dedicated Starshield bus envelope, and consistent with public NRO proliferated optical layers.</li>
+  <li><strong>Submarine Detection from Orbit (Where Physics Says No):</strong> Claims that Starlink or LEO satellites can "make the oceans transparent" against deep submarines collide with two unforgiving physical laws:
+    <br>— <em>Blue-green LiDAR (532 nm):</em> Even in the clearest open ocean (diffuse attenuation \(K_d \approx 0.06\,\text{m}^{-1}\)), Beer-Lambert two-way seawater loss reaches <strong>26 dB at 50 m</strong>, <strong>52 dB at 100 m</strong>, and <strong>104 dB at 200 m</strong>. Spaceborne LiDAR hits a hard ~40–60 m ceiling—useless against a nuclear submarine patrolling at 150–300 m.
+    <br>— <em>Magnetic Anomaly Detection (MAD):</em> A submarine's steel hull behaves as a magnetic dipole whose field decays as \(1/r^3\). A 10,000-tonne hull producing ~7.4 nT at 300 m (patrol aircraft range) drops by a factor of \(6 \times 10^9\) at 550 km to <strong>\(1.2 \times 10^{-18}\text{ T}\)</strong>—nearly <strong>seven orders of magnitude below</strong> Earth's quiet geomagnetic noise floor.
+    <br>— <em>Surface SAR / Internal-Wave Wakes:</em> A fast submarine moving in calm, stratified water can modulate surface Bragg waves via internal waves or thermal scars, making shallow/fast transit faintly detectable in Beaufort 0–2 seas. Above ~6–8 m/s wind, ocean wave clutter buries the scar completely, leaving slow, deep submarines invisible from orbit.</li>
+</ul>
+
+<h2 id="passive-bistatic" data-toc="04 · Passive bistatic imaging &amp; full verdict"><span class="sec-no">Section IV</span>Passive bistatic imaging—and the six-modality verdict</h2>
+
+<p>Finally, forward-scatter <em>tripwires</em> should not be confused with passive bistatic <em>imaging</em>. Trying to form SAR images from unmodified 11.7 GHz Starlink beams runs into deterministic DVB-S2X/OFDM synchronisation pilots that pin range-Doppler sidelobes near −22 dB, alongside co-channel interference from dozens of other visible satellites. Under realistic 60–90 dB direct-path cancellation, passive Ku-band SAR detects trucks only within <strong>3.5–10 km</strong> and terrain within <strong>~4 km</strong>—a short-range tactical niche rather than a strategic imager.</p>
+
+<div class="orb-table-wrap">
+  <table class="orb-table">
+    <thead>
+      <tr><th>Candidate LEO Capability</th><th>Hardware Required</th><th>Governing Physical Wall</th><th>Economic Viability</th><th>Epistemic Tier</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Dedicated X-Band SAR</strong></td><td>4.0×1.2 m array, FPGA, OISL (~110 kg)</td><td>Raw I/Q backhaul (~104 vs 3.2 Tb/d)</td><td class="acc">High ($1.8B–$10B fleet)</td><td>Deployed (Starshield / NRO)</td></tr>
+      <tr><td><strong>Missile / HGV IR Warning</strong></td><td>25 cm MWIR telescope (~40 kg, 150 W)</td><td>Cloud cover (boost/low alt)</td><td class="acc">Very High (+28 dB vs GEO)</td><td>Deployed (SDA Tracking Layer)</td></tr>
+      <tr><td><strong>Passive SIGINT / TDOA</strong></td><td>Wideband RX + OISL sync (~25 kg)</td><td>Emitter silence / LPI waveforms</td><td class="acc">Very High (~16 m CEP)</td><td>Deployed (HawkEye 360 / Mil)</td></tr>
+      <tr><td><strong>Stealth Forward-Scatter</strong></td><td>$3.15M coastal passive Ku picket (0 W TX)</td><td>DPI cancel (35–40 dB) &amp; fleet density</td><td class="acc">High vs 10k–42k shells</td><td>Physics shown at short range (Wuhan 2024, reported); picket performance modelled only</td></tr>
+      <tr><td><strong>Passive Bistatic SAR</strong></td><td>Covert ground/UAV receive-only array</td><td>OFDM −22 dB sidelobes &amp; clutter</td><td class="num">Niche (~4–10 km range)</td><td>Technically feasible</td></tr>
+      <tr><td><strong>Deep Submarine ASW</strong></td><td>532 nm LiDAR / Magnetometer / SAR</td><td>Seawater (−104 dB @ 200 m) &amp; 1/r³ MAD</td><td class="acc2">Fails physics (&gt;50 m)</td><td>Physically blocked (deep)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The verdict is far clearer—and far more consequential—than a conspiracy theory about secret antennas on consumer satellites. Commercial Starlink does not need hidden radar transceivers to reshape military reality. Its shared manufacturing base and 100 Gbps optical mesh make dedicated LEO X-SAR, hypersonic IR tracking, and SIGINT formations economically overwhelming, while its commercial Ku-band beams accidentally gift any coastal defender a low-cost stealth tripwire. Yet packing tens of thousands—and potentially a million—spacecraft into the same narrow band of altitude creates an equally profound vulnerability, which is the subject of Chapter II.</p>
+
+<div class="limits">
+  <h3>Where the model is optimistic</h3>
+  <p>The headline numbers above come from a first-pass model. A hostile review of the same code, run afterwards, found assumptions that move them a long way, and they have not been folded back into the plates.</p>
+  <p><b>Forward-scatter picket.</b> The model assumes near-perfect cancellation of the direct signal, about two seconds of coherent integration, and half of all visible satellites pointing a beam at the receiver. With a finite 35–45 dB cancellation ceiling, 0.15–0.25 s of integration, and 4% beam fill, the 42,000-satellite single-crossing probability falls from 63.8% in the model run to between 4.7% and 0.25%, and to nothing for a cheap low-gain receiver. The reported Wuhan experiment, which used a small drone, detected it at a few hundred metres. Once the same corrections are applied the model's range for that drone falls from tens of kilometres to roughly 150–550 m, which is consistent with the report; the uncorrected model was not. The 34%, 42% and 83% figures in Section I should be read as upper bounds from an idealised receiver, not as predictions.</p>
+  <p><b>Starshield revisit.</b> The 724-satellite figure for one-minute revisit ignores duty cycle and swath width. At 25% duty it becomes about 2,900 satellites, and at full-swath persistence over 150,000, a fleet-cost range of roughly $10 billion to $540 billion.</p>
+  <p><b>Passive bistatic SAR.</b> The required cancellation of the direct signal rises from 0.19 dB to roughly 46–55 dB once pilot-sidelobe structure and clutter are included, and the quoted 54 km truck-detection range collapses to a few kilometres.</p>
+</div>
+
+<h2 id="creative-workarounds" data-toc="05 · Pushing past the brick walls: capillary glint &amp; cross-fixing"><span class="sec-no">Section V</span>Where a clever physicist pushes next: ocean capillary glint and dual-satellite cross-fixes</h2>
+
+<p>Stopping at "submarines are invisible and single-beam passive radar hits a DPI wall" misses how real sensing engineers work around physical barriers. Two creative multi-static workarounds exploit the exact Ku-band constellation already overhead (<code>creative_concepts.py</code>):</p>
+
+<ul>
+  <li><strong>Hunting the ocean surface scar, not the submarine hull (Ku-band capillary Bragg glint):</strong> Optical LIDAR dies at \(20\text{ m}\) depth and magnetic sensors die at \(600\text{ m}\) altitude—so a satellite cannot see a submerged hull directly. What <em>does</em> reach the surface is the hydrodynamic wake and biogenic surfactant slick that damps short gravity-capillary ripples (\(0.5\text{–}5\text{ cm}\)) by \(3\text{–}8\text{ dB}\). Check the Bragg resonance equation for Starlink's \(11.7\text{ GHz}\) downlink (\(\lambda = 2.56\text{ cm}\)) at a \(35^\circ\) grazing angle: \(\lambda_{\text{ocean}} = \lambda / (2\sin 35^\circ) = \mathbf{2.23\text{ cm}}\)—dead-centre inside the surfactant-damping waveband. A passive receiver mounted on a coastal cliff or high-altitude UAV does not have to fight direct-path interference to image a hull; it simply watches the specular sea-surface glint of 15 to 30 overhead Starlink lamps flicker as a wake flattens the \(2.2\text{ cm}\) capillary ripples.</li>
+  <li><strong>Dual-satellite orthogonal forward-scatter cross-fixing:</strong> One overhead Starlink satellite passing behind a stealth aircraft produces only a 1D Fresnel shadow spike (you know something crossed the baseline, not its exact range or heading). Inside the \(53^\circ\) caustic at \(45^\circ\text{N}\), however, 15 to 30 Ku-band beams illuminate the sky simultaneously. Correlating forward-scatter phase signatures across <strong>two satellites separated by \(\ge 30^\circ\) in azimuth</strong> collapses a 1D tripwire into an instantaneous 2D/3D track and velocity vector with zero active radar emissions.</li>
+</ul>
+
+<nav class="orb-series-nav" aria-label="Orbital Atlas chapters">
+  <div class="label">Orbital Atlas · Four-Part Series</div>
+  <ol>
+    <li class="cur"><a href="01-starlink-military.html"><span class="n">Chapter I</span><strong>The Accidental Spy Network</strong></a></li>
+    <li><a href="02-where-space-breaks.html"><span class="n">Chapter II</span><strong>A Million Satellites, One Point of Failure</strong></a></li>
+    <li><a href="03-bullets-of-steel-and-ice.html"><span class="n">Chapter III</span><strong>An Accident or an Act of War?</strong></a></li>
+    <li><a href="04-ice-bullets.html"><span class="n">Chapter IV</span><strong>Bullets of Ice</strong></a></li>
+  </ol>
+</nav>
+<div class="orb-prevnext">
+  <a href="index.html"><small>← Orbital Atlas</small><b>Series introduction &amp; Plate I</b></a>
+  <a class="next" href="02-where-space-breaks.html"><small>Chapter II →</small><b>A Million Satellites, One Point of Failure</b></a>
+</div>
+
+      </article>
+      <div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="in">
+      <div>
+        <b>Rory Millard</b>
+        <span>Four-part orbital physics series on dual-use sensing, debris criticality and kinetic attribution, by Rory Millard.</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../projects.html">Work</a>
+        <a href="../nozzle-optimisation/index.html">GPPS Paper</a>
+        <a href="../orbital/index.html">Orbital</a>
+        <a href="../abyssal/index.html">ABYSSAL</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:j7yma3egrrm9nxaa.16ls4@aleeas.com">Email</a>
+        <a href="https://www.linkedin.com/in/rorymillard1/" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
