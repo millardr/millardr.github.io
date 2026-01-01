@@ -12,6 +12,21 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const fmt = (x, d = 1) => (Math.abs(x) >= 1000 ? x.toLocaleString('en-GB', { maximumFractionDigits: 0 }) : x.toFixed(d));
 
+
+  /* Size an SVG to its real pixel width so a 12 px label is 12 px on a phone as well as on a desktop. */
+  function fit(svg, wide, narrow) {
+    const w = Math.max(260, Math.round(svg.getBoundingClientRect().width || svg.parentNode.clientWidth || 600));
+    const h = Math.round(w * (w < 520 ? narrow : wide));
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    return [w, h];
+  }
+  function onResize(root, draw) {
+    let last = root.clientWidth, t = 0;
+    const go = () => { if (Math.abs(root.clientWidth - last) > 1) { last = root.clientWidth; draw(); } };
+    if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(t); t = setTimeout(go, 80); }).observe(root);
+    else window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(go, 120); });
+  }
+
   function slider(parent, label, min, max, step, value, onInput, show) {
     const wrap = document.createElement('label');
     wrap.className = 'xl-row';
@@ -58,7 +73,7 @@
     function draw() {
       const { pts, rocof } = sim();
       svg.textContent = '';
-      const L = 52, R = 14, T = 14, B = 38, W = 600, H = 300, pw = W - L - R, ph = H - T - B;
+      const [W, H] = fit(svg, 0.5, 0.85), L = 52, R = 14, T = 14, B = 38, pw = W - L - R, ph = H - T - B;
       const lim = 2.0;                                   // plot ±2 Hz
       const X = (t) => L + pw * t / 20, Y = (f) => T + ph * (0.5 - clamp(f, -lim, lim) / (2 * lim));
       for (const f of [-2, -1, 0, 1, 2]) {
@@ -79,6 +94,7 @@
         `<div class="${out ? 'acc' : ''}"><span>Outside ±0.5 Hz after</span><b>${out ? out[0].toFixed(1) + ' s' : 'never'}</b></div>`;
     }
     setDir(-1);
+    onResize(root, draw);
   }
 
   /* ========================================================================= moc */
@@ -129,7 +145,7 @@
       const { P, wall, n } = mocNozzle(st.me, st.n);
       svg.textContent = '';
       const Lx = wall[wall.length - 1][0], Ye = wall[wall.length - 1][1];
-      const W = 640, H = 320, m = 18, sc = Math.min((W - 2 * m) / Lx, (H / 2 - m) / Ye);
+      const [W, H] = fit(svg, 0.5, 0.78), m = 14, sc = Math.min((W - 2 * m) / Lx, (H / 2 - m) / Ye);
       const x0 = m, yc = H / 2, X = (x) => x0 + x * sc, Y = (y) => yc - y * sc;
       // interior: the exit-Mach colour everywhere, with the expansion fan's cells drawn over it
       const inner = wall.map((p) => [p[0], p[1]]).concat(wall.slice().reverse().map((p) => [p[0], -p[1]]));
@@ -178,6 +194,7 @@
         `<div class="${st.bl > 0 ? 'acc' : ''}"><span>Mach error from ${st.bl.toFixed(2)}° of wall misfit</span><b>${(dM * 1000).toFixed(1)} ×10⁻³</b></div>`;
     }
     draw();
+    onResize(root, draw);
   }
 
   /* ===================================================================== poisson */
@@ -235,7 +252,7 @@
       // outline of the object
       ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.arc(150, 150, 150 / RMAX, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
       svg.textContent = '';
-      const L = 40, T = 14, B = 34, W = 320, H = 300, pw = W - L - 10, ph = H - T - B, ymax = Math.max(1.6, Math.min(5, Math.max(...prof)));
+      const [W, H] = fit(svg, 0.94, 0.8), L = 40, T = 14, B = 34, pw = W - L - 10, ph = H - T - B, ymax = Math.max(1.6, Math.min(5, Math.max(...prof)));
       const X = (R) => L + pw * R / RMAX, Y = (v) => T + ph * (1 - Math.min(v, ymax) / ymax);
       for (const v of [0, 1, 2, 3, 4]) if (v <= ymax) { svg.append(el('line', { x1: L, x2: L + pw, y1: Y(v), y2: Y(v), class: v === 1 ? 'ax' : 'gr' })); svg.append(el('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', class: 'mu' }, v)); }
       svg.append(el('line', { x1: X(1), x2: X(1), y1: T, y2: T + ph, class: 'gr dash' }));
@@ -247,6 +264,7 @@
         `<div><span>${st.hole ? 'A hole can be anywhere from dark to four times brighter' : 'Behind a perfect disk the centre is exactly as bright as if it were not there'}</span><b>${st.hole ? '0 – 4×' : '1.00×'}</b></div>`;
     }
     setMode(false);
+    onResize(root, draw);
   }
 
   /* ===================================================================== breath */
@@ -265,7 +283,7 @@
         bs.forEach(([h, b]) => b.setAttribute('aria-pressed', h === st.h));
         const d = data.shells[st.h], ph = d.phases, nc = d.n_crit, mult = d.mult;
         svg.textContent = '';
-        const L = 58, R = 14, T = 16, B = 40, W = 640, H = 330, pw = W - L - R, ph_ = H - T - B;
+        const [W, H] = fit(svg, 0.52, 0.9), L = 52, R = 10, T = 16, B = 44, pw = W - L - R, ph_ = H - T - B;
         const lo = Math.log10(1000), hi = Math.log10(120000);
         const X = (t) => L + pw * t / 11, Y = (n) => T + ph_ * (1 - (Math.log10(clamp(n, 1000, 120000)) - lo) / (hi - lo));
         for (const n of [1000, 3000, 10000, 30000, 100000]) { svg.append(el('line', { x1: L, x2: L + pw, y1: Y(n), y2: Y(n), class: 'gr' })); svg.append(el('text', { x: L - 8, y: Y(n) + 4, 'text-anchor': 'end', class: 'mu' }, fmt(n, 0))); }
@@ -291,6 +309,7 @@
           `<div><span>Heavy-chunk residence</span><b>${Math.min(...d.residence_yr).toFixed(1)} – ${Math.max(...d.residence_yr).toFixed(1)} yr</b></div>`;
       }
       draw();
+      onResize(root, draw);
     }).catch(() => { root.innerHTML = '<p class="xl-load">The model output could not be loaded.</p>'; });
   }
 

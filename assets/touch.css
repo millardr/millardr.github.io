@@ -1,0 +1,35 @@
+/* Phones and touch screens. Loaded after the page's own sheets on every page except the two
+   Orbital chapters that are deliberately left as they were. Larger hit areas, sliders a thumb can
+   actually grab, and nothing that needs a hover. */
+@media (pointer: coarse), (max-width: 640px) {
+  /* header controls keep their look; the tappable area grows past it */
+  .theme-btn, .menu-btn, .map-btn { position: relative; }
+  .theme-btn::after, .menu-btn::after, .map-btn::after { content: ""; position: absolute; inset: -10px -4px; }
+
+  /* sliders: a 36 px band and a 28 px thumb instead of the 16 px native control */
+  input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; height: 36px; margin: 0; cursor: pointer; touch-action: pan-y; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--line-strong, rgba(128, 128, 128, 0.4)); }
+  input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line-strong, rgba(128, 128, 128, 0.4)); }
+  input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12px; border-radius: 50%; background: var(--accent, #b43a24); border: 3px solid var(--bg-raised, var(--bg, #fff)); box-shadow: 0 0 0 1px var(--accent, #b43a24), 0 2px 6px rgba(0, 0, 0, 0.3); }
+  input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent, #b43a24); border: 3px solid var(--bg-raised, var(--bg, #fff)); box-shadow: 0 0 0 1px var(--accent, #b43a24), 0 2px 6px rgba(0, 0, 0, 0.3); }
+  input[type="range"]:focus-visible { outline: 2px solid var(--accent, #b43a24); outline-offset: 2px; border-radius: 6px; }
+
+  /* buttons, segmented controls, tabs and chips */
+  .xlab .xl-seg button, .lab .btns button, .lab button, .mdo-ladder-tabs button, .mdo-controls button, .mdo-views button,
+  .rmap-pill, .hm-miss button, .seg button, [role="tab"] { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+  .rmap-search { min-height: 44px; font-size: 16px; }          /* 16 px stops iOS zooming the page on focus */
+  .lab label.ctl, .xlab .xl-row { padding-block: 2px; }
+  input[type="checkbox"] { width: 22px; height: 22px; }
+}
+
+/* wide hand-drawn diagrams: keep their text legible and let them scroll sideways, with a cue */
+@media (max-width: 640px) {
+  .mdo-svg-fig, .diagram.scrolls { overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; }
+  .mdo-svg-fig svg { min-width: 760px; }
+  .diagram.scrolls svg { min-width: 640px; }
+  .mdo-svg-fig::before, .diagram.scrolls::before { content: "swipe sideways →"; display: block; position: sticky; left: 0; font: 11px/1.4 var(--sans, sans-serif); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+}
+
+/* figures with a separate layout for narrow screens */
+.fig-narrow { display: none; }
+@media (max-width: 640px) { .fig-wide { display: none; } .fig-narrow { display: block; } }

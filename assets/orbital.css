@@ -583,3 +583,15 @@ html.orbital .foot b { font-family: var(--serif); font-weight: 500; }
 html.orbital .limits { margin: 2.2em 0; padding: 20px 24px 6px; border: 1px solid var(--line-strong); border-left: 3px solid var(--accent); background: var(--bg-raised); max-width: var(--measure); }
 html.orbital .limits h3 { font-family: var(--sans); font-size: 11.5px; letter-spacing: 0.13em; text-transform: uppercase; margin: 0 0 12px; color: var(--accent); }
 html.orbital .limits p { font-size: 17px; line-height: 1.55; }
+
+/* phone gate (opt-in per figure with data-gate; Chapters III and IV do not use it) */
+html.orbital .atlas-sim .sim-stage { position: relative; }
+html.orbital .atlas-sim[data-gate].gated iframe { pointer-events: none; visibility: hidden; }
+html.orbital .sim-poster { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 22px; text-align: center;
+  background: radial-gradient(circle at 50% 36%, rgba(60, 120, 190, 0.35), rgba(8, 12, 21, 0) 46%), radial-gradient(circle at 50% 36%, #0e2540 0 24%, #04070d 25%); }
+html.orbital .sim-poster .k { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); max-width: 30ch; }
+html.orbital .sim-poster button, html.orbital .sim-done { font-family: var(--sans); font-size: 15px; font-weight: 600; min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 1px solid var(--accent); background: var(--accent); color: #0a0f1a; cursor: pointer; }
+html.orbital .sim-poster small { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: #9fb0c8; max-width: 32ch; }
+html.orbital .sim-done { display: block; width: calc(100% - 36px); margin: 12px 18px; background: transparent; color: var(--ink); border-color: var(--line-strong); }
+html.orbital .sim-done[hidden], html.orbital .sim-poster[hidden] { display: none; }
+@media (max-width: 760px) { html.orbital .atlas-sim[data-gate] iframe, html.orbital .atlas-sim.grand[data-gate] iframe { height: min(78svh, 620px); } html.orbital .sim-stage { min-height: min(78svh, 620px); } }

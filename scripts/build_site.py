@@ -393,6 +393,8 @@ def head(title: str, desc: str, image: str, depth: str, maths: bool = True, them
     elif theme.startswith("orbital-"):
         css += f'\n  <link rel="stylesheet" href="{depth}assets/orbital.css">'
     css += f'\n  <link rel="stylesheet" href="{depth}assets/research-map.css">'
+    if theme != "orbital-ice":  # Orbital Ch. III and IV keep their original presentation
+        css += f'\n  <link rel="stylesheet" href="{depth}assets/touch.css">'
     extra_js = f'\n  <script defer src="{depth}assets/research-map.js"></script>'
     if theme == "mdo":
         extra_js += f'\n  <script defer src="{depth}assets/mdo.js"></script>'

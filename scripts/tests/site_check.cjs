@@ -329,6 +329,44 @@ async function seo(browser) {
   await p.close();
 }
 
+// A phone: the new explanatory labs, the front-page widget, the simulation gates and the tap targets
+async function phone(browser) {
+  console.log('Phone: labs legible and draggable, simulations gated, tap targets');
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  const p = await ctx.newPage();
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  const smallest = () => p.evaluate(() => Math.min(...[...document.querySelectorAll('.xlab svg, .hm-miss-chart')].flatMap((s) => { const vb = s.viewBox.baseVal; const k = s.getBoundingClientRect().width / vb.width; return [...s.querySelectorAll('text')].map((t) => parseFloat(getComputedStyle(t).fontSize) * k); })));
+  for (const pg of ['notes/the-inertia-deficit.html', 'nozzle-optimisation/index.html', 'orbital/01-starlink-military.html', 'orbital/02-where-space-breaks.html', 'index.html']) {
+    await p.goto(`${BASE}/${pg}`); await p.waitForTimeout(500);
+    const m = await smallest();
+    ok(m >= 10.5, `${pg}: smallest chart label is ${m.toFixed(1)} px on a phone`);
+    const sl = await p.evaluate(() => [...document.querySelectorAll('.xlab input[type=range], .hm-miss input[type=range]')].map((i) => i.getBoundingClientRect().height));
+    ok(sl.every((h) => h >= 32), `${pg}: sliders are at least 32 px tall (${sl.map(Math.round).join(', ') || 'none'})`);
+  }
+  // a thumb on a slider changes the readout
+  await p.goto(`${BASE}/notes/the-inertia-deficit.html`);
+  const before = await p.evaluate(() => document.querySelector('.xlab .xl-read').textContent);
+  await p.evaluate(() => { const i = document.querySelector('.xlab input[type=range]'); i.value = 20; i.dispatchEvent(new Event('input', { bubbles: true })); });
+  ok(before !== await p.evaluate(() => document.querySelector('.xlab .xl-read').textContent), 'inertia lab: moving a slider changes the readout');
+  // the two Orbital simulations wait for a tap, then give the page back
+  for (const pg of ['orbital/01-starlink-military.html', 'orbital/02-where-space-breaks.html']) {
+    await p.goto(`${BASE}/${pg}`); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => !document.querySelector('.atlas-sim iframe').getAttribute('src') && !!document.querySelector('.sim-start')), `${pg}: simulation does not load until tapped`);
+    await p.locator('.sim-start').scrollIntoViewIfNeeded(); await p.locator('.sim-start').tap();
+    await p.waitForTimeout(300);
+    ok(await p.evaluate(() => /embed=1/.test(document.querySelector('.atlas-sim iframe').getAttribute('src')) && !document.querySelector('.sim-done').hidden), `${pg}: a tap starts it and offers "Done"`);
+    await p.evaluate(() => document.querySelector('.sim-done').click()); await p.waitForTimeout(300);   // a DOM click: headless Chromium draws a million points in software and can starve touch dispatch
+    ok(await p.evaluate(() => getComputedStyle(document.querySelector('.atlas-sim iframe')).pointerEvents === 'none'), `${pg}: "Done" stops the frame capturing swipes`);
+  }
+  // header controls and research map pills are finger-sized
+  await p.goto(`${BASE}/index.html`); await p.waitForTimeout(500);
+  const hit = await p.evaluate(() => [...document.querySelectorAll('.theme-btn, .menu-btn, .map-btn, .rmap-pill')].map((b) => { const r = b.getBoundingClientRect(); const a = getComputedStyle(b, '::after'); const pad = a.content !== 'none' ? 10 : 0; return Math.min(r.height + 2 * pad, 99); }));
+  ok(hit.every((h) => h >= 40), `header and map controls have a tappable height of at least 40 px (min ${Math.round(Math.min(...hit))})`);
+  ok(errs.length === 0, `no script errors on the phone pages ${errs.join('; ').slice(0, 120)}`);
+  await ctx.close();
+}
+
 (async () => {
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1'], { cwd: ROOT, stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 800));
@@ -339,6 +377,7 @@ async function seo(browser) {
     await storyMaths(browser);
     await gridMaths(browser);
     await touchAndChrome(browser);
+    await phone(browser);
     await slidersAndExtremes(browser);
     await layout(browser);
   } finally {

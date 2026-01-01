@@ -199,27 +199,32 @@ def nozzle() -> str:
 
 
 # ------------------------------------------------------------------ 6. Low Earth orbit, to scale
-def shell_limb() -> str:
+def shell_limb(mobile: bool = False) -> str:
     """The limb of the Earth at true scale (R = 6,371 km), with the orbits people talk about as rings."""
     import math, random
-    W, H = 900, 520
+    W, H = (420, 500) if mobile else (900, 520)
     R = 6371.0
     Rpx = 1500.0                       # pixels for one Earth radius
     k = Rpx / R                        # px per km
-    cx, cy0 = W / 2, 340 + Rpx          # Earth's centre; surface at y = 340 directly above it
+    cx, cy0 = W / 2, (330 if mobile else 340) + Rpx   # Earth's centre; surface at y = 340 directly above it
     o = []
     # sky gradient lines: faint altitude rings
     rings = [(100, "Kármán line, 100 km", "left"), (420, "ISS, about 420 km", "left"),
              (550, "Starlink shell, 540–570 km", "right"), (1200, "1,200 km", "left")]
     # earth
-    o.append(f'<defs><radialGradient id="eg" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#16315a"/><stop offset="1" stop-color="#070d1a"/></radialGradient></defs>')
-    o.append(f'<circle cx="{f(cx)}" cy="{f(cy0)}" r="{f(Rpx)}" fill="url(#eg)"/>')
+    o.append(f'<defs><radialGradient id="eg{"m" if mobile else ""}" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#16315a"/><stop offset="1" stop-color="#070d1a"/></radialGradient></defs>')
+    o.append(f'<circle cx="{f(cx)}" cy="{f(cy0)}" r="{f(Rpx)}" fill="url(#eg{"m" if mobile else ""})"/>')
     o.append(f'<circle cx="{f(cx)}" cy="{f(cy0)}" r="{f(Rpx + 100 * k)}" fill="none" stroke="#5d8fd0" stroke-opacity=".55" stroke-width="{f(100 * k)}"/>')
     random.seed(11)
     for h, label, side in rings:
         r = Rpx + h * k
         o.append(f'<circle cx="{f(cx)}" cy="{f(cy0)}" r="{f(r)}" fill="none" class="fs-acc" stroke-opacity="{0.9 if h == 550 else 0.45}" stroke-width="{1.6 if h == 550 else 0.9}" {"" if h == 550 else "stroke-dasharray=\"3 5\""}/>')
         y = cy0 - r
+        if mobile:
+            lx = 14
+            yy = cy0 - math.sqrt(r * r - (cx - lx) ** 2)
+            o.append(text(lx, yy - (15 if h == 550 else 7), label, "fg-acc" if h == 550 else "fg-mute", "start", 15 if h == 550 else 13.5, 600 if h == 550 else None))
+            continue
         if side == "right":
             o.append(text(cx + 24, y - 6, label, "fg-acc" if h == 550 else "fg-mute", "start", 15 if h == 550 else 13.5, 600 if h == 550 else None))
         else:
@@ -227,26 +232,27 @@ def shell_limb() -> str:
     # the Starlink band, 540 to 570 km, as a thicker band with scattered points
     r0, r1 = Rpx + 540 * k, Rpx + 570 * k
     o.append(f'<circle cx="{f(cx)}" cy="{f(cy0)}" r="{f((r0 + r1) / 2)}" fill="none" class="fs-acc" stroke-opacity=".28" stroke-width="{f(r1 - r0)}"/>')
-    for _ in range(190):
-        a = random.uniform(-0.62, 0.62)
+    for _ in range(90 if mobile else 190):
+        a = random.uniform(-0.15, 0.15) if mobile else random.uniform(-0.62, 0.62)
         rr = random.uniform(r0, r1)
         o.append(f'<circle cx="{f(cx + rr * math.sin(a))}" cy="{f(cy0 - rr * math.cos(a))}" r="1.5" class="fg-acc"/>')
     # a scale bar
     o.append(f'<line x1="40" x2="{f(40 + 1000 * k)}" y1="{H - 34}" y2="{H - 34}" class="fs-ink thin"/>')
     o.append(f'<line x1="40" x2="40" y1="{H - 40}" y2="{H - 28}" class="fs-ink thin"/><line x1="{f(40 + 1000 * k)}" x2="{f(40 + 1000 * k)}" y1="{H - 40}" y2="{H - 28}" class="fs-ink thin"/>')
-    o.append(text(40, H - 46, "1,000 km, drawn to the same scale as the Earth", "fg-mute", "start", 13))
-    o.append(text(W - 24, H - 12, "Points are illustrative; they are not tracked objects", "fg-mute", "end", 12.5))
-    return svg(W, H, "".join(o), "Low Earth orbit drawn to scale",
+    o.append(text(40, H - 46, "1,000 km, drawn to the same scale as the Earth" if not mobile else "1,000 km, same scale as the Earth", "fg-mute", "start", 13))
+    o.append(text(W - 24 if not mobile else 40, H - 12, "Points are illustrative; they are not tracked objects", "fg-mute", "end" if not mobile else "start", 12.5 if not mobile else 12))
+    return svg(W, H, "".join(o), "Low Earth orbit drawn to scale" + (" (narrow layout)" if mobile else ""),
                "The limb of the Earth drawn at true scale, with rings at 100, 420, 550 and 1,200 kilometres. The Starlink shell at 540 to 570 kilometres "
-               "sits about 8.6 per cent of an Earth radius above the surface: a thin skin, not a volume.")
+               "sits about 8.6 per cent of an Earth radius above the surface, and is only 30 kilometres deep: a thin skin, not a volume.")
 
 
 
 # ------------------------------------------------------------------ 7. Propulsion map (MDO monograph)
-def isp_map() -> str:
+def isp_map(mobile: bool = False) -> str:
     import math
-    W, H = 760, 430
-    L, R, T, B = 66, 16, 40, 58
+    W, H = (420, 470) if mobile else (760, 430)
+    L, R, T, B = (56, 12, 40, 58) if mobile else (66, 16, 40, 58)
+    fs = 13.5 if mobile else 14
     pw, ph = W - L - R, H - T - B
     lo, hi = math.log10(150), math.log10(4000)
     X = lambda m: L + pw * (m - 0.5) / 5.5
@@ -255,11 +261,11 @@ def isp_map() -> str:
     o = []
     for v in (200, 500, 1000, 2000, 4000):
         o.append(f'<line x1="{L}" x2="{L + pw}" y1="{f(Y(v))}" y2="{f(Y(v))}" stroke="{line}"/>')
-        o.append(f'<text x="{L - 8}" y="{f(Y(v) + 5)}" text-anchor="end" fill="{mute}" font-size="14">{v:,}</text>')
+        o.append(f'<text x="{L - 8}" y="{f(Y(v) + 5)}" text-anchor="end" fill="{mute}" font-size="{fs}">{v:,}</text>')
     for m in range(1, 6):
         o.append(f'<line x1="{f(X(m))}" x2="{f(X(m))}" y1="{T}" y2="{T + ph}" stroke="{line}"/>')
-        o.append(f'<text x="{f(X(m))}" y="{T + ph + 22}" text-anchor="middle" fill="{mute}" font-size="14">{m}</text>')
-    o.append(f'<text x="{L + pw / 2}" y="{H - 10}" text-anchor="middle" fill="{mute}" font-size="14">cruise Mach number</text>')
+        o.append(f'<text x="{f(X(m))}" y="{T + ph + 22}" text-anchor="middle" fill="{mute}" font-size="{fs}">{m}</text>')
+    o.append(f'<text x="{L + pw / 2}" y="{H - 10}" text-anchor="middle" fill="{mute}" font-size="{fs}">cruise Mach number</text>')
     o.append(f'<text x="4" y="22" fill="{ink}" font-size="14.5" font-weight="500">effective I<tspan font-size="10" dy="3">sp</tspan><tspan dy="-3"> (s), log scale</tspan></text>')
     # (name, mach lo, mach hi, isp lo, isp hi, open_right, lbl_dx, lbl_dy, anchor, warn)
     rows = [
@@ -288,11 +294,20 @@ def isp_map() -> str:
         if op:
             o.append(f'<path d="M{f(x1)} {f(Y(i0))} l9 0 m-5 -5 l5 5 l-5 5" fill="none" stroke="{col}" stroke-width="1.6"/>')
         tx = mid_x if mid_x is not None else (x0 if an == "start" else x1) + dx
-        o.append(f'<text x="{f(tx)}" y="{f(ty + dy)}" text-anchor="{an}" fill="{col}" font-size="14" font-weight="500">{name}</text>')
-    return svg(W, H, "".join(o), "Effective specific impulse against cruise Mach number for six architectures",
+        lx, ly, lan, lines = tx, ty + dy, an, [name]
+        if mobile:
+            if name.startswith("Micro"): lx, ly, lan = x1 + 10, Y(i0) + 5, "start"
+            elif name.startswith("Solid rocket"): lx, ly, lan = x0, Y(i1) - 9, "start"
+            elif name.startswith("Solid-fuel"): lx, ly, lan = x0, Y(i0) + 20, "start"
+            elif name.startswith("Liquid"): lx, ly, lan = x0, Y(i1) - 9, "start"
+            elif name.startswith("Rotating"): lx, ly, lan, lines = x1 + 8, (Y(i1) + Y(i0)) / 2 - 2, "start", ["Rotating-detonation", "engine*"]
+            elif name.startswith("Scramjet"): lx, ly, lan = x1, Y(i0) - 12, "end"
+        for li, ln in enumerate(lines):
+            o.append(f'<text x="{f(lx)}" y="{f(ly + li * 16)}" text-anchor="{lan}" fill="{col}" font-size="{fs}" font-weight="500">{ln}</text>')
+    return svg(W, H, "".join(o), "Effective specific impulse against cruise Mach number for six architectures" + (" (narrow layout)" if mobile else ""),
                "Ranges from the monograph's own architecture table for a 150 millimetre diameter envelope: solid rocket 234 to 242 seconds at Mach 1.4 to 2.1; solid-fuel ducted ramjet 560 to 820 at Mach 2.0 to 2.8; liquid-fuel ramjet 850 to 1,050 at Mach 1.9 to 2.6; micro-turbojet about 2,800 at Mach 0.75 to 0.85; rotating detonation engine 700 to 950 at Mach 2 to 3, starred; scramjet about 1,100 at Mach 4.5 and above, starred.")
 
-FIGS = {"fig-fifth-miss": fifth_miss, "fig-skew": skew, "fig-build-race": build_race, "fig-clocks": clocks, "fig-nozzle": nozzle, "fig-shell-limb": shell_limb, "fig-isp-map": isp_map}
+FIGS = {"fig-fifth-miss": fifth_miss, "fig-skew": skew, "fig-build-race": build_race, "fig-clocks": clocks, "fig-nozzle": nozzle, "fig-shell-limb": shell_limb, "fig-isp-map": isp_map, "fig-shell-limb-m": lambda: shell_limb(True), "fig-isp-map-m": lambda: isp_map(True)}
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)

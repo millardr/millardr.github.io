@@ -95,12 +95,12 @@
 
 <p>The real wall is moving <strong>~104 terabits per day</strong> of raw I/Q data off each satellite. A conventional 3.2 Tb/day X-band ground downlink throttles imaging duty below 2% and tethers every pass to a vulnerable in-theatre ground dish. Pairing <strong>20× onboard FPGA SAR focusing</strong> (~5.2 Tb/day per bus) with SpaceX's existing <strong>100 Gbps optical inter-satellite laser links</strong> breaks that wall completely: focused frames hop across the laser mesh straight out of theatre, needing only three continuous 20 Gbps gateways for a 724-satellite fleet. Scaling from 100 to 3,000 buses collapses revisit intervals over a contested maritime corridor from over an hour to roughly thirty seconds.</p>
 
-<figure class="atlas-sim">
+<figure class="atlas-sim" data-gate>
   <div class="atlas-sim-head">
     <span class="t">Interactive Plate I · Revisit Geometry, Optical Relays &amp; Forward-Scatter Cones</span>
     <a class="fs-link" href="sims/03-killweb.html" target="_blank" rel="noopener">Open full-screen ↗</a>
   </div>
-  <iframe src="sims/03-killweb.html?embed=1" title="Interactive Orbital Revisit and Forward-Scatter Geometry Simulation" loading="lazy"></iframe>
+  <iframe data-src="sims/03-killweb.html?embed=1" title="Interactive Orbital Revisit and Forward-Scatter Geometry Simulation" loading="lazy"></iframe>
   <figcaption class="atlas-sim-key">
     <strong>Reading this plate:</strong> Cyan diamonds mark dedicated X-SAR spacecraft; sky-blue dots mark Ku-band communications nodes. Adjust <strong>Fleet Scale (100 → 3,000)</strong> to watch target revisit timers collapse as 18.5 km swaths pass overhead and relay frames out of theatre across green 100 Gbps optical links. Switch to <strong>Black Sea / Baltic</strong> and <strong>Stealth Fence</strong> to watch a low-observable track cross the 30 km amber forward-scatter cones of a coastal passive receiver line.
   </figcaption>

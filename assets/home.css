@@ -42,7 +42,7 @@
 .hm-miss-chart { width: 100%; height: auto; display: block; }
 .hm-miss-chart text { font-family: var(--sans); font-variant-numeric: tabular-nums; }
 .hm-miss-chart .g { stroke: var(--line); }
-.hm-miss-chart .m { fill: var(--muted); font-size: 11.5px; }
+.hm-miss-chart .m { fill: var(--muted); font-size: 12px; }
 .hm-miss-chart .line { fill: none; stroke-width: 2.4; stroke-linejoin: round; }
 .hm-miss-chart polyline.ink, .hm-miss-chart line.ink { stroke: var(--ink); }
 .hm-miss-chart polyline.a, .hm-miss-chart line.a { stroke: var(--accent); }

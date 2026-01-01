@@ -34,7 +34,7 @@
       <div class="hm-miss" data-miss>
         <noscript>{{INCLUDE:_svg/fig-fifth-miss.svg}}</noscript>
       </div>
-      <p class="hm-miss-note">A toy model with even prior odds, not a sensor specification. With the defaults (80% detection, 20% chance of persistent blindness) five misses leave 0.6% under one account and 16.7% under the other.</p>
+      <p class="hm-miss-note">A toy model with even prior odds, not a sensor specification. With the defaults (80% detection, 20% chance of persistent blindness) five misses leave 0.6% under one account and 16.7% under the other. The 80% is the chance of a detection <em>when the sensor works</em>; with a 20% chance of blindness, one pass finds a present object 64% of the time.</p>
     </div>
   </div></section>
 
@@ -42,13 +42,13 @@
   <section class="hm-orbit" aria-labelledby="orbit-h">
     <div class="grid">
       <figure>
-        {{INCLUDE:_svg/fig-shell-limb.svg}}
-        <p class="cred" style="padding-left:28px">Drawn from R = 6,371 km. Orbital Atlas, Chapter II.</p>
+        <span class="fig-wide">{{INCLUDE:_svg/fig-shell-limb.svg}}</span><span class="fig-narrow">{{INCLUDE:_svg/fig-shell-limb-m.svg}}</span>
+        <p class="cred" style="padding-left:28px">Drawn from R = 6,371 km. The Starlink shell (540–570 km up, about 8.6% of an Earth radius above the surface and 30 km deep) is drawn for scale; the Starmind filing covers several altitudes, not only this one. Orbital Atlas, Chapter II.</p>
       </figure>
       <div class="txt">
         <span class="hm-k">Orbital Atlas · four chapters</span>
         <div class="num">1,000,000</div>
-        <h2 id="orbit-h">satellites authorised on 25 November 2026, for a shell 8.6% of an Earth radius thick.</h2>
+        <h2 id="orbit-h">satellites conditionally authorised on 25 November 2026. Low Earth orbit, drawn to scale, is a thin skin.</h2>
         <p>Authorised is not launched: the filing covers up to a million computing satellites over fourteen years. But everything that flies there shares one thin skin of thermosphere and one pool of debris, and the solar cycle quietly changes how fast that pool clears.</p>
         <ol>
           <li><a href="orbital/01-starlink-military.html"><i>I</i><span>The Accidental Spy Network</span></a></li>

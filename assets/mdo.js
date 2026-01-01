@@ -629,11 +629,11 @@
       });
     };
 
-    canvas.addEventListener('pointermove', (e) => {
+    const inspect = (e) => {
       if (!screenPts.length) return;
       const r = canvas.getBoundingClientRect();
       const mx = e.clientX - r.left, my = e.clientY - r.top;
-      let best = null, bestD = 18 * 18;
+      let best = null, bestD = (window.matchMedia('(pointer: coarse)').matches ? 30 : 18) ** 2;
       for (const sp of screenPts) {
         const d2 = (sp.x - mx) ** 2 + (sp.y - my) ** 2;
         if (d2 < bestD) { bestD = d2; best = sp; }
@@ -642,10 +642,12 @@
       if (readEl) {
         readEl.textContent = best
           ? `${best.meta.short} · Ø${best.p.d} mm · Range ${best.p.r} km · Mean speed ${best.p.v} m/s · Peak M ${best.p.m} · Rel. cost ${best.p.c.toFixed(2)}× · 8-rd pod ${best.p.pod} kg`
-          : 'Hover any point on the 150-sample LHS sweep to inspect diameter, range, mean speed, peak Mach, and relative unit cost.';
+          : (window.matchMedia('(pointer: coarse)').matches ? 'Tap' : 'Hover') + ' any point on the 150-sample LHS sweep to inspect diameter, range, mean speed, peak Mach, and relative unit cost.';
       }
       renderPareto();
-    });
+    };
+    canvas.addEventListener('pointermove', inspect);
+    canvas.addEventListener('pointerdown', inspect);    // a tap selects the nearest point on a touch screen
 
     viewBtns.forEach((b) => {
       b.addEventListener('click', () => {
