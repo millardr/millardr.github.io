@@ -440,11 +440,11 @@ NAV = {
             ("pareto", "propulsion-mdo/index.html#pareto-mdo", "Pareto MDO"),
             ("labs", "propulsion-mdo/index.html#lab-propulsion", "Interactive lab")],
     "orbital": [("overview", "orbital/index.html", "Overview"),
-                ("part1", "orbital/01-starlink-military.html", "01 · Spy Network"),
-                ("part2", "orbital/02-where-space-breaks.html", "02 · 1M Satellites"),
-                ("part3", "orbital/03-bullets-of-steel-and-ice.html", "03 · Act of War?"),
-                ("part4", "orbital/04-ice-bullets.html", "04 · Ice Bullets"),
-                ("part5", "orbital/05-the-magnetic-bottle.html", "05 · Magnetic Bottle")],
+                ("part1", "orbital/01-starlink-military.html", "I · Spy Net"),
+                ("part2", "orbital/02-where-space-breaks.html", "II · 1M Sats"),
+                ("part3", "orbital/03-bullets-of-steel-and-ice.html", "III · ASAT"),
+                ("part4", "orbital/04-ice-bullets.html", "IV · Ice"),
+                ("part5", "orbital/05-the-magnetic-bottle.html", "V · Bottle")],
 }
 
 
@@ -505,7 +505,7 @@ def foot(depth: str, theme: str = "abyssal") -> str:
     elif theme == "mdo":
         tag = "Multi-fidelity propulsion, flight mechanics, and Pareto MDO study by Rory Millard."
     elif theme.startswith("orbital-"):
-        tag = "Four-part orbital physics series on dual-use sensing, debris criticality and kinetic attribution, by Rory Millard."
+        tag = "Five-part orbital physics series on dual-use sensing, debris criticality, kinetic attribution and vacuum nuclear physics, by Rory Millard."
     else:
         tag = "MEng Engineering Science, University of Oxford · AI, robotics, aerospace, quantum sensing."
     return f"""

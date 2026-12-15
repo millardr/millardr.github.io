@@ -36,7 +36,7 @@
       title: 'Orbital Atlas: Crowded Skies',
       short: 'Orbital Atlas',
       href: 'orbital/index.html',
-      meta: '4-Part Series + 3 Live Sims · Dec 2026',
+      meta: '5-Part Series + 3 Live Sims · Dec 2026',
       desc: 'Celestial atlas investigating dual-use LEO constellations, solar-cycle Kessler criticality flips, correlated risk in 1M-satellite compute filings, kinetic attrition, and non-Keplerian ice bullets.',
       tags: ['correlated-risk', 'weak-signals', 'orbital', 'starlink', 'kessler'],
     },
@@ -75,6 +75,15 @@
       meta: 'Orbital Ch. IV · Non-Keplerian Thought Experiment',
       desc: 'Can a metal-free, electronics-free ice bullet bend its own orbital plane and vanish? Testing 9 wild mechanisms: 2.9 μs ionospheric Lorentz discharge, reverse Magnus, TIR prisms (49.8°), two-stage CO₂/H₂O boosters, and J₂ gravity-bent planes.',
       tags: ['weak-signals', 'orbital', 'ice', 'bullets', 'asat', 'j2', 'co2'],
+    },
+    {
+      id: 'orb-05', domain: 'orbital', kind: 'essay', x: 0.56, y: 0.34, r: 8.5,
+      title: 'Ch. V · The Magnetic Bottle',
+      short: 'Ch. V: Magnetic Bottle',
+      href: 'orbital/05-the-magnetic-bottle.html',
+      meta: 'Orbital Ch. V · Vacuum Nuclear Physics & Deterrence',
+      desc: 'Seven numerical simulations and Cold War archival physics (Explorer 1, Argus, Starfish Prime, Telstar 1) testing vacuum X-rays, dipole radiation belts, Cosmos 2553 at 2,000 km, Kessler ODE coupling, and VLF remediation.',
+      tags: ['correlated-risk', 'orbital', 'nuclear', 'starfish', 'radiation', 'vlf', 'deterrence'],
     },
     {
       id: 'sim-globe', domain: 'orbital', kind: 'sim', x: 0.51, y: 0.16, r: 6.8,
@@ -207,6 +216,10 @@
     ['note-inertia', 'orb-02', 'correlated-risk'],
     ['orb-02', 'sim-globe', 'correlated-risk'],
     ['orb-02', 'orb-hub', 'correlated-risk'],
+    ['orb-05', 'orb-hub', 'correlated-risk'],
+    ['orb-05', 'orb-02', 'correlated-risk'],
+    ['orb-05', 'orb-03', 'correlated-risk'],
+    ['orb-05', 'note-inertia', 'correlated-risk'],
     ['orb-03', 'sim-asat', 'correlated-risk'],
     ['orb-03', 'orb-04', 'weak-signals'],
     ['orb-04', 'methodology', 'weak-signals'],
@@ -290,6 +303,7 @@
           </div>
           <div class="rmap-qcol">
             <b style="color:#7cc6fe">Orbital Atlas</b>
+            <a href="${relHref('orbital/05-the-magnetic-bottle.html')}">V · The Magnetic Bottle</a>
             <a href="${relHref('orbital/04-ice-bullets.html')}">IV · Bullets of Ice</a>
             <a href="${relHref('orbital/01-starlink-military.html')}">I · Accidental Spy Network</a>
             <a href="${relHref('orbital/02-where-space-breaks.html')}">II · 1M Satellites &amp; Kessler</a>
