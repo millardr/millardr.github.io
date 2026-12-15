@@ -3,7 +3,7 @@
   <desc>Plotted 365-day cumulative ionizing dose curves from 180-point inclined-orbit L-shell integration for US, Chinese, and Russian constellations.</desc>
   <rect width="960" height="460" fill="#0a0f1a"/>
   <rect x="12" y="12" width="936" height="436" fill="none" stroke="#c9a55c" stroke-opacity="0.2" stroke-width="1"/>
-  <text x="44" y="44" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5">SIMULATION 3 · 180-POINT INCLINED-ORBIT L-SHELL INTEGRATION</text>
+  <text x="44" y="44" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5">SIMULATION 4B · 180-POINT INCLINED-ORBIT L-SHELL INTEGRATION</text>
   <text x="44" y="72" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21.5">One detonation at 550 km couples across every low-Earth constellation</text>
   <line x1="92" y1="382.0" x2="680" y2="382.0" stroke="#9eb0c9" stroke-opacity="0.14" stroke-width="0.9"/>
   <text x="82" y="385.5" text-anchor="end" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1</text>

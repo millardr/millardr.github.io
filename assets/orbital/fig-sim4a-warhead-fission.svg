@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 455" role="img" aria-label="Simulation 4a: Trapped Beta Electrons per Kilogram vs Fission Fraction">
+  <title>Simulation 4a: Trapped Beta Electrons per Kilogram vs Fission Fraction</title>
+  <desc>Plotted trapped beta-electron yield per kilogram of warhead mass across fission fractions from 10% to 100%, showing why compact high-fission warheads beat clean megaton fusion designs.</desc>
+  <rect width="960" height="455" fill="#0a0f1a"/>
+  <rect x="12" y="12" width="936" height="431" fill="none" stroke="#c9a55c" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="44" y="44" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5">SIMULATION 4A · FISSION-BETA INJECTION PER KILOGRAM OF LAUNCH MASS</text>
+  <text x="44" y="72" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21">Why a compact 220 kg high-fission device beats a clean 1 Mt fusion bomb by 3.7×</text>
+  <line x1="92" y1="376.0" x2="680" y2="376.0" stroke="#9eb0c9" stroke-opacity="0.14" stroke-width="0.9"/>
+  <text x="82" y="379.5" text-anchor="end" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">0</text>
+  <line x1="92" y1="310.0" x2="680" y2="310.0" stroke="#9eb0c9" stroke-opacity="0.14" stroke-width="0.9"/>
+  <text x="82" y="313.5" text-anchor="end" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">0.4</text>
+  <line x1="92" y1="244.0" x2="680" y2="244.0" stroke="#9eb0c9" stroke-opacity="0.14" stroke-width="0.9"/>
+  <text x="82" y="247.5" text-anchor="end" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">0.8</text>
+  <line x1="92" y1="178.0" x2="680" y2="178.0" stroke="#9eb0c9" stroke-opacity="0.14" stroke-width="0.9"/>
+  <text x="82" y="181.5" text-anchor="end" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">1.2</text>
+  <line x1="92" y1="112.0" x2="680" y2="112.0" stroke="#9eb0c9" stroke-opacity="0.14" stroke-width="0.9"/>
+  <text x="82" y="115.5" text-anchor="end" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">1.6</text>
+  <line x1="92.0" y1="112" x2="92.0" y2="376" stroke="#9eb0c9" stroke-opacity="0.08" stroke-width="0.8"/>
+  <text x="92.0" y="394" text-anchor="middle" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">10%</text>
+  <line x1="222.7" y1="112" x2="222.7" y2="376" stroke="#9eb0c9" stroke-opacity="0.08" stroke-width="0.8"/>
+  <text x="222.7" y="394" text-anchor="middle" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">30%</text>
+  <line x1="353.3" y1="112" x2="353.3" y2="376" stroke="#9eb0c9" stroke-opacity="0.08" stroke-width="0.8"/>
+  <text x="353.3" y="394" text-anchor="middle" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">50%</text>
+  <line x1="484.0" y1="112" x2="484.0" y2="376" stroke="#9eb0c9" stroke-opacity="0.08" stroke-width="0.8"/>
+  <text x="484.0" y="394" text-anchor="middle" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">70%</text>
+  <line x1="614.7" y1="112" x2="614.7" y2="376" stroke="#9eb0c9" stroke-opacity="0.08" stroke-width="0.8"/>
+  <text x="614.7" y="394" text-anchor="middle" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">90%</text>
+  <line x1="680.0" y1="112" x2="680.0" y2="376" stroke="#9eb0c9" stroke-opacity="0.08" stroke-width="0.8"/>
+  <text x="680.0" y="394" text-anchor="middle" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">100%</text>
+  <polyline points="92.0,356.9 104.0,353.4 116.0,349.9 128.0,346.4 140.0,342.9 152.0,339.4 164.0,335.9 176.0,332.3 188.0,328.8 200.0,325.3 212.0,321.8 224.0,318.3 236.0,314.8 248.0,311.3 260.0,307.8 272.0,304.3 284.0,300.8 296.0,297.3 308.0,293.8 320.0,290.2 332.0,286.8 344.0,283.2 356.0,279.7 368.0,276.2 380.0,272.7 392.0,269.2 404.0,265.7 416.0,262.2 428.0,258.7 440.0,255.2 452.0,251.7 464.0,248.2 476.0,244.6 488.0,241.1 500.0,237.6 512.0,234.1 524.0,230.6 536.0,227.1 548.0,223.6 560.0,220.1 572.0,216.6 584.0,213.1 596.0,209.5 608.0,206.0 620.0,202.6 632.0,199.1 644.0,195.5 656.0,192.0 668.0,188.6 680.0,185.1" fill="none" stroke="#e06c58" stroke-width="2.2" stroke-opacity="0.65"/>
+  <circle cx="614.7" cy="204.1" r="6" fill="#e06c58" stroke="#efeae0" stroke-width="1.4"/>
+  <polyline points="92.0,352.7 104.0,348.4 116.0,344.1 128.0,339.8 140.0,335.5 152.0,331.2 164.0,326.9 176.0,322.6 188.0,318.4 200.0,314.1 212.0,309.8 224.0,305.5 236.0,301.2 248.0,296.9 260.0,292.6 272.0,288.4 284.0,284.1 296.0,279.8 308.0,275.5 320.0,271.2 332.0,266.9 344.0,262.6 356.0,258.3 368.0,254.0 380.0,249.8 392.0,245.5 404.0,241.2 416.0,236.9 428.0,232.6 440.0,228.3 452.0,224.0 464.0,219.7 476.0,215.5 488.0,211.2 500.0,206.9 512.0,202.6 524.0,198.3 536.0,194.0 548.0,189.7 560.0,185.4 572.0,181.1 584.0,176.8 596.0,172.6 608.0,168.3 620.0,164.0 632.0,159.7 644.0,155.4 656.0,151.1 668.0,146.8 680.0,142.5" fill="none" stroke="#e6a84c" stroke-width="2.2" stroke-opacity="0.65"/>
+  <circle cx="353.3" cy="259.3" r="6" fill="#e6a84c" stroke="#efeae0" stroke-width="1.4"/>
+  <polyline points="92.0,344.9 104.0,339.2 116.0,333.4 128.0,327.7 140.0,322.0 152.0,316.3 164.0,310.6 176.0,304.9 188.0,299.1 200.0,293.4 212.0,287.7 224.0,282.0 236.0,276.3 248.0,270.6 260.0,264.8 272.0,259.1 284.0,253.4 296.0,247.7 308.0,242.0 320.0,236.3 332.0,230.6 344.0,224.8 356.0,219.1 368.0,213.4 380.0,207.7 392.0,201.9 404.0,196.3 416.0,190.5 428.0,184.8 440.0,179.2 452.0,173.4 464.0,167.6 476.0,162.0 488.0,156.2 500.0,150.4 512.0,144.8 524.0,139.1 536.0,133.3 548.0,127.7 560.0,121.9 572.0,116.3" fill="none" stroke="#7fb6e6" stroke-width="2.2" stroke-opacity="0.65"/>
+  <circle cx="124.7" cy="329.3" r="6" fill="#7fb6e6" stroke="#efeae0" stroke-width="1.4"/>
+  <text x="700" y="160" fill="#e06c58" font-family="Newsreader, Georgia, serif" font-size="13.5" font-weight="600">Compact High-Fission (300 kt, 220 kg)</text>
+  <text x="700" y="175" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2">90% fis · 1.04×10²⁴ e⁻/kg (3.7×)</text>
+  <text x="700" y="232" fill="#e6a84c" font-family="Newsreader, Georgia, serif" font-size="13.5" font-weight="600">Standard ICBM RV (500 kt, 300 kg)</text>
+  <text x="700" y="247" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2">50% fis · 7.07×10²³ e⁻/kg (2.5×)</text>
+  <text x="700" y="310" fill="#7fb6e6" font-family="Newsreader, Georgia, serif" font-size="13.5" font-weight="600">Clean Fusion (1 Mt, 450 kg)</text>
+  <text x="700" y="325" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2">15% fis · 2.83×10²³ e⁻/kg (1.0×)</text>
+  <text x="386.0" y="414" text-anchor="middle" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">FISSION FRACTION OF TOTAL YIELD (D-T FUSION PRODUCES ZERO FISSION β⁻)</text>
+  <text x="28" y="244.0" text-anchor="middle" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" transform="rotate(-90 28 244.0)">TRAPPED β⁻ ELECTRONS / KG (×10²⁴)</text>
+  <text x="44" y="431" fill="#7c8da6" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2">6.5 β⁻ ELECTRONS PER 200 MEV FISSION (8.49 × 10²³ e⁻ / KT FISSION) · FUSION CONTRIBUTES NEUTRONS &amp; ALPHAS ONLY</text>
+</svg>

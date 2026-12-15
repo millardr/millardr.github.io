@@ -3,7 +3,7 @@
   <desc>Plotted 30-year heavy catastrophic debris trajectories from the coupled 4-state Kessler ODE after a radiation belt disables collision avoidance on 70% of satellites.</desc>
   <rect width="960" height="460" fill="#0a0f1a"/>
   <rect x="12" y="12" width="936" height="436" fill="none" stroke="#c9a55c" stroke-opacity="0.2" stroke-width="1"/>
-  <text x="44" y="44" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5">SIMULATION 5 · 30-YEAR STIFF 4-STATE KESSLER ODE (70% FLEET BLINDED)</text>
+  <text x="44" y="44" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5">SIMULATION 6 · 30-YEAR STIFF 4-STATE KESSLER ODE (70% FLEET BLINDED)</text>
   <text x="44" y="72" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21.5">How blinding collision avoidance splits 550 km recovery from 850 km collapse</text>
   <line x1="92" y1="343.1" x2="680" y2="343.1" stroke="#9eb0c9" stroke-opacity="0.14" stroke-width="0.9"/>
   <text x="82" y="346.6" text-anchor="end" fill="#8b9ab0" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">10</text>
