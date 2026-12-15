@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="p2-title p2-desc">
+  <title id="p2-title">Plate II: The Dirty-Fission Inversion and the Orbital Altitude Residence Ladder</title>
+  <desc id="p2-desc">Left panel compares beta electron injection per kilogram across four warhead designs showing why compact dirty fission beats clean megaton fusion. Right panel shows trapped electron lifetimes and commercial/military kill times from 350 km to Cosmos 2553 at 2,000 km.</desc>
+  <rect width="960" height="480" fill="#080c15"/>
+  <rect x="14" y="14" width="932" height="452" fill="none" stroke="#c9a55c" stroke-opacity="0.22" stroke-width="1"/>
+
+  <text x="42" y="48" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.8">PLATE II · WARHEAD ARCHITECTURE &amp; THE GEOMAGNETIC RESIDENCE LADDER</text>
+  <text x="42" y="75" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="22.5">Why a dirty 300 kt bomb beats a clean megaton—and why 2,000 km stays poisoned for 15 years</text>
+
+  <!-- LEFT PANEL: Warhead Beta Efficiency (x=42..450) -->
+  <text x="42" y="112" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">TRAPPED β⁻ ELECTRONS PER KG OF WARHEAD MASS</text>
+
+  <!-- Bar 1: Dirty Fission 300 kt (90% fis, 220 kg -> 1.04e24 /kg) width=340 -->
+  <text x="42" y="142" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14.5" font-weight="600">Dirty Boosted-Fission (300 kt · 90% fis · 220 kg)</text>
+  <rect x="42" y="150" width="340" height="22" fill="#d96b59" fill-opacity="0.9"/>
+  <text x="390" y="165" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="600">1.04 × 10²⁴/kg</text>
+
+  <!-- Bar 2: Starfish W49 1400 kt (50% fis, 760 kg -> 7.82e23 /kg) width=255 -->
+  <text x="42" y="202" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14.5">Starfish Prime W49 (1.4 Mt · 50% fis · 760 kg)</text>
+  <rect x="42" y="210" width="255" height="22" fill="#c9a55c" fill-opacity="0.85"/>
+  <text x="305" y="225" fill="#f0d998" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">7.82 × 10²³/kg</text>
+
+  <!-- Bar 3: Standard ICBM 500 kt (50% fis, 300 kg -> 7.07e23 /kg) width=231 -->
+  <text x="42" y="262" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14.5">Standard ICBM RV (500 kt · 50% fis · 300 kg)</text>
+  <rect x="42" y="270" width="231" height="22" fill="#8eb8e0" fill-opacity="0.8"/>
+  <text x="281" y="285" fill="#a8cce8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">7.07 × 10²³/kg</text>
+
+  <!-- Bar 4: Clean Fusion 1 Mt (15% fis, 450 kg -> 2.83e23 /kg) width=92 -->
+  <text x="42" y="322" fill="#9eb0c9" font-family="Newsreader, Georgia, serif" font-size="14.5">Clean Fusion City-Buster (1 Mt · 15% fis · 450 kg)</text>
+  <rect x="42" y="330" width="92" height="22" fill="#516178" fill-opacity="0.85"/>
+  <text x="142" y="345" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">2.83 × 10²³/kg</text>
+
+  <rect x="42" y="372" width="405" height="58" fill="#101726" stroke="#d96b59" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="56" y="393" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">THE DESIGN INVERSION</text>
+  <text x="56" y="411" fill="#b8c4d4" font-family="Newsreader, Georgia, serif" font-size="13.2">Fusion makes neutrons, not trapped β⁻ belts. A 220 kg dirty</text>
+  <text x="56" y="427" fill="#b8c4d4" font-family="Newsreader, Georgia, serif" font-size="13.2">fission bomb injects 1.8× more electrons than a 1 Mt clean bomb.</text>
+
+  <!-- Divider -->
+  <line x1="478" y1="104" x2="478" y2="432" stroke="#9eb0c9" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- RIGHT PANEL: Altitude Ladder (x=504..920) -->
+  <text x="504" y="112" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.2">ORBITAL SHELLS · TRAPPED BELT LIFETIME (τ) &amp; KILL CLOCK</text>
+
+  <!-- Vertical axis line -->
+  <line x1="564" y1="138" x2="564" y2="412" stroke="#c9a55c" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- 2,000 km Cosmos 2553 -->
+  <circle cx="564" cy="148" r="6" fill="#d96b59" stroke="#efeae0" stroke-width="1.2"/>
+  <text x="550" y="152" text-anchor="end" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">2,000 km</text>
+  <text x="582" y="144" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15.5" font-weight="600">Cosmos 2553 · Inner Van Allen Belt (L = 1.31)</text>
+  <text x="582" y="162" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">τ = 14.9 YEARS · 550 km kill: 5 d (comm) / 67 d (mil)</text>
+
+  <!-- 1,200 km -->
+  <circle cx="564" cy="214" r="5" fill="#c9a55c"/>
+  <text x="550" y="218" text-anchor="end" fill="#f0d998" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">1,200 km</text>
+  <text x="582" y="210" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15">OneWeb / Upper LEO (L = 1.19)</text>
+  <text x="582" y="228" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">τ = 10.6 YEARS · Permanent radiological exclusion zone</text>
+
+  <!-- 850 km -->
+  <circle cx="564" cy="278" r="5" fill="#c9a55c"/>
+  <text x="550" y="282" text-anchor="end" fill="#f0d998" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">850 km</text>
+  <text x="582" y="274" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15">Sun-Synchronous ISR Belt (L = 1.13)</text>
+  <text x="582" y="292" fill="#d96b59" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">τ = 8.5 YEARS · 70% fleet kill → 148.7 derelict collisions</text>
+
+  <!-- 550 km -->
+  <circle cx="564" cy="342" r="6" fill="#8eb8e0" stroke="#efeae0" stroke-width="1.2"/>
+  <text x="550" y="346" text-anchor="end" fill="#a8cce8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">550 km</text>
+  <text x="582" y="338" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15.5" font-weight="600">Starlink / Starshield Core (L = 1.09)</text>
+  <text x="582" y="356" fill="#a8cce8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">τ = 463 DAYS · 1 Mt kills comm in 2 d, Starshield in 19 d</text>
+
+  <!-- 350 km -->
+  <circle cx="564" cy="404" r="5" fill="#6ba88a"/>
+  <text x="550" y="408" text-anchor="end" fill="#8fd4b2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5">350 km</text>
+  <text x="582" y="400" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15">Very-Low Earth Orbit · Self-Flushing (L = 1.06)</text>
+  <text x="582" y="418" fill="#8fd4b2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.8">τ = 17.5 DAYS · Atmosphere scrubs belt; rad-tol survives</text>
+
+  <text x="42" y="454" fill="#7c8da6" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">MODERATE SOLAR ACTIVITY · 1 Mt (50% FISSION) REFERENCE · SHIELDING: 1.5 mm Al (COMM) / 3.5 mm Al (MIL RAD-TOL)</text>
+</svg>

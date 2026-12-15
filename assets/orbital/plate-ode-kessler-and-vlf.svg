@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="p5-title p5-desc">
+  <title id="p5-title">Plate V: Coupled 4-State Kessler ODE Collapse and VLF Belt-Flushing Rescue</title>
+  <desc id="p5-desc">Left panel shows 30-year 4-state Kessler ODE outcomes after a 70% radiation fleet kill across 550 km and 850 km. Right panel shows Simulation 6 VLF Radiation Belt Remediation ODE cumulative 1-year doses showing Starshield surviving at 50 pT and Starlink surviving at 200 pT.</desc>
+  <rect width="960" height="460" fill="#080c15"/>
+  <rect x="14" y="14" width="932" height="432" fill="none" stroke="#c9a55c" stroke-opacity="0.22" stroke-width="1"/>
+
+  <text x="42" y="48" fill="#c9a55c" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" letter-spacing="1.8">PLATE V · SIMULATIONS 5 &amp; 6 — COUPLED KESSLER ODE &amp; VLF REMEDIATION RESCUE</text>
+  <text x="42" y="75" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="22">When a radiation belt ignites a Kessler collapse—and when VLF radio waves save the fleet</text>
+
+  <!-- LEFT PANEL: 30-Year 4-State Kessler ODE -->
+  <text x="42" y="112" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.1">SIM 5 · 30-YEAR 4-STATE KESSLER ODE (AFTER 70% FLEET BLINDED)</text>
+
+  <rect x="42" y="128" width="415" height="62" fill="#101726" stroke="#6ba88a" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="56" y="150" fill="#8fd4b2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">550 km · 10k SATS (MOD SOLAR) → RECOVERS (99.4% SURVIVE)</text>
+  <text x="56" y="172" fill="#b8c4d4" font-family="Newsreader, Georgia, serif" font-size="13.8">Peak 1,230 heavy chunks (≥10 cm); scrubs back to 0 chunks by Year 30.</text>
+
+  <rect x="42" y="202" width="415" height="62" fill="#101726" stroke="#c9a55c" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="56" y="224" fill="#f0d998" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">550 km · 10k SATS (SOLAR MIN) → BLEEDS (62.6% SURVIVE)</text>
+  <text x="56" y="246" fill="#b8c4d4" font-family="Newsreader, Georgia, serif" font-size="13.8">Peak 16,644 heavy chunks (312k lethal frags); 4,628 chunks still aloft @ Yr 30.</text>
+
+  <rect x="42" y="276" width="415" height="62" fill="#101726" stroke="#d96b59" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="56" y="298" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">550 km · 100k SATS (MOD SOLAR) → TOTAL COLLAPSE (0.0%)</text>
+  <text x="56" y="320" fill="#b8c4d4" font-family="Newsreader, Georgia, serif" font-size="13.8">Peak 3.92 MILLION heavy chunks &amp; 78.5M lethal fragments. Entire fleet erased.</text>
+
+  <rect x="42" y="350" width="415" height="62" fill="#101726" stroke="#d96b59" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="56" y="372" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="700">850 km · 10k SATS (MOD SOLAR) → PERMANENT KESSLER (0.0%)</text>
+  <text x="56" y="394" fill="#b8c4d4" font-family="Newsreader, Georgia, serif" font-size="13.8">Peak 3.26M heavy chunks (120.5M frags); 3.14M heavy chunks still aloft @ Yr 30.</text>
+
+  <!-- Divider -->
+  <line x1="484" y1="104" x2="484" y2="416" stroke="#9eb0c9" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- RIGHT PANEL: VLF Remediation ODE -->
+  <text x="510" y="112" fill="#9eb0c9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.1">SIM 6 · VLF BELT FLUSHING (6 h DELAY, 1 Mt @ 550 km)</text>
+
+  <!-- 50 pT -->
+  <text x="510" y="146" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15" font-weight="600">50 pT VLF Fleet (τ = 11.7 d · 39.6× faster)</text>
+  <rect x="510" y="156" width="240" height="16" fill="#d96b59" fill-opacity="0.85"/>
+  <text x="758" y="168" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">Starlink: 182 krad (DIES 1.3 d)</text>
+  <rect x="510" y="178" width="118" height="16" fill="#6ba88a" fill-opacity="0.9"/>
+  <text x="636" y="190" fill="#8fd4b2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">Starshield: 67.9 krad (SAVED!)</text>
+
+  <!-- 100 pT -->
+  <text x="510" y="232" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15" font-weight="600">100 pT VLF Fleet (τ = 3.0 d · 154× faster)</text>
+  <rect x="510" y="242" width="110" height="16" fill="#d96b59" fill-opacity="0.85"/>
+  <text x="628" y="254" fill="#f09284" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">Starlink: 49.8 krad (DIES 1.5 d)</text>
+  <rect x="510" y="264" width="46" height="16" fill="#6ba88a" fill-opacity="0.9"/>
+  <text x="564" y="276" fill="#8fd4b2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">Starshield: 18.6 krad (SAVED!)</text>
+
+  <!-- 200 pT -->
+  <text x="510" y="318" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="15" font-weight="600">200 pT VLF Fleet (τ = 0.75 d · 617× faster)</text>
+  <rect x="510" y="328" width="38" height="16" fill="#6ba88a" fill-opacity="0.9"/>
+  <text x="556" y="340" fill="#8fd4b2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5" font-weight="700">Starlink: 15.9 krad (EVEN STARLINK SAVED!)</text>
+  <rect x="510" y="350" width="16" height="16" fill="#8eb8e0" fill-opacity="0.9"/>
+  <text x="534" y="362" fill="#a8cce8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">Starshield: 5.9 krad (UNSCATHED)</text>
+
+  <!-- Reactor EW Jammer Falsification Callout -->
+  <rect x="510" y="382" width="406" height="32" fill="#101726" stroke="#c9a55c" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="522" y="402" fill="#f0d998" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.2">SIM 7 (100 kW REACTOR EW JAMMER): −17.0 dB WIDE J/S → FALSIFIED</text>
+
+  <text x="42" y="438" fill="#7c8da6" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">SOURCE: KESSLER_SIM/SPACE_NUKE_MC.PY · RADAU STIFF ODE SOLVER + QUASI-LINEAR VLF CYCLOTRON DIFFUSION</text>
+</svg>

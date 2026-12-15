@@ -32,7 +32,7 @@
  "_pages/index.html": {
   "modified": "2026-12-15",
   "published": "2026-11-21",
-  "sha": "af4339dda2be3f06"
+  "sha": "581dd69bad69025f"
  },
  "_pages/methodology.html": {
   "modified": "2026-12-15",
@@ -62,7 +62,7 @@
  "_pages/orbital/01-starlink-military.html": {
   "modified": "2026-12-15",
   "published": "2026-12-14",
-  "sha": "cc7133f24eb0be84"
+  "sha": "54512203e8d0aaa7"
  },
  "_pages/orbital/02-asat-kessler-sandbox.html": {
   "modified": "2026-12-14",
@@ -72,12 +72,12 @@
  "_pages/orbital/02-where-space-breaks.html": {
   "modified": "2026-12-15",
   "published": "2026-12-14",
-  "sha": "1ec4f2efb995463f"
+  "sha": "09f5198c82b58877"
  },
  "_pages/orbital/03-bullets-of-steel-and-ice.html": {
   "modified": "2026-12-15",
   "published": "2026-12-14",
-  "sha": "4b8d12143e571c0f"
+  "sha": "c792188b90a4abbc"
  },
  "_pages/orbital/03-killweb-theatre-map.html": {
   "modified": "2026-12-14",
@@ -87,12 +87,17 @@
  "_pages/orbital/04-ice-bullets.html": {
   "modified": "2026-12-15",
   "published": "2026-12-15",
-  "sha": "3d2099dd21b349db"
+  "sha": "1e461bf7176924f5"
+ },
+ "_pages/orbital/05-the-magnetic-bottle.html": {
+  "modified": "2026-12-15",
+  "published": "2026-12-15",
+  "sha": "0f9f92ef09c88455"
  },
  "_pages/orbital/index.html": {
   "modified": "2026-12-15",
   "published": "2026-12-14",
-  "sha": "752afe169d8db953"
+  "sha": "4d4e93f837bea0eb"
  },
  "_pages/projects.html": {
   "modified": "2026-12-15",
@@ -107,7 +112,7 @@
  "_pages/writing.html": {
   "modified": "2026-12-15",
   "published": "2026-11-21",
-  "sha": "5d3a9fac87ebc748"
+  "sha": "cee729ce6221c807"
  },
  "_series/01-a-tour.html": {
   "modified": "2026-11-23",

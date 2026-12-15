@@ -175,9 +175,16 @@
   "theme": "orbital-ice"
  },
  {
+  "slug": "orbital-05-the-magnetic-bottle",
+  "title": "The Magnetic Bottle — Why Russia Wants a Nuclear Weapon in Space — Orbital Atlas, Chapter V",
+  "desc": "A ten-step physics elimination loop testing seven competing hypotheses for Russia's alleged orbital nuclear weapon via 3D Walker-Delta Monte Carlo, ICBM ABM simulation, inclined-orbit L-shell integration, Cosmos 2553 proton aging, 4-state Kessler ODEs, VLF remediation ODEs, and nuclear-reactor RF jamming budgets.",
+  "kicker": "Orbital Atlas · Chapter V",
+  "theme": "orbital-ice"
+ },
+ {
   "slug": "orbital-index",
   "title": "Orbital Atlas — Crowded Skies, Correlated Risk & Space Resilience",
-  "desc": "A four-part computational physics series examining dual-use satellite constellations, heavy-chunk Kessler criticality across the solar cycle, correlated risk in proposed million-satellite clusters, kinetic attrition, and non-Keplerian ice projectiles.",
+  "desc": "A five-part computational physics series examining dual-use satellite constellations, heavy-chunk Kessler criticality across the solar cycle, correlated risk in proposed million-satellite clusters, kinetic attrition, non-Keplerian ice projectiles, and vacuum nuclear radiation belts.",
   "kicker": "Orbital Warfare · Research Series",
   "theme": "orbital-rf"
  },
