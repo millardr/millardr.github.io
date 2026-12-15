@@ -79,7 +79,7 @@
       <div class="kicker"><span class="dot"></span>Orbital Atlas · Chapter IV · Non-Keplerian Thought Experiment</div>
       <h1>Bullets of Ice</h1>
       <p class="dek">Suppose you try to invent a space projectile with zero metal, zero electronics, and zero leftover debris—that still bends its own orbital plane to hide where it came from. Watching nine ideas collide with thermodynamics, plasma physics, optics, and Earth's gravity.</p>
-      <div class="meta"><span>Plates IV.1–IV.2 + Plate III.1</span><span>exotic_orbits.py &amp; creative_concepts.py</span><span>December 2026</span></div>
+      <div class="meta"><span>Plates IV.1–IV.2 + Plate III.1</span><span>the simulation &amp; the simulation</span><span>December 2026</span></div>
       
       
     </div>
@@ -90,25 +90,25 @@
       <article class="prose">
 <p class="lead">Almost every interesting engineering problem starts with a slightly absurd question pushed until the physics screams back. Mine started with a single constraint chain in low Earth orbit: suppose you wanted a kinetic projectile that cannot pollute space with decades of shrapnel, carries no guidance computer or metal radar reflector, and yet somehow breaks out of its parent satellite's orbital plane before impact. How far can pure, passive physics actually take you?</p>
 
-<p>This essay is not a weapons manual—it is a walk through the actual problem-solving loop. Every time an idea looked clever on a whiteboard, we wrote the simulation, hit a real conservation law, and asked: <em>alright, how would a clever physicist try to engineer around that wall?</em> Six walls and nine mechanisms later, the ideas that survived were nothing like the ones I started with.</p>
+<p>This essay is not a weapons manual—it is a walk through the actual problem-solving loop. Every time an idea looked clever on a whiteboard, I wrote the simulation, hit a real conservation law, and asked: <em>alright, how would a clever physicist try to engineer around that wall?</em> Six walls and nine mechanisms later, the ideas that survived were nothing like the ones I started with.</p>
 
 <h2 id="the-ladder" data-toc="01 · The constraint ladder: missile → BB → ice"><span class="sec-no">Step 01</span>Why you end up at frozen water in the first place</h2>
 
 <p>Start at the obvious baseline and watch each physical flaw force the next jump:</p>
 
 <ol>
-  <li><strong>Direct-ascent missile → Kessler blowback.</strong> Blowing up a satellite with an interceptor works once, costs tens of millions, lights up every infrared early-warning satellite on Earth, and sprays metal fragments that threaten your own orbits for years.</li>
+  <li><strong>Direct-ascent missile → Kessler blowback.</strong> Blowing up a satellite with an interceptor works once, costs tens of millions, lights up every infrared early-warning satellite on Earth, and sprays metal fragments that threaten ymy own orbits for years.</li>
   <li><strong>Tiny tungsten or steel BBs → still loiters too long.</strong> Orbital velocity at \(550\text{ km}\) already gives you \(7.59\text{ km/s}\) for free. Release a 1-gram steel BB (\(6.2\text{ mm}\)) from a crossing polar orbit and it strikes at \(10.7\text{–}15.2\text{ km/s}\) (\(58\text{–}115\text{ kJ}\)), sitting \(26\text{ dB}\) below Space Fence. Yet a missed 1 g steel BB at \(550\text{ km}\) still stays in orbit for <strong>1.42 years</strong>.</li>
   <li><strong>Frozen water ice → evaporates if it misses.</strong> What if the bullet is simply a 1-gram sphere of frozen water (\(12.8\text{ mm}\) diameter) fired gently from a low-recoil cold-gas barrel? If it hits a bus at \(10.7\text{ km/s}\), it delivers the exact same \(58\text{ kJ}\) hypervelocity shock—because at \(10\text{ km/s}\), kinetic energy per gram (\(57\text{ kJ/g}\)) swamps both water's latent heat of vaporisation (\(2.8\text{ kJ/g}\)) and structural strength. If it misses, sunlight sublimates it cleanly into harmless water vapour.</li>
 </ol>
 
-<p>My first worry was that vacuum sublimation would kill the ice bullet in minutes—too fast to stage a delayed intercept while the parent dispenser drifts thousands of kilometres away. Solving the coupled solar/Earth-IR radiative balance with Hertz–Knudsen sublimation flux (<code>ice_sublimation.py</code>) proved the opposite:</p>
+<p>My first worry was that vacuum sublimation would kill the ice bullet in minutes—too fast to stage a delayed intercept while the parent dispenser drifts thousands of kilometres away. Solving the coupled solar/Earth-IR radiative balance with Hertz–Knudsen sublimation flux proved the opposite:</p>
 
 <div class="eq"><span class="tag">Hertz–Knudsen radiative-sublimation balance</span>
 \[ q_{\text{in}} \;=\; \varepsilon \sigma T_{\text{eq}}^4 + L_{\text{sub}}\,\alpha_s P_{\text{vap}}(T_{\text{eq}})\sqrt{\frac{M_{\text{H}_2\text{O}}}{2\pi R T_{\text{eq}}}}, \qquad \frac{dr}{dt} \;=\; -\frac{\dot{m}''}{\rho_{\text{ice}}}. \]
 </div>
 
-<p>At \(550\text{ km}\), a <strong>1 g clear water-ice sphere</strong> settles at \(195\text{ K}\) in sunlight and \(179\text{ K}\) in shadow, surviving <strong>~28 hours (17.6 orbits)</strong> before vanishing completely. Darkened ice disappears in <strong>19.4 hours</strong>; bright frost survives <strong>67.1 hours</strong>; a 10 g clear sphere survives <strong>60 hours</strong>. Thermodynamics actually <em>hands</em> you the 12-to-48-hour standoff window on a silver platter.</p>
+<p>At \(550\text{ km}\), a <strong>1 g clear water-ice sphere</strong> settles at \(195\text{ K}\) in sunlight and \(179\text{ K}\) in shadow, surviving <strong>~28 hours (17.6 orbits)</strong> before vanishing completely. Darkened ice disappears in <strong>19.4 hours</strong>; bright frost survives <strong>67.1 hours</strong>; a 10 g clear sphere survives <strong>60 hours</strong>. Thermodynamics actually <em>hands</em> you the 12-to-48-hmy standoff window on a silver platter.</p>
 
 <figure class="atlas-plate">
   <img src="../assets/orbital/plate-ice-svd.svg" width="960" height="440" alt="Vacuum sublimation lifetimes of 1 g and 10 g water ice at 550 km (19.4 to 67.1 hours) alongside the 3D SVD orbital-plane attribution cliff jumping from 8.4% power at k=3 losses to 99.7% at k=4." loading="lazy">
@@ -117,11 +117,11 @@
 
 <h2 id="the-wall" data-toc="02 · The wall: Keplerian planes betray the shooter"><span class="sec-no">Step 02</span>The wall: even invisible bullets live on a flat sheet</h2>
 
-<p>That looked almost too clean—until we built the 3D orbital forensics Monte Carlo (<code>orbital_mc.py</code>). Even if every missed ice sphere evaporates before sunrise, Newton's law of gravitation locks every projectile released from one dispenser onto a single flat Keplerian plane \((i, \Omega)\) through Earth's centre. Every victim leaves a time-stamped ECI coordinate where its carrier dropped.</p>
+<p>That looked almost too clean—until I built the 3D orbital forensics Monte Carlo. Even if every missed ice sphere evaporates before sunrise, Newton's law of gravitation locks every projectile released from one dispenser onto a single flat Keplerian plane \((i, \Omega)\) through Earth's centre. Every victim leaves a time-stamped ECI coordinate where its carrier dropped.</p>
 
 <p>Feed just <strong>four</strong> victim coordinates into Singular Value Decomposition (SVD), and the plane residual snaps down to <strong>0.28°</strong> (false-alarm probability \(1.5 \times 10^{-4}\), detection power \(99.7\%\)). Back-propagate that plane 24 hours through the space catalogue, and the inconspicuous polar satellite sitting thousands of kilometres away lights up immediately.</p>
 
-<p>So that sets our exact quantitative target. To walk off the parent satellite's plane beyond the \(0.28^\circ\) SVD residual at \(550\text{ km}\) (\(v_{\text{orb}} = 7{,}589\text{ m/s}\)), a passive, dead projectile needs an out-of-plane equivalent kick of at least:</p>
+<p>So that sets my exact quantitative target. To walk off the parent satellite's plane beyond the \(0.28^\circ\) SVD residual at \(550\text{ km}\) (\(v_{\text{orb}} = 7{,}589\text{ m/s}\)), a passive, dead projectile needs an out-of-plane equivalent kick of at least:</p>
 
 <div class="eq"><span class="tag">SVD escape threshold at 550 km</span>
 \[ \Delta v_{\perp} \;\ge\; v_{\text{orb}} \sin(0.28^\circ) \;=\; \mathbf{37.1\text{ m/s}}. \]
@@ -129,19 +129,19 @@
 
 <h2 id="five-wild-ideas" data-toc="03 · Five wild ways to bend a dead bullet’s plane"><span class="sec-no">Step 03</span>Spitballing five passive steering mechanisms against real physics</h2>
 
-<p>How do you give a dead, electronics-free ice bullet \(37.1\text{ m/s}\) of lateral velocity <em>after</em> it leaves the barrel? I threw five progressively stranger physics ideas at the wall and coded every single one of them into <code>exotic_orbits.py</code>:</p>
+<p>How do you give a dead, electronics-free ice bullet \(37.1\text{ m/s}\) of lateral velocity <em>after</em> it leaves the barrel? I threw five progressively stranger physics ideas at the wall and coded every single one of them into a numerical simulation:</p>
 
 <ul>
   <li><strong>Idea 1 — Thread it past another satellite for a micro-gravity assist?</strong> Hyperbolic deflection scales as \(\delta = 2GM/(b v_{\text{rel}}^2)\). Even skimming \(1\text{ m}\) past an \(800\text{ kg}\) Starlink bus at a gentle \(100\text{ m/s}\) co-orbital drift bends the bullet by \(1.1 \times 10^{-11}\text{ rad}\)—a <strong>1.1 nm/s</strong> kick. Gravity at spacecraft masses might as well not exist.</li>
   <li><strong>Idea 2 — Charge the ice bullet to 100 kV and let Earth's magnetic field curve it (Lorentz force)?</strong> This sounded genuinely promising for five minutes. A dielectric sphere charged to \(100\text{ kV}\) holds \(Q_0 = 4\pi\varepsilon_0 r V = 71\text{ nC}\). Crossing Earth's \(35\ \mu\text{T}\) geomagnetic field at \(7.6\text{ km/s}\) gives a vacuum ceiling of only <strong>2.45 m/s</strong> over 1.5 days—already 15× too weak. Worse, \(550\text{ km}\) is not a vacuum: it is the F-region ionosphere (\(n_e \approx 10^{11}\text{ m}^{-3}\), \(T_e \approx 2{,}000\text{ K}\)). Ambient thermal electrons swarm the positively charged ice sphere and short it back to floating potential in <strong>2.9 microseconds</strong>. Real Lorentz kick: <strong>\(5.4 \times 10^{-11}\text{ m/s}\)</strong>.</li>
   <li><strong>Idea 3 — Spin it like a curveball in the upper atmosphere (Magnus on the "cosmic wind")?</strong> At \(550\text{ km}\), the mean free path is \(\sim 30\text{ km}\), putting a \(13\text{ mm}\) pellet deep in the free-molecular regime (\(\text{Kn} \approx 2.4 \times 10^6\)). One genuinely delightful quirk fell out of kinetic theory here: in free-molecular flow, diffuse surface accommodation actually produces a <em>reverse</em> Magnus force—the sphere curves the opposite way from a baseball. Yet at \(\rho \approx 5 \times 10^{-13}\text{ kg/m}^3\), spinning right up to ice's centrifugal burst speed (\(50\text{ m/s}\) rim speed) yields just <strong>1.05 mm/s</strong> over 1.5 days.</li>
   <li><strong>Idea 4 — Store elastic strain energy and let sunlit thermal shock snap it sideways?</strong> Freeze a prestressed shell that shatters on its first sunrise? Ice's tensile strength (\(\sim 1.5\text{ MPa}\), \(E \approx 9\text{ GPa}\)) stores only \(u = \sigma_t^2/(2\rho E) = \mathbf{0.14\text{ J/kg}}\), capping snap separation at <strong>0.52 m/s</strong>. Phase-change latent heat beats elastic strain energy by <strong>4.2 million to one</strong>.</li>
-  <li><strong>Idea 5 — Pure optical Total Internal Reflection (TIR) solar sail?</strong> A mirrored backing adds metal, violating zero-metal purity—so sculpt a faceted pure-ice prism to reflect sunlight sideways by Total Internal Reflection. Here Snell's law handed us an unexpected optical catch: crystalline ice I<sub>h</sub> has refractive index \(n = 1.309\), so its TIR critical angle is \(\theta_c = \arcsin(1/1.309) = \mathbf{49.8^\circ}\). A classic \(45^\circ\) right-angle ice prism leaks light straight out the back; you need a \(\ge 55^\circ\text{–}60^\circ\) faceted prism. Even with lossless TIR, photon momentum (\(S_0/c = 4.54\ \mu\text{Pa}\)) delivers just <strong>66 mm/s</strong> in 1.5 days.</li>
+  <li><strong>Idea 5 — Pure optical Total Internal Reflection (TIR) solar sail?</strong> A mirrored backing adds metal, violating zero-metal purity—so sculpt a faceted pure-ice prism to reflect sunlight sideways by Total Internal Reflection. Here Snell's law handed me an unexpected optical catch: crystalline ice I<sub>h</sub> has refractive index \(n = 1.309\), so its TIR critical angle is \(\theta_c = \arcsin(1/1.309) = \mathbf{49.8^\circ}\). A classic \(45^\circ\) right-angle ice prism leaks light straight out the back; you need a \(\ge 55^\circ\text{–}60^\circ\) faceted prism. Even with lossless TIR, photon momentum (\(S_0/c = 4.54\ \mu\text{Pa}\)) delivers just <strong>66 mm/s</strong> in 1.5 days.</li>
 </ul>
 
 <figure class="atlas-plate">
   <img src="../assets/orbital/plate-exotic-ice.svg" width="960" height="510" alt="Logarithmic comparison across fifteen orders of magnitude of passive plane-bending mechanisms for a 1 g ice sphere at 550 km against the 37.1 m/s (0.28 degree) SVD wall." loading="lazy">
-  <figcaption><strong>Plate IV.2 — Fifteen Orders of Magnitude of Passive Steering.</strong> Four intuitive mechanisms fail by 3 to 12 orders of magnitude. Only asymmetric solar-driven sublimation recoil—the exact non-gravitational thrust seen on interstellar comet 1I/‘Oumuamua—crosses the 37.1 m/s SVD plane wall.</figcaption>
+  <figcaption><strong>Plate IV.2 — Fifteen Orders of Magnitude of Passive Steering.</strong> Fmy intuitive mechanisms fail by 3 to 12 orders of magnitude. Only asymmetric solar-driven sublimation recoil—the exact non-gravitational thrust seen on interstellar comet 1I/‘Oumuamua—crosses the 37.1 m/s SVD plane wall.</figcaption>
 </figure>
 
 <h2 id="oumuamua-rocket" data-toc="04 · The survivor: the ‘Oumuamua ice rocket"><span class="sec-no">Step 04</span>The survivor—and the cruel trap hiding inside it</h2>
@@ -150,17 +150,17 @@
 
 <p>Water molecules leave the hot face at mean thermal speed \(v_{\text{th}} = \sqrt{8 k_B T / (\pi m)} = 485\text{ m/s}\) (\(v_{\text{eff}} \approx 281\text{ m/s}\) after Lambertian cosine spread). By Tsiolkovsky's rocket equation, burning off half the sphere's mass (\(0.5\text{ g}\)) in sunlight takes just <strong>4.2 hours</strong> and delivers <strong>87.7 m/s of cross-track Δv</strong>—bending the orbital plane by <strong>0.66°</strong> while the surviving \(0.5\text{ g}\) core still carries <strong>28.6 kJ</strong> at \(10.7\text{ km/s}\). It clears the \(0.28^\circ\) SVD wall cleanly, with zero metal and zero electronics.</p>
 
-<p><strong>And then the next wall slammed shut.</strong> Because single-material water-ice sublimation burns continuously over four-plus hours, thrust is sensitively coupled to micro-albedo, exact eclipse timing, and YORP-like spin precession from tiny centre-of-mass offsets. Even a modest <strong>5% pellet-to-pellet Δv scatter</strong> (\(\pm 4.4\text{ m/s}\)) balloons into a <strong>±33 km</strong> error during the burn and <strong>±379 km after 24 hours</strong>. We escaped the orbital plane—and accidentally turned a precision projectile into a 750-kilometre-wide cloud.</p>
+<p><strong>And then the next wall slammed shut.</strong> Because single-material water-ice sublimation burns continuously over four-plus hours, thrust is sensitively coupled to micro-albedo, exact eclipse timing, and YORP-like spin precession from tiny centre-of-mass offsets. Even a modest <strong>5% pellet-to-pellet Δv scatter</strong> (\(\pm 4.4\text{ m/s}\)) balloons into a <strong>±33 km</strong> error during the burn and <strong>±379 km after 24 hours</strong>. I escaped the orbital plane—and accidentally turned a precision projectile into a 750-kilometre-wide cloud.</p>
 
 <h2 id="two-breakthroughs" data-toc="05 · Two genuine workarounds: CO₂/H₂O stages &amp; J₂ drift"><span class="sec-no">Step 05</span>Pushing past the dispersion trap: two workarounds that actually work</h2>
 
-<p>This is where most analyses stop and declare "impossible." Instead, ask what caused the \(\pm 379\text{ km}\) dispersion: <em>continuous, time-metered thrust</em>. How do you get a plane bend without letting an unpredictable rocket burn for hours? Two genuinely different physical tricks drop straight out of orbital mechanics and cryogenics (<code>creative_concepts.py</code>):</p>
+<p>This is where most analyses stop and declare "impossible." Instead, ask what caused the \(\pm 379\text{ km}\) dispersion: <em>continuous, time-metered thrust</em>. How do you get a plane bend without letting an unpredictable rocket burn for hours? Two genuinely different physical tricks drop straight out of orbital mechanics and cryogenics:</p>
 
 <h3>Breakthrough A — The Two-Stage Dry-Ice (CO₂) / Water-Ice Composite Pellet</h3>
 
 <p>Water ice sublimates slowly at \(195\text{ K}\) (\(L_s = 2.83\text{ MJ/kg}\)). Solid carbon dioxide—ordinary dry ice—sublimates roughly <strong>100 times faster</strong> at \(148\text{ K}\) (\(L_s = 0.571\text{ MJ/kg}\), \(v_{\text{th}} = 267\text{ m/s}\), \(v_{\text{eff}} = 165\text{ m/s}\)). Bond a precision-moulded <strong>0.45 g solid-CO₂ booster cap</strong> onto one side of a clear <strong>0.80 g water-ice core</strong>.</p>
 
-<p>The moment the spin-stabilised composite leaves its cryogenic dispenser into sunlight, the dry-ice cap fires like a solid-rocket stage—and <strong>exhausts itself completely to zero in 38 minutes</strong>. Because the impulse is now <em>mass-metered</em> by the moulded \(\text{CO}_2/\text{H}_2\text{O}\) mass ratio (controllable to \(\sim 0.5\%\)) rather than time-metered by hours of eclipse jitter, the composite delivers <strong>55.4 m/s cross-track (0.42° plane bend)</strong>, cuts burnout dispersion to <strong>0.60 km</strong>, slashes 24-hour dispersion <strong>8.4× down to ±45 km</strong> (only 2–7 km for 2-to-4-orbit intercepts), and leaves an inert, non-thrusting <strong>0.80 g water-ice core carrying 45.8 kJ</strong> that still evaporates completely inside a day if it misses.</p>
+<p>The moment the spin-stabilised composite leaves its cryogenic dispenser into sunlight, the dry-ice cap fires like a solid-rocket stage—and <strong>exhausts itself completely to zero in 38 minutes</strong>. Because the impulse is now <em>mass-metered</em> by the moulded \(\text{CO}_2/\text{H}_2\text{O}\) mass ratio (controllable to \(\sim 0.5\%\)) rather than time-metered by hours of eclipse jitter, the composite delivers <strong>55.4 m/s cross-track (0.42° plane bend)</strong>, cuts burnout dispersion to <strong>0.60 km</strong>, slashes 24-hmy dispersion <strong>8.4× down to ±45 km</strong> (only 2–7 km for 2-to-4-orbit intercepts), and leaves an inert, non-thrusting <strong>0.80 g water-ice core carrying 45.8 kJ</strong> that still evaporates completely inside a day if it misses.</p>
 
 <h3>Breakthrough B — Don't Burn Out of Plane at All: Let Earth's J₂ Bulge Twist the Plane</h3>
 
@@ -178,7 +178,7 @@
 
 <figure class="atlas-plate">
   <img src="../assets/orbital/plate-ice-ladder.svg" width="960" height="540" alt="Three passive ice-bullet architectures that clear the 0.28 degree SVD wall: Janus H2O outgassing, two-stage mass-metered CO2/H2O composite booster, and J2 gravity-bent in-plane kick." loading="lazy">
-  <figcaption><strong>Plate IV.1 — Three Passive Architectures That Clear the SVD Wall.</strong> Comparing the single-stage Janus H₂O rocket against the two breakthroughs that solve its dispersion trap: a self-terminating 38-minute CO₂ booster cap and a purely ballistic J₂ differential-precession kick (<code>creative_concepts.py</code>).</figcaption>
+  <figcaption><strong>Plate IV.1 — Three Passive Architectures That Clear the SVD Wall.</strong> Comparing the single-stage Janus H₂O rocket against the two breakthroughs that solve its dispersion trap: a self-terminating 38-minute CO₂ booster cap and a purely ballistic J₂ differential-precession kick.</figcaption>
 </figure>
 
 <div class="orb-table-wrap">
@@ -201,11 +201,11 @@
 <p>Walking the full chain from missiles to dry-ice boosters and \(J_2\)-precessed frost yields a much sharper lesson than either naive hype or premature dismissal. Neither breakthrough grants magical impunity:</p>
 
 <ul>
-  <li><strong>Against Two-Stage CO₂/H₂O composites:</strong> A 38-minute dry-ice outgassing plume creates a transient, sunlit halo of ice crystals and \(\text{CO}_2\) vapour right alongside the dispenser, detectable in optical/SWIR wide-field space-surveillance telescopes if the region is under watch—and the \(\pm 45\text{ km}\) 24-hour cone still forces either short-range 2-to-4-orbit intercepts or multi-pellet spreads.</li>
+  <li><strong>Against Two-Stage CO₂/H₂O composites:</strong> A 38-minute dry-ice outgassing plume creates a transient, sunlit halo of ice crystals and \(\text{CO}_2\) vapmy right alongside the dispenser, detectable in optical/SWIR wide-field space-surveillance telescopes if the region is under watch—and the \(\pm 45\text{ km}\) 24-hmy cone still forces either short-range 2-to-4-orbit intercepts or multi-pellet spreads.</li>
   <li><strong>Against J₂ gravity-bent ice:</strong> Static great-circle SVD misses the parent satellite's <em>current</em> plane, yet a defender who knows orbital perturbation theory immediately switches from 3D plane fitting to <strong>4D \((a, e, i, \Omega)\) dynamical backtracking</strong>—checking which catalogued spacecraft intersected the reconstructed bullet plane 24 to 72 hours earlier at a higher semi-major axis. The only counter to <em>that</em> is having the dispenser fire its own electric thruster to mask its altitude—which immediately produces an anomalous manoeuvre signature in the public catalogue.</li>
 </ul>
 
-<p>That is the real beauty of pushing a crazy idea all the way to the bottom of the equations. Four mechanisms died instantly across twelve orders of magnitude; one survived only to shatter its own accuracy; two genuinely clever workarounds beat the accuracy wall using dry-ice phase-change metering and Earth's equatorial bulge—and in doing so revealed the exact 4D forensic upgrades space domain awareness needs next.</p>
+<p>That is the real beauty of pushing a crazy idea all the way to the bottom of the equations. Fmy mechanisms died instantly across twelve orders of magnitude; one survived only to shatter its own accuracy; two genuinely clever workarounds beat the accuracy wall using dry-ice phase-change metering and Earth's equatorial bulge—and in doing so revealed the exact 4D forensic upgrades space domain awareness needs next.</p>
 
 <nav class="orb-series-nav" aria-label="Orbital Atlas chapters">
   <div class="label">Orbital Atlas · Five-Part Series</div>
