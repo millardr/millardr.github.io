@@ -25,3 +25,11 @@
 .prose .ms-note p{font-size:inherit}.prose .ms-note p:first-child{margin-top:0}.prose .ms-note p:last-child{margin-bottom:0}
 .prose .ms-code{white-space:pre-wrap;overflow-wrap:anywhere;margin:1.6rem 0;line-height:1.65;background:#141516;color:#f6e6ca;padding:clamp(.8rem,2vw,1.6rem);border-radius:4px;font-size:.82rem}
 @media(max-width:660px){.ms-lab [data-inputs]{grid-template-columns:1fr 1fr}.ms-lab label:first-child{grid-column:span 2}.ms-lab .ms-body>div:nth-child(2){order:2;flex-basis:100%}.ms-lab .ms-tick em{flex-basis:100%;order:2}.prose .ms-parts{font-size:.74rem}}
+
+.hero.short canvas.field{opacity:.45}
+#voyage-lab [data-inputs]{grid-template-columns:repeat(2,minmax(0,1fr))}
+#voyage-lab [data-footprint]{display:grid;grid-template-columns:1fr;gap:7px;margin:1.3rem 0;background:repeating-linear-gradient(to right,#303336 0,#303336 1px,transparent 1px,transparent 25%);border-right:1px solid #3e4245}
+#voyage-lab [data-footprint]>*{height:13px;background:#72bfd8;display:block}
+#voyage-lab [data-footprint] b{background:#f7a449}
+#voyage-lab button{margin-top:1rem}
+@media(max-width:660px){#voyage-lab label:first-child{grid-column:auto}#voyage-lab [data-inputs]{grid-template-columns:1fr}}

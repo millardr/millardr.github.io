@@ -133,7 +133,7 @@
     },
     // Start MH370 extensions
     {
-      id: 'mh370-2', domain: 'abyssal', kind: 'essay', x: 0.16, y: 0.845, r: 7.8,
+      id: 'mh370-2', domain: 'abyssal', kind: 'essay', x: 0.168, y: 0.827, r: 7.8,
       title: "MH370, Part 2 · Testing my own search area",
       short: 'MH370 · II',
       href: 'abyssal/mh370-case-study-part-2.html',
@@ -142,13 +142,22 @@
       tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370', 'sonar and probability'],
     },
     {
-      id: 'mh370-3', domain: 'abyssal', kind: 'essay', x: 0.254, y: 0.823, r: 7.8,
+      id: 'mh370-3', domain: 'abyssal', kind: 'essay', x: 0.266, y: 0.814, r: 7.8,
       title: "MH370, Part 3 · Where did Ocean Infinity look?",
       short: 'MH370 · III',
       href: 'abyssal/mh370-case-study-part-3.html',
       meta: 'ABYSSAL · Ocean Infinity',
       desc: "I tried to reconstruct the latest search from the ship’s movements. In a year I could check, I put a third of the area in the wrong place.",
       tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370', 'ocean infinity'],
+    },
+    {
+      id: 'mh370-4', domain: 'abyssal', kind: 'essay', x: 0.096, y: 0.967, r: 7.8,
+      title: "MH370, Part 4 · Can we follow the ship underwater?",
+      short: 'MH370 · IV',
+      href: 'abyssal/mh370-case-study-part-4.html',
+      meta: 'ABYSSAL · Following the ship',
+      desc: "I hid six hours of vessel positions, looked for lights from orbit and tried to put the underwater vehicles back on the map.",
+      tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370', 'following the ship'],
     },
     // End MH370 extensions
     {
@@ -232,6 +241,7 @@
     // MH370 connections
     ['mh370', 'mh370-2', 'weak-signals'],
     ['mh370-2', 'mh370-3', 'weak-signals'],
+    ['mh370-3', 'mh370-4', 'weak-signals'],
     // End connections
     ['mh370', 'abyssal-hub', 'correlated-risk'],
     ['abyssal-hub', 'note-fifth', 'correlated-risk'],
@@ -261,7 +271,7 @@
   ];
 
   const FILTERS = [
-    { key: 'all', label: 'All (19)' },
+    { key: 'all', label: `All (${NODES.length})` },
     { key: 'correlated-risk', label: 'Correlated Risk' },
     { key: 'weak-signals', label: 'Weak Signals & RF' },
     { key: 'optimisation', label: 'Optimisation & CFD' },
@@ -276,6 +286,7 @@
     return [s1 - Math.floor(s1), s2 - Math.floor(s2), 0.5 + (i % 3) * 0.45, 0.10 + (i % 5) * 0.04];
   });
 
+  const mhParts = NODES.filter(n => /^mh370(?:-\d+)?$/.test(n.id));
   const byId = Object.fromEntries(NODES.map((n) => [n.id, n]));
   const relHref = (href) => DEPTH + href;
 
@@ -294,7 +305,7 @@
         <div class="rmap-bar">
           <div class="rmap-title">
             <strong>Research Cartography</strong>
-            <span>Interactive Site Map · 19 Investigations &amp; Sims</span>
+            <span>Interactive Site Map · ${NODES.length} Investigations &amp; Sims</span>
           </div>
           <div class="rmap-tools">
             <input class="rmap-search" type="search" placeholder="Search (ice, nozzle, MH370…)" aria-label="Filter research map">
@@ -346,6 +357,7 @@
             <!-- More MH370 -->
             <a href="${relHref('abyssal/mh370-case-study-part-2.html')}">MH370 2 · Sonar and probability</a>
             <a href="${relHref('abyssal/mh370-case-study-part-3.html')}">MH370 3 · Ocean Infinity</a>
+            <a href="${relHref('abyssal/mh370-case-study-part-4.html')}">MH370 4 · Following the ship</a>
             <!-- End MH370 -->
             <a href="${relHref('abyssal/index.html')}">ABYSSAL Overview</a>
             <a href="${relHref('abyssal/engines.html')}">16 Signal Engines</a>
@@ -420,6 +432,17 @@
       const padX = Math.max(46, w * 0.085);
       const padTop = Math.max(38, h * 0.10);
       const padBot = Math.max(54, h * 0.14);
+      const part = mhParts.indexOf(n);
+      if (part >= 0 && /mh\s*370/i.test(query)) {
+        const step = (w - 2 * padX) / Math.max(1, mhParts.length - 1);
+        return [padX + part * step, h - padBot];
+      }
+      if (part >= 0 && w < 640) {
+        const first = Math.min(3, mhParts.length);
+        const end = Math.min(w * 0.43, 190);
+        const base = Math.max(26, w * 0.079);
+        return [base + (part % first) * (end - base) / (first - 1), h - padBot - (part < first ? 40 : 0)];
+      }
       return [padX + n.x * (w - padX * 2), padTop + n.y * (h - padTop - padBot)];
     }
 
@@ -546,11 +569,14 @@
             : '500 10.5px "Inter", system-ui, sans-serif';
           ctx.textAlign = 'center';
           const ly = y + n.r + 14;
-          const tw = ctx.measureText(n.short).width;
+          const part = mhParts.indexOf(n);
+          const concise = part >= 0 && w < (/mh\s*370/i.test(query) ? 530 : 960);
+          const label = concise ? n.short.split(' · ').pop() : n.short;
+          const tw = ctx.measureText(label).width;
           ctx.fillStyle = 'rgba(7, 10, 17, 0.88)';
           ctx.fillRect(x - tw / 2 - 4, ly - 10, tw + 8, 13);
           ctx.fillStyle = isSel ? '#fff4d4' : (ok ? '#dce4f2' : '#65738c');
-          ctx.fillText(n.short, x, ly);
+          ctx.fillText(label, x, ly);
         }
       }
 
