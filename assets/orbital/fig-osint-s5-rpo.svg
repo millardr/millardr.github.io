@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="img" aria-labelledby="s5-t s5-d">
+  <title id="s5-t">Stream 5: Inverse RPO Tomography — Inferring Hidden Mass From Inspector Dwell Time</title>
+  <desc id="s5-d">Standoff-distance R^4 scaling of 5-sigma inspection dwell time showing how public TLE loiter duration reveals whether a target is unmasked, lightly moderated, or heavily moderated.</desc>
+  <rect width="960" height="430" fill="#0a0f1a"/>
+  <rect x="14" y="14" width="932" height="402" fill="none" stroke="#c9a55c" stroke-opacity="0.22"/>
+
+  <text x="42" y="46" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="10.2" letter-spacing="1.6">STREAM 5 · WATCHING THE WATCHERS — INVERSE RPO DWELL-TIME TOMOGRAPHY (t_5σ ∝ R⁴)</text>
+  <text x="42" y="73" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21">You don’t need a classified detector: measure how long the inspector had to loiter</text>
+
+  <g font-family="JetBrains Mono, monospace" font-size="9.8" fill="#7c8da6">
+    <text x="58" y="124">PUBLIC TLE STANDOFF</text>
+    <text x="235" y="124">UNMASKED / BARE</text>
+    <text x="445" y="124">100 kg CH₂-B MASK</text>
+    <text x="690" y="124">250 kg CH₂-B MASK</text>
+  </g>
+  <line x1="42" y1="134" x2="918" y2="134" stroke="#c9a55c" stroke-opacity="0.3"/>
+  <rect x="42" y="140" width="876" height="42" fill="#0e1626"/><text x="58" y="166" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">30 m standoff</text><text x="235" y="166" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="11">2.8 min</text><text x="445" y="166" fill="#f0d998" font-family="JetBrains Mono, monospace" font-size="11">34.6 min (0.6 h)</text><text x="690" y="166" fill="#f09284" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">4.4 hrs (0.2 d)</text><rect x="42" y="194" width="876" height="42" fill="#111b2e"/><text x="58" y="220" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">60 m standoff</text><text x="235" y="220" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="11">44.8 min</text><text x="445" y="220" fill="#f0d998" font-family="JetBrains Mono, monospace" font-size="11">553.6 min (9.2 h)</text><text x="690" y="220" fill="#f09284" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">71.2 hrs (3.0 d)</text><rect x="42" y="248" width="876" height="42" fill="#0e1626"/><text x="58" y="274" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">100 m standoff</text><text x="235" y="274" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="11">345.7 min</text><text x="445" y="274" fill="#f0d998" font-family="JetBrains Mono, monospace" font-size="11">4271.6 min (71.2 h)</text><text x="690" y="274" fill="#f09284" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">549.2 hrs (22.9 d)</text>
+
+  <rect x="42" y="316" width="876" height="68" fill="#0d1525" stroke="#8eb8e0" stroke-opacity="0.32"/>
+  <text x="58" y="340" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700">PUBLIC PROXY RULE FOR SHELL-GAME CLUSTERS</text>
+  <text x="58" y="362" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14.5">Inspector clears bus in &lt;15 min at 30 m → inert dummy or unmasked. Inspector parks for 4+ hrs (or 3 days at 60 m) OR target fires keep-out Δv → high-priority masked payload.</text>
+
+  <text x="42" y="404" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="9">SOURCE: KESSLER_SIM/SPACE_NUKE_OSINT.PY (STREAM 5) COUPLED TO SIM 8 NEUTRONICS · R⁴ SCALING FROM 1/R² FLUX SQUARED</text>
+</svg>

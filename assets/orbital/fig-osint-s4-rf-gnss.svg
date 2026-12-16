@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 445" role="img" aria-labelledby="s4-t s4-d">
+  <title id="s4-t">Stream 4: SatNOGS Eclipse Carrier Drift and GNSS-RO Plasma Wake Limits</title>
+  <desc id="s4-d">Left: 2.2 GHz eclipse oscillator drift vs 10 Hz SatNOGS FFT resolution. Right: L1 GNSS-RO phase delay for passive wake vs active electric thruster plumes against 0.5 mm COSMIC-2 noise.</desc>
+  <rect width="960" height="445" fill="#0a0f1a"/>
+  <rect x="14" y="14" width="932" height="417" fill="none" stroke="#c9a55c" stroke-opacity="0.22"/>
+
+  <text x="42" y="46" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="10.2" letter-spacing="1.6">STREAM 4 · ENCRYPTED CARRIER CLOCK FORENSICS &amp; GNSS-RO PLASMA WAKE STRESS TEST</text>
+  <text x="42" y="73" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21">Amateur SDRs read a rad-hard clock through encryption; passive wakes vanish in GNSS-RO</text>
+
+  <text x="42" y="116" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.6">LEFT · 2.2 GHz ECLIPSE DRIFT (LOG Hz)</text>
+  <line x1="127.0" y1="130" x2="127.0" y2="375" stroke="#c9a55c" stroke-dasharray="4,4"/>
+  <text x="132.0" y="370" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="8.6">10 Hz SatNOGS bin</text>
+  <text x="42" y="160" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14">COTS CubeSat TCXO (±2.0 ppm / eclipse)</text><rect x="42" y="170" width="309.7" height="18" fill="#d96b59" fill-opacity="0.88"/><text x="359.7" y="183" fill="#d96b59" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700">4400.0 Hz (440.0 bins)</text><text x="42" y="232" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14">Military Tactical OCXO (±0.05 ppm)</text><rect x="42" y="242" width="173.5" height="18" fill="#e69f00" fill-opacity="0.88"/><text x="223.5" y="255" fill="#e69f00" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700">110.0 Hz (11.0 bins)</text><text x="42" y="304" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14">Space Rad-Hard USO (±0.002 ppm)</text><rect x="42" y="314" width="54.7" height="18" fill="#8fd4b2" fill-opacity="0.88"/><text x="104.7" y="327" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="9.6" font-weight="700">4.4 Hz (0.44 bins)</text>
+
+  <line x1="482" y1="104" x2="482" y2="395" stroke="#9eb0c9" stroke-opacity="0.2"/>
+
+  <text x="505" y="116" fill="#f09284" font-family="JetBrains Mono, monospace" font-size="9.6">RIGHT · L1 GNSS-RO PHASE DELAY (LOG mm)</text>
+  <line x1="688.5" y1="130" x2="688.5" y2="375" stroke="#8fd4b2" stroke-dasharray="4,4"/>
+  <text x="693.5" y="370" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="8.6">0.5 mm COSMIC-2 floor</text>
+  <text x="505" y="160" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13.5">Passive Sleeper Charging Wake (n_e=1e11 m⁻³, L=3 m)</text><rect x="505" y="170" width="46.8" height="18" fill="#d96b59" fill-opacity="0.88"/><text x="559.8" y="183" fill="#d96b59" font-family="JetBrains Mono, monospace" font-size="9.4" font-weight="700">0.00487 mm</text><text x="505" y="202" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="8.6">SNR vs COSMIC-2 (0.5 mm): 0.00974 · DEAD END</text><text x="505" y="232" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13.5">Active 5 kW Hall Thruster Plume (n_e=2e13 m⁻³, L=15 m)</text><rect x="505" y="242" width="250.8" height="18" fill="#8eb8e0" fill-opacity="0.88"/><text x="763.8" y="255" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.4" font-weight="700">4.87 mm</text><text x="505" y="274" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="8.6">SNR vs COSMIC-2 (0.5 mm): 9.74 · VIABLE (IF INTERSECTED)</text><text x="505" y="304" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13.5">Active 50 kW Nuclear-Electric Plume (n_e=1.5e14 m⁻³, L=25 m)</text><rect x="505" y="314" width="325.3" height="18" fill="#8fd4b2" fill-opacity="0.88"/><text x="838.3" y="327" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="9.4" font-weight="700">60.9 mm</text><text x="505" y="346" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="8.6">SNR vs COSMIC-2 (0.5 mm): 122 · VIABLE (IF INTERSECTED)</text>
+
+  <text x="42" y="416" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="9">SOURCE: KESSLER_SIM/SPACE_NUKE_OSINT.PY (STREAM 4) · ΔL = 40.3 ΔTEC / f² AT L1 (1.57542 GHz)</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" role="img" aria-labelledby="s3-t s3-d">
+  <title id="s3-t">Stream 3: 35-Minute Eclipse Cooling Curves and CH2-B Thermal Inertia Delta</title>
+  <desc id="s3-d">Radiative cooling ODE trajectories during a 35-minute Earth eclipse at 2,000 km comparing dead metal, live metal, live CH2-B moderated, and RTG spacecraft.</desc>
+  <rect width="960" height="460" fill="#0a0f1a"/>
+  <rect x="14" y="14" width="932" height="432" fill="none" stroke="#c9a55c" stroke-opacity="0.22"/>
+
+  <text x="42" y="46" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="10.2" letter-spacing="1.6">STREAM 3 · ECLIPSE THERMAL FORENSICS (35-MINUTE SHADOW PASS AT 2,000 km)</text>
+  <text x="42" y="73" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21">Active reactors glow at 573 K; 250 kg of CH₂-B leaves a subtle +3.4 K thermal-inertia tell</text>
+
+  <rect x="75" y="120" width="460" height="260" fill="#0d1525" stroke="#9eb0c9" stroke-opacity="0.25"/>
+  <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7c8da6" text-anchor="end">
+    <text x="67" y="124">345 K</text>
+    <text x="67" y="254.0">312 K</text>
+    <text x="67" y="384">280 K</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7c8da6" text-anchor="middle">
+    <text x="75" y="398">0 min (Entry)</text>
+    <text x="305.0" y="398">17.5 min</text>
+    <text x="535" y="398">35 min (Exit)</text>
+  </g>
+  <polyline fill="none" stroke="#7c8da6" stroke-width="2.4" points="75.0,320.0 121.0,324.0 167.0,327.6 213.0,331.2 259.0,335.2 305.0,338.8 351.0,342.4 397.0,345.6 443.0,349.2 489.0,352.8 535.0,356.0"/><polyline fill="none" stroke="#8eb8e0" stroke-width="2.4" points="75.0,300.0 121.0,304.0 167.0,307.6 213.0,311.6 259.0,315.2 305.0,318.8 351.0,322.4 397.0,326.0 443.0,329.6 489.0,332.8 535.0,336.4"/><polyline fill="none" stroke="#8fd4b2" stroke-width="2.4" points="75.0,300.0 121.0,302.4 167.0,304.8 213.0,307.2 259.0,309.2 305.0,311.6 351.0,314.0 397.0,316.0 443.0,318.4 489.0,320.4 535.0,322.8"/><polyline fill="none" stroke="#e69f00" stroke-width="2.4" points="75.0,160.0 121.0,164.0 167.0,168.0 213.0,172.0 259.0,175.6 305.0,179.6 351.0,183.2 397.0,186.8 443.0,190.4 489.0,194.0 535.0,197.6"/>
+
+  <rect x="565" y="120" width="353" height="260" fill="#0e1626" stroke="#c9a55c" stroke-opacity="0.3"/>
+  <text x="582" y="146" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700">ECLIPSE EXIT TEMPERATURES (ODE)</text>
+  <text x="582" y="176" fill="#f09284" font-family="JetBrains Mono, monospace" font-size="9.6">• 50 kW Reactor (off-scale): 572.8 K</text>
+  <text x="582" y="200" fill="#e69f00" font-family="JetBrains Mono, monospace" font-size="9.6">━ 2 kW RTG Bus: 325.6 K (ΔT −9.4 K)</text>
+  <text x="582" y="224" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="9.6">━ Live + 250 kg CH₂-B: 294.3 K (−5.7 K)</text>
+  <text x="582" y="248" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.6">━ Live Metal Bus (Al): 290.9 K (−9.1 K)</text>
+  <text x="582" y="272" fill="#9eb0c9" font-family="JetBrains Mono, monospace" font-size="9.6">━ Dead Metal Bus (0 W): 286.0 K (−9.0 K)</text>
+
+  <line x1="582" y1="292" x2="900" y2="292" stroke="#9eb0c9" stroke-opacity="0.22"/>
+  <text x="582" y="316" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13.8">CH₂-B’s 2,300 J/kg·K heat capacity cuts</text>
+  <text x="582" y="334" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13.8">cooling by 37% (+3.4 K exit delta)—</text>
+  <text x="582" y="352" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13.8">real in space LWIR, marginal from ground.</text>
+
+  <text x="42" y="434" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="9">SOURCE: KESSLER_SIM/SPACE_NUKE_OSINT.PY (STREAM 3) · C_th dT/dt = P_int − εσAT⁴ (ε = 0.80, A = 12 m²)</text>
+</svg>

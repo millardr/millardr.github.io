@@ -104,7 +104,7 @@ def theme_of(out: str) -> str:
         return "orbital-rf"
     if out == "orbital/02-where-space-breaks.html":
         return "orbital-kessler"
-    if out in ("orbital/03-bullets-of-steel-and-ice.html", "orbital/04-ice-bullets.html", "orbital/05-the-magnetic-bottle.html", "orbital/06-holding-the-sky-hostage.html"):
+    if out in ("orbital/03-bullets-of-steel-and-ice.html", "orbital/04-ice-bullets.html", "orbital/05-the-magnetic-bottle.html", "orbital/06-holding-the-sky-hostage.html", "orbital/07-osint-forensics.html"):
         return "orbital-ice"
     return "site"
 
@@ -449,7 +449,8 @@ NAV = {
                 ("part3", "orbital/03-bullets-of-steel-and-ice.html", "III · ASAT"),
                 ("part4", "orbital/04-ice-bullets.html", "IV · Ice"),
                 ("part5", "orbital/05-the-magnetic-bottle.html", "V · Bottle"),
-                ("part6", "orbital/06-holding-the-sky-hostage.html", "VI · Hostage")],
+                ("part6", "orbital/06-holding-the-sky-hostage.html", "VI · Hostage"),
+                ("part7", "orbital/07-osint-forensics.html", "VII · OSINT")],
 }
 
 

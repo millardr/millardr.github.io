@@ -107,12 +107,17 @@
  "_pages/orbital/06-holding-the-sky-hostage.html": {
   "modified": "2026-12-16",
   "published": "2026-12-16",
-  "sha": "acade05a0e076d4d"
+  "sha": "f85f19538a7897d0"
+ },
+ "_pages/orbital/07-osint-forensics.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "845e34c5c78b2966"
  },
  "_pages/orbital/index.html": {
   "modified": "2026-12-16",
   "published": "2026-12-14",
-  "sha": "b855e8885ed34c03"
+  "sha": "cd9ef35883a52300"
  },
  "_pages/projects.html": {
   "modified": "2026-12-16",

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 465" role="img" aria-labelledby="s1-t s1-d">
+  <title id="s1-t">Stream 1: Distributed Geiger Counter — Commercial EO Salt Noise SNR vs Conjunction Distance</title>
+  <desc id="s1-d">Log-log plot comparing 100-frame stacked SNR for an active 50 kW space reactor vs a cold passive nuclear payload across raw L0, L1C QA bitmask, and smoothed RGB imagery.</desc>
+  <rect width="960" height="465" fill="#0a0f1a"/>
+  <rect x="14" y="14" width="932" height="437" fill="none" stroke="#c9a55c" stroke-opacity="0.22"/>
+
+  <text x="42" y="46" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="10.2" letter-spacing="1.6">STREAM 1 · THE SKY AS A DISTRIBUTED GEIGER COUNTER (N = 100 STACKED EO CONJUNCTIONS)</text>
+  <text x="42" y="73" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21">A dead end for cold payloads—an un-jammable detector for active nuclear reactors</text>
+
+  <rect x="80" y="120" width="440" height="260" fill="#0d1525" stroke="#9eb0c9" stroke-opacity="0.25"/>
+  <line x1="80" y1="205.8" x2="520" y2="205.8" stroke="#8fd4b2" stroke-dasharray="4,4"/>
+  <text x="514" y="199.8" text-anchor="end" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="8.8">5σ DETECTION THRESHOLD</text>
+
+  <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7c8da6" text-anchor="end">
+    <text x="72" y="124">10⁴</text>
+    <text x="72" y="228.0">10⁰</text>
+    <text x="72" y="332.0">10⁻⁴</text>
+    <text x="72" y="384">10⁻⁶</text>
+  </g>
+  <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7c8da6" text-anchor="middle">
+    <text x="80" y="398">30 m</text>
+    <text x="171.2" y="398">100 m</text>
+    <text x="345.6" y="398">1 km</text>
+    <text x="520" y="398">10 km</text>
+  </g>
+
+  <polyline fill="none" stroke="#f0d998" stroke-width="2.4" points="80.0,141.8 171.2,155.3 293.1,173.6 345.6,181.5 398.1,189.8 467.5,202.8 520.0,215.4"/>
+  <polyline fill="none" stroke="#8eb8e0" stroke-width="2.2" points="80.0,147.7 171.2,161.3 293.1,179.5 345.6,187.4 398.1,195.8 467.5,208.7 520.0,221.3"/>
+  <polyline fill="none" stroke="#cc79a7" stroke-width="1.8" stroke-dasharray="5,3" points="80.0,161.5 171.2,175.1 293.1,193.4 345.6,201.3 398.1,209.6 467.5,222.6 520.0,235.2"/>
+  <polyline fill="none" stroke="#d96b59" stroke-width="2.2" points="80.0,328.0 171.2,380.0 293.1,380.0 345.6,380.0 398.1,380.0 467.5,380.0 520.0,380.0"/>
+
+  <!-- Right diagnostic panel -->
+  <rect x="556" y="120" width="362" height="260" fill="#0e1626" stroke="#c9a55c" stroke-opacity="0.3"/>
+  <text x="574" y="146" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="700">SIGNAL-TO-NOISE VERDICT (50 ms CMOS)</text>
+
+  <text x="574" y="176" fill="#f0d998" font-family="JetBrains Mono, monospace" font-size="9.6">━ 50 kW Reactor · Raw L0 dark frame</text>
+  <text x="574" y="194" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.6">━ 50 kW Reactor · L1C QA bitmask (35%)</text>
+  <text x="574" y="212" fill="#cc79a7" font-family="JetBrains Mono, monospace" font-size="9.6">┅ 50 kW Reactor · L1C 3×3 smoothed (3%)</text>
+  <text x="574" y="230" fill="#d96b59" font-family="JetBrains Mono, monospace" font-size="9.6">━ Cold Payload (10⁶/s) · Raw L0</text>
+
+  <line x1="574" y1="248" x2="900" y2="248" stroke="#9eb0c9" stroke-opacity="0.22"/>
+  <text x="574" y="272" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14">• <tspan fill="#8fd4b2">Active 50 kW reactor:</tspan> hits 5σ at 2 km in</text>
+  <text x="574" y="290" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14">  just 17 frames via L1C QA bitmasks (167 at 5 km).</text>
+  <text x="574" y="318" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14">• <tspan fill="#f09284">Cold payload:</tspan> 6.4×10⁻⁹ hits/frame at 1 km.</text>
+  <text x="574" y="336" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="14">  Requires 3.7×10¹⁷ frames. Clean dead end.</text>
+  <text x="574" y="362" fill="#9eb0c9" font-family="JetBrains Mono, monospace" font-size="8.8">Filter inversion recovers 11.7× SNR over RGB</text>
+
+  <text x="42" y="438" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="9">SOURCE: KESSLER_SIM/SPACE_NUKE_OSINT.PY (STREAM 1) · PLANETSCOPE/SENTINEL-2 4 cm² CMOS, 0.60 HITS/FRAME QUIET LEO BG</text>
+</svg>

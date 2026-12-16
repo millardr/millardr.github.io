@@ -203,6 +203,13 @@
   "theme": "orbital-ice"
  },
  {
+  "slug": "orbital-07-osint-forensics",
+  "title": "Five Ways to Read a Satellite From the Ground · The Magnetic Bottle, Part III · Rory Millard",
+  "desc": "Testing five counter-intuitive open-source physics streams for inferring what an anomalous high-LEO spacecraft is, what it does, how it works, and why it is there: commercial EO salt-noise stacking, SRP and polhode mass tomography, eclipse thermal inertia, SatNOGS oscillator drift vs GNSS-RO wakes, and inverse RPO dwell-time tomography.",
+  "kicker": "Orbital Atlas · Chapter V, Part III",
+  "theme": "orbital-ice"
+ },
+ {
   "slug": "orbital-index",
   "title": "Orbital Atlas — Crowded Skies, Correlated Risk & Space Resilience",
   "desc": "A five-part computational physics series examining dual-use satellite constellations, heavy-chunk Kessler criticality across the solar cycle, correlated risk in proposed million-satellite clusters, kinetic attrition, non-Keplerian ice projectiles, and vacuum nuclear radiation belts.",
