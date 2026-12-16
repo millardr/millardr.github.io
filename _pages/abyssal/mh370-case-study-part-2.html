@@ -13,9 +13,11 @@
   "kicker": "<span>ABYSSAL · MH370</span><span class=\"lv\">Case study · Part 2</span>",
   "h1": "MH370, Part 2. Testing my own search area",
   "dek": "I went back to the satellite messages, the last eight seconds of the flight record and five billion pixels of sonar imagery. The first thing I found was a hole in my own search.",
-  "meta": "<span><b>December 2026</b></span><span>Eleven chapters · Probability maps and sonar atlas</span>",
+  "meta": "<span><b>December 2026</b></span><span>Interactive probability map · Eleven chapters and a sonar atlas</span>",
   "assets": [
-    "mh370-part-2.css"
+    "mh370-part-2.css",
+    "mh370-map.css",
+    "mh370-map.js"
   ]
 }
 -->
@@ -39,7 +41,7 @@
   <div class="t">Where I got to</div>
   <ul>
     <li><b>I have not located MH370.</b> I found no sonar contact that I could identify as the aircraft. There is no small area here to which I can attach a high probability of finding it.</li>
-    <li><b><a href="#posterior">The new probability map</a>.</b> Half the probability within the mapped corridor fits in 48,392 km². Nine tenths takes 365,157 km². The model leaves 14.88% outside the grid, so half of <em>all</em> the probability takes 84,132 km².</li>
+    <li><b><a href="#experimental-map">Explore the new probability map</a>.</b> Half the probability within the mapped corridor fits in 48,392 km². Nine tenths takes 365,157 km². The model leaves 14.88% outside the grid, so half of <em>all</em> the probability takes 84,132 km².</li>
     <li><b>My four old areas now hold 8.12%.</b> They held 12.11% in November. A single 1,000 km² rectangle in the best of the shapes I tried holds 3.54% before allowing for detection.</li>
     <li><b>Two patches near 35°S deserve a records check.</b> They cover about 86 and 76 km². In their interiors I found no non-zero return in any of four public image products. There are good reasons to think later search work could have reached them.</li>
     <li><b>My old southern target survives as a question about difficult terrain.</b> Parts look quite different in two views of the same ground. Other parts remain dark in both. I can now say which pictures I would ask to see at full resolution, and why.</li>
@@ -50,6 +52,104 @@
 <p>There were 239 people aboard Malaysia Airlines flight MH370. For their families the distinction between a possible route and a discovery matters rather more than it does to somebody reading a plot. I have kept the exact locations of unverified seabed contacts out of the illustrations. Every image of the bottom in this article is an observation of the seabed. Any flight drawn over it is a calculation.</p>
 
 <figure class="shot bleed" id="probability"><img src="../assets/abyssal/mh370-2/posterior.webp" width="1800" height="1236" alt="The probability ribbon runs from south of Java into the southern Indian Ocean. In the southern detail, bright bands cross the edges of the reconstructed search coverage." loading="lazy"><figcaption><b>The new ABYSSAL map.</b> Brighter colours mean more probability in a square kilometre, on a logarithmic scale. The hard edges in the southern detail come from my model of earlier searches. <a href="#posterior">How to read the map and its limits ↓</a></figcaption></figure>
+
+<h3 id="experimental-map">Try the calculation</h3>
+
+<p>Start by turning off <b>Australian-led survey</b>. Watch the change in the area that holds half the probability. Then turn it on again and try lower detection. I get very different answers from the same satellite data. You can also measure an area of your own.</p>
+
+<section id="m2-map" aria-label="Explore the MH370 probability model" data-dir="../assets/abyssal/mh370-2/atlas/" aria-busy="true">
+  <div class="m2m-head">
+    <div><strong><i></i> ABYSSAL</strong><span>MH370 &nbsp; / &nbsp; Model replay</span></div>
+    <div><button type="button" data-id="copy" aria-expanded="false" disabled>Link</button><button type="button" data-id="undo" disabled>Undo</button><button type="button" data-id="reset">Reset</button></div>
+  </div>
+  <div class="m2m-url" data-id="share" hidden><a href="#experimental-map" data-id="permalink">Open this combination</a><span>Copy the link to replay the same assumptions.</span></div>
+  <div class="m2m-content">
+    <form class="m2m-inputs" autocomplete="off">
+      <label class="m2m-field">Flight model
+        <select data-id="flight" aria-label="Flight model">
+          <option value="r">Reference mixture</option>
+          <option value="s">Mainly steady</option>
+          <option value="t">Mainly changing</option>
+          <option value="b">Arc length alone</option>
+        </select>
+      </label>
+      <div class="m2m-note" data-id="weight">80% steady, 15% changing, 5% broad.</div>
+      <fieldset>
+        <legend>Evidence used</legend>
+        <label><input data-id="terminal" type="checkbox" checked>Last two frequencies</label>
+        <label><input data-id="surface" type="checkbox" checked>Surface search</label>
+        <label><input data-id="shield" type="checkbox" checked>Ocean Shield · 2014</label>
+        <label><input data-id="a" type="checkbox" checked>Australian-led survey</label>
+        <label><input data-id="b" type="checkbox" checked>Ocean Infinity · 2018</label>
+      </fieldset>
+      <label class="m2m-field">Seabed detection
+        <select data-id="detection" aria-label="Assumed seabed detection">
+          <option value="l">Lower · 75% / 70%</option>
+          <option value="c" selected>Reference · 95% / 90%</option>
+          <option value="h">Higher · 99% / 97%</option>
+        </select>
+      </label>
+      <div class="m2m-note">Australian-led / other surveys, before terrain adjustment.</div>
+      <label class="m2m-field">Outside before search
+        <select data-id="outsidePrior" aria-label="Probability outside before searches">
+          <option value="0">0%</option><option value="0.5">0.5%</option><option value="1">1%</option><option value="2" selected>2% · reference</option><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option>
+        </select>
+      </label>
+      <button class="m2m-all" data-id="before" type="button">Remove all searches</button>
+    </form>
+    <div class="m2m-main">
+      <div class="m2m-stage">
+        <div class="m2m-signal" role="status" data-id="notice">Loading the map…</div>
+        <button data-id="retry" type="button" hidden>Try again</button>
+        <div class="m2m-chart" data-id="chart" hidden>
+          <div class="m2m-toolbar">
+            <div class="m2m-group" role="group" aria-label="View">
+              <button type="button" data-id="density" aria-pressed="true">Density</button><button type="button" aria-pressed="false" data-id="regions">50 / 90%</button>
+            </div>
+            <button type="button" data-id="footprints" aria-pressed="false">Survey outlines</button>
+          </div>
+          <canvas data-id="plot" width="576" height="504" aria-label="Research probability map. Use arrows to move, plus and minus to zoom. Turn on Measure and use Enter to set two corners." tabindex="0">The following figures describe the modelled location probability.</canvas>
+          <div class="m2m-tools">
+            <div class="m2m-group"><button type="button" data-id="all" aria-pressed="true">Full arc</button><button data-id="south" type="button" aria-pressed="false">South</button></div>
+            <div class="m2m-group"><button type="button" data-id="zoomOut" aria-label="Zoom out">−</button><button type="button" data-id="zoomIn" aria-label="Zoom in">+</button></div>
+            <button type="button" data-id="measure" aria-pressed="false">Measure</button>
+          </div>
+          <div class="m2m-key" data-id="densityKey"><span>Probability per km²</span><div><i></i><div><span>≤10⁻⁹</span><span>10⁻⁷</span><span>10⁻⁵</span><span>≥10⁻⁴</span></div></div></div>
+          <div class="m2m-key" data-id="regionKey" hidden><span><b></b>50% mapped</span><span><b></b>Next 40%</span><span>Combined 90%</span></div>
+          <div class="m2m-key" data-id="supportKey" hidden>White lines show approximate survey edges at half coverage per display pixel. The 2014 line marks the whole assumed band. Disabled surveys stay visible. No 2025–26 outline.</div>
+          <div class="m2m-result" data-id="reading" hidden><span data-id="measurement" role="status"></span><button type="button" data-id="clear">Clear</button></div>
+        </div>
+      </div>
+      <div data-id="stats" class="m2m-stats" hidden aria-live="polite">
+        <div class="m2m-ledger"><span>On map <b data-id="mapped"></b></span><span>Outside <b data-id="outside"></b></span></div>
+        <div class="m2m-line"><i data-id="bar"></i></div>
+        <div class="m2m-matrix">
+          <span>Area required</span><span>50%</span><span>90%</span>
+          <span>Mapped only</span><b data-id="c50"></b><b data-id="c90"></b>
+          <span>All probability</span><b data-id="f50"></b><b data-id="f90"></b>
+        </div>
+        <div class="m2m-change" data-id="change"></div>
+      </div>
+    </div>
+  </div>
+  <div class="m2m-targets" data-id="targets" hidden>
+    <div><span>Four old areas</span><b data-id="four"></b></div>
+    <div><span>Two image gaps</span><b data-id="gaps"></b></div>
+    <div><span>Best scattered 1,000 km²</span><b data-id="ceiling"></b></div>
+  </div>
+  <details class="m2m-help">
+    <summary>How the controls change the map</summary>
+    <div>
+      <p><strong>Flight.</strong> Change the starting distribution. Each choice uses the same range reference. “Mainly” puts 95% in the named family and 5% in a broad alternative. Arc length alone uses the broad alternative throughout. The last pair of frequencies separately changes the assumed odds of extended travel by a factor of five.</p>
+      <p><strong>Searches.</strong> The surface estimate uses a smoothed reading of a search study. The underwater terms use one schematic 2014 band, four public image products pooled as one campaign and three possible 2018 boundaries. When two campaigns overlap I account for shared difficulty. The same ground can be hard to image twice. No evidence from ship tracks or unconfirmed contacts enters the map.</p>
+      <p><strong>Outside.</strong> Probability beyond the modelled ocean receives no penalty from these searches. Changing its initial weight changes the fraction I can map. It leaves the order of the squares within the map alone.</p>
+      <p><strong>Measure.</strong> Choose Measure, then drag a box or tap two corners. On a keyboard, focus the map and use the arrows and Enter. Measurements sum complete 4 km display pixels. They include only the represented probability and use the whole model as denominator. The 50% and 90% areas above use the original 1 km grid.</p>
+      <p>The maps replay 352 calculations in ABYSSAL with seven outside allocations each. The 4 km display averages retain density to within 0.20% relative precision before colour clipping. The orange and blue masks show the share of each pixel inside the original ranked sets. See <a href="#how-flight-enters">flight choices</a>, <a href="#survey-assumptions">search assumptions</a> and <a href="#outside-map">outside probability</a>.</p>
+    </div>
+  </details>
+  <div class="m2m-footer">Research model · No confirmed site <span>Relief · NOAA ETOPO 2022</span></div>
+</section>
+<noscript><p>JavaScript is required to change the model. The <a href="#probability">map</a>, <a href="#posterior">area tables</a> and assumptions are available in the article.</p></noscript>
 
 <nav class="m2-contents" aria-label="Reading routes">
   <p class="m2-eyebrow">Four ways through this investigation</p>
