@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-labelledby="f8-t f8-d">
+  <title id="f8-t">Simulation 8 &amp; 9: RPO Inspector Neutronics vs. CH2-B Masking &amp; Soyuz-2.1b Mass Budget</title>
+  <desc id="f8-d">Left: 5-sigma detection range for He-3 neutron and HPGe gamma detectors vs borated polyethylene mass. Right: Soyuz-2.1b/Fregat 1,750 kg mass budget to 2,000 km.</desc>
+  <rect width="960" height="470" fill="#0a0f1a"/>
+  <rect x="14" y="14" width="932" height="442" fill="none" stroke="#c9a55c" stroke-opacity="0.22"/>
+
+  <text x="42" y="46" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="10.2" letter-spacing="1.6">SIMULATIONS 8 &amp; 9 · RPO NUCLEAR VERIFICATION NEUTRONICS &amp; SLEEPER MASS BUDGET</text>
+  <text x="42" y="73" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="21">You can hide a live pit from a 10-minute pass—at the cost of 250 kg of CH₂-B</text>
+
+  <!-- Left plot frame -->
+  <text x="70" y="108" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.6">LEFT · 5σ DETECTION RANGE (10-MIN PASS, 4.5 kg Pu)</text>
+  <rect x="70" y="125" width="385" height="255" fill="#0d1525" stroke="#9eb0c9" stroke-opacity="0.25"/>
+  <line x1="70" y1="262.3" x2="455" y2="262.3" stroke="#d96b59" stroke-dasharray="4,4" stroke-opacity="0.7"/>
+  <text x="449" y="257.3" text-anchor="end" fill="#f09284" font-family="JetBrains Mono, monospace" font-size="8.8">30 m RPO standoff</text>
+
+  <!-- Y axis labels -->
+  <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7c8da6" text-anchor="end">
+    <text x="62" y="129">65 m</text>
+    <text x="62" y="256.5">32 m</text>
+    <text x="62" y="384">0 m</text>
+  </g>
+  <!-- X axis labels -->
+  <g font-family="JetBrains Mono, monospace" font-size="9" fill="#7c8da6" text-anchor="middle">
+    <text x="70" y="398">0 kg</text>
+    <text x="166.2" y="398">100 kg</text>
+    <text x="262.5" y="398">200 kg</text>
+    <text x="358.8" y="398">300 kg</text>
+    <text x="455.0" y="398">400 kg CH₂-B</text>
+  </g>
+
+  <polyline fill="none" stroke="#f0d998" stroke-width="2.4" points="70.0,149.3 94.1,185.8 118.1,210.1 166.2,242.3 214.4,263.1 262.5,278.0 310.6,289.8 358.8,298.8 406.9,306.2 455.0,312.5"/>
+  <polyline fill="none" stroke="#8eb8e0" stroke-width="2.4" points="70.0,218.8 94.1,249.4 118.1,269.0 166.2,293.7 214.4,309.4 262.5,320.0 310.6,328.2 358.8,334.5 406.9,339.6 455.0,343.5"/>
+
+  <!-- Legend left -->
+  <text x="82" y="147" fill="#f0d998" font-family="JetBrains Mono, monospace" font-size="9.2">━ Cryo-HPGe 414 keV γ (58.8 m → 17.2 m)</text>
+  <text x="82" y="163" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.2">━ Moderated He-3 n⁰ (41.1 m → 9.3 m)</text>
+  <text x="82" y="368" fill="#9eb0c9" font-family="JetBrains Mono, monospace" font-size="8.6">At 30 m: 0 kg = 2.8 min · 250 kg = 267 min (4.4 h)</text>
+
+  <!-- Divider -->
+  <line x1="495" y1="98" x2="495" y2="415" stroke="#9eb0c9" stroke-opacity="0.2"/>
+
+  <!-- Right plot -->
+  <text x="535" y="108" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="9.6">RIGHT · SOYUZ-2.1b / FREGAT MASS BUDGET (1,750 kg @ 2,000 km)</text>
+  <text x="535" y="130" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13">Dirty-Fission Package (U-238)</text><rect x="535" y="136" width="95.3" height="14" fill="#d96b59" fill-opacity="0.88"/><text x="638.3" y="147" fill="#d96b59" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">220.0 kg</text><text x="535" y="172" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13">Graded-Z Ta/Al PAL Vault</text><rect x="535" y="178" width="12.3" height="14" fill="#c9a55c" fill-opacity="0.88"/><text x="555.4" y="189" fill="#c9a55c" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">28.5 kg</text><text x="535" y="214" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13">Bus Structure, Power &amp; Comms</text><rect x="535" y="220" width="234.0" height="14" fill="#8eb8e0" fill-opacity="0.88"/><text x="777.0" y="231" fill="#8eb8e0" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">540.0 kg</text><text x="535" y="256" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13">Keep-Out Hydrazine (~400 m/s)</text><rect x="535" y="262" width="112.7" height="14" fill="#cc79a7" fill-opacity="0.88"/><text x="655.7" y="273" fill="#cc79a7" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">260.0 kg</text><text x="535" y="298" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13">Optional CH₂-B Neutron Mask</text><rect x="535" y="304" width="108.3" height="14" fill="#e69f00" fill-opacity="0.88"/><text x="651.3" y="315" fill="#e69f00" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">250.0 kg</text><text x="535" y="340" fill="#efeae0" font-family="Newsreader, Georgia, serif" font-size="13">Unallocated Soyuz-2.1b Margin</text><rect x="535" y="346" width="195.6" height="14" fill="#6ba88a" fill-opacity="0.88"/><text x="738.6" y="357" fill="#6ba88a" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">451.5 kg</text>
+
+  <rect x="535" y="382" width="380" height="34" fill="#101829" stroke="#6ba88a" stroke-opacity="0.35"/>
+  <text x="547" y="403" fill="#8fd4b2" font-family="JetBrains Mono, monospace" font-size="9.2">Graded-Z (16.1 kg) cuts 2,000 km dose 80×: 73.2 → 0.92 krad/yr</text>
+
+  <text x="42" y="444" fill="#7c8da6" font-family="JetBrains Mono, monospace" font-size="9">SOURCE: KESSLER_SIM/SPACE_NUKE_PART2.PY (SIM 8 &amp; SIM 9) · 4.5 kg Pu (6% Pu-240), 15 mm W/U CASE, 5% BORATED POLYETHYLENE</text>
+</svg>

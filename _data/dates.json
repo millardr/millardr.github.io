@@ -100,14 +100,19 @@
   "sha": "a3a7ee77b1e63b70"
  },
  "_pages/orbital/05-the-magnetic-bottle.html": {
-  "modified": "2026-12-15",
+  "modified": "2026-12-16",
   "published": "2026-12-15",
-  "sha": "e598db4d6f150e14"
+  "sha": "438111766119bc88"
+ },
+ "_pages/orbital/06-holding-the-sky-hostage.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "acade05a0e076d4d"
  },
  "_pages/orbital/index.html": {
-  "modified": "2026-12-15",
+  "modified": "2026-12-16",
   "published": "2026-12-14",
-  "sha": "ff58f4eb1842ec8c"
+  "sha": "b855e8885ed34c03"
  },
  "_pages/projects.html": {
   "modified": "2026-12-16",
