@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="en" class="abyssal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MH370, Part 2 · Testing my own search area | Rory Millard</title>
+  <meta name="description" content="I checked the public sonar images and tested how much of my MH370 search area I could defend. Two gaps in the public data remain unresolved.">
+  <link rel="canonical" href="https://millardr.github.io/abyssal/mh370-case-study-part-2.html">
+  <meta name="author" content="Rory Millard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:site_name" content="Rory Millard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://millardr.github.io/abyssal/mh370-case-study-part-2.html">
+  <meta property="og:title" content="MH370, Part 2 · Testing my own search area | Rory Millard">
+  <meta property="og:description" content="I checked the public sonar images and tested how much of my MH370 search area I could defend. Two gaps in the public data remain unresolved.">
+  <meta property="og:image" content="https://millardr.github.io/assets/cards/abyssal-mh370-case-study-part-2.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MH370, Part 2 · Testing my own search area | Rory Millard: Rory Millard">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:author" content="https://millardr.github.io/about.html">
+  <meta property="article:tag" content="ABYSSAL">
+  <meta property="article:tag" content="Bayesian search">
+  <meta property="article:tag" content="remote sensing">
+  <meta property="article:tag" content="signal processing">
+  <meta property="article:tag" content="validation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MH370, Part 2 · Testing my own search area | Rory Millard">
+  <meta name="twitter:description" content="I checked the public sonar images and tested how much of my MH370 search area I could defend. Two gaps in the public data remain unresolved.">
+  <meta name="twitter:image" content="https://millardr.github.io/assets/cards/abyssal-mh370-case-study-part-2.jpg">
+  <meta name="twitter:image:alt" content="MH370, Part 2 · Testing my own search area | Rory Millard: Rory Millard">
+  <link rel="alternate" type="application/rss+xml" title="Rory Millard — writing" href="https://millardr.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://millardr.github.io/abyssal/mh370-case-study-part-2.html#webpage","url":"https://millardr.github.io/abyssal/mh370-case-study-part-2.html","name":"MH370, Part 2 · Testing my own search area | Rory Millard","isPartOf":{"@id":"https://millardr.github.io/#website"},"breadcrumb":{"@id":"https://millardr.github.io/abyssal/mh370-case-study-part-2.html#breadcrumb"},"inLanguage":"en-GB"},{"@type":"TechArticle","@id":"https://millardr.github.io/abyssal/mh370-case-study-part-2.html#article","headline":"MH370, Part 2 · Testing my own search area | Rory Millard","name":"MH370, Part 2 · Testing my own search area | Rory Millard","description":"I checked the public sonar images and tested how much of my MH370 search area I could defend. Two gaps in the public data remain unresolved.","url":"https://millardr.github.io/abyssal/mh370-case-study-part-2.html","mainEntityOfPage":{"@id":"https://millardr.github.io/abyssal/mh370-case-study-part-2.html#webpage"},"image":["https://millardr.github.io/assets/cards/abyssal-mh370-case-study-part-2.jpg"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":[{"@type":"Person","@id":"https://millardr.github.io/#person","name":"Rory Millard","url":"https://millardr.github.io/about.html"}],"publisher":{"@id":"https://millardr.github.io/#person"},"inLanguage":"en-GB","isAccessibleForFree":true,"keywords":["ABYSSAL","Bayesian search","remote sensing","signal processing","validation"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rory Millard","item":"https://millardr.github.io/"},{"@type":"ListItem","position":2,"name":"ABYSSAL","item":"https://millardr.github.io/abyssal/"},{"@type":"ListItem","position":3,"name":"MH370 · Part 2"}],"@id":"https://millardr.github.io/abyssal/mh370-case-study-part-2.html#breadcrumb"}]}</script>
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme-abyssal')||'dark';if(t)document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+  <link rel="preload" href="../assets/fonts/inter-normal-latin-6ab57b19.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-normal-latin-f24c3215.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  
+  <link rel="stylesheet" href="../assets/series.css">
+  <link rel="stylesheet" href="../assets/research-map.css">
+  <link rel="stylesheet" href="../assets/touch.css">
+  <link rel="stylesheet" href="../assets/mh370-part-2.css">
+  <script defer src="../assets/series.js"></script>
+  <script defer src="../assets/research-map.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="sitebar">
+    <div class="in">
+      <a class="home" href="../index.html"><span aria-hidden="true">&larr;</span> Rory Millard</a>
+      <nav aria-label="Rory Millard's site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+    </div>
+  </div>
+  <header class="topbar productbar">
+    <div class="in">
+      <a class="product" href="../abyssal/index.html" aria-label="ABYSSAL, overview"><span class="pmark" aria-hidden="true"></span>ABYSSAL</a>
+      <span class="crumb">MH370 · Part 2</span>
+      <nav aria-label="ABYSSAL sections" id="site-nav"><span class="nav-k" aria-hidden="true">ABYSSAL</span><a href="../abyssal/index.html">Overview</a><a href="../abyssal/mh370-case-study.html" aria-current="page">MH370</a><a href="../abyssal/engines.html">The machine</a><a href="../abyssal/evidence.html">Real data</a><a href="../abyssal/01-a-tour.html">Series</a><a href="../abyssal/index.html#labs">Labs</a><span class="nav-k site" aria-hidden="true">Rory Millard</span><span class="nav-site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></span></nav>
+      <button class="map-btn" type="button" data-open-map aria-label="Open interactive research map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="7" cy="7" r="2.2"/><path d="M8 16.5 16 7.5M9 7.5 16 16.5M8.2 18h7.6"/></svg>Map<span class="kbd">⌘K</span></button>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero short">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="in">
+      <div class="kicker"><span class="dot"></span><span>ABYSSAL · MH370</span><span class="lv">Case study · Part 2</span></div>
+      <h1>MH370, Part 2. Testing my own search area</h1>
+      <p class="dek">I went back to the satellite messages, the last eight seconds of the flight record and five billion pixels of sonar imagery. The first thing I found was a hole in my own search.</p>
+      <div class="meta"><span><b>December 2026</b></span><span>First instalment · Ten chapters and an atlas</span></div>
+      
+      <figure class="figure-peek reveal"><img src="../assets/abyssal/mh370-2/cover.webp" alt="Deep tow and autonomous vehicle views of the same bend in the seabed. The circles mark repeat features." fetchpriority="high"></figure>
+    </div>
+  </section>
+  <main class="page" id="main">
+    <div class="article-grid">
+      <aside class="toc" aria-label="On this page"></aside>
+      <article class="prose">
+<p class="lede">I wrote five words in <a href="mh370-case-study.html#ch-searches">Part 1</a> that I would take back.</p>
+
+<blockquote class="m2-quote"><p>Coverage gaps cannot hide it.</p></blockquote>
+
+<p>I had a number to go with them. Across the part of the seventh arc on which I had concentrated, I could see sonar imagery over 99.67% of a band extending 25 nautical miles either side. I had spent a long time getting that percentage out of a map. I had spent considerably less time asking what I was entitled to say about the other 0.33%, or about the much larger area for which I had a picture.</p>
+
+<p>So I went back to a much smaller question. I picked the two areas I said I had gone over again in ABYSSAL, and asked for the outline of every piece of imagery my code had actually opened. I wanted to draw one layer on top of the other. I expected a fairly boring picture.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/old-footprint.webp" width="1500" height="960" alt="Each amber tile represents an image request. Look between the rows. There is seabed I never read." loading="lazy"><figcaption>Each amber tile represents an image request. Look between the rows. There is seabed I never read.</figcaption></figure>
+
+<p>Those two areas cover 9,359 km² between them. Even if I give myself credit for every square metre of every image tile requested by the two automated scans, I get at most <strong>2,890 km²</strong> inside the outlines. My second test needed to see the surrounding seabed as well. Reconstructing that requirement brought the ceiling down to <strong>461 km²</strong>.</p>
+
+<p>It is worth being precise about whose search went wrong here. The missing neighbours were on my computer. I had found a problem in my reanalysis of the images. The people who took them had been to sea years earlier. Nothing about that calculation tells me where they steered, what the instruments recorded, or what the analysts on board saw.</p>
+
+<p>That distinction sets up the rest of this investigation. I wanted to know how much I could still defend of the 2,600 km² area I put in the title of the first article. I also wanted to find out whether, given the freedom to go somewhere else, the flight would take me back there.</p>
+
+<div class="tldr" id="verdict">
+  <div class="t">Where I got to</div>
+  <ul>
+    <li><b>I have not located MH370.</b> I found no sonar contact that I could identify as the aircraft. There is no small area here to which I can attach a high probability of finding it.</li>
+    <li><b>Two patches near 35°S deserve a records check.</b> They cover about 86 and 76 km². In their interiors I found no non-zero return in any of four public image products. There are good reasons to think later search work could have reached them.</li>
+    <li><b>My old southern target survives as a question about difficult terrain.</b> Parts look quite different in two views of the same ground. Other parts remain dark in both. I can now say which pictures I would ask to see at full resolution, and why.</li>
+    <li><b>I can make the flight arrive in each gap.</b> In one paired test, among 685 previously targeted fits that passed the timing checks both before and after I let the destination move, only two stayed in the same gap. The median movement was 211 km.</li>
+  </ul>
+</div>
+
+<p>There were 239 people aboard Malaysia Airlines flight MH370. For their families the distinction between a possible route and a discovery matters rather more than it does to somebody reading a plot. I have kept the exact locations of unverified seabed contacts out of the illustrations. Every image of the bottom in this article is an observation of the seabed. Any flight drawn over it is a calculation.</p>
+
+<nav class="m2-contents" aria-label="Reading routes">
+  <p class="m2-eyebrow">Three ways through this investigation</p>
+  <a href="#pixels"><b>Read the investigation</b><span>Start with the missing image tiles and follow the evidence in order.</span></a>
+  <a href="#let-go"><b>Go straight to the flight test</b><span>See what happens when I let the destination move.</span></a>
+  <a href="#atlas"><b>Inspect the image atlas</b><span>Compare the same patch of seabed in different surveys, with the processing explained.</span></a>
+</nav>
+
+<div class="callout honest">
+  <div class="t">About this work</div>
+  <p>I used <a href="index.html">ABYSSAL</a>, my research workbench, and a set of new analysis tools built around its existing flight, signal and mapping code. I used OpenAI Codex extensively to develop and run those tools, check results and help write this account. Further AI-assisted reviews reproduced selected calculations and found several errors. The tests below describe what was checked. This work has had no independent field verification or external peer review.</p>
+  <p>In ABYSSAL, a file can sit beside a case as <i>Context</i>. It can be inspected without changing the probability map. Everything new in this article has stayed there. When I quote a probability from Part 1, I am describing that earlier model. There is no revised probability map hidden at the end.</p>
+</div>
+
+<h2 id="pixels"><span class="num">01</span>How I lost most of a search area</h2>
+
+<p>You can follow the error without knowing anything about aircraft. Imagine a strip of graph paper laid over a photograph. The boxes are large, the photograph is stored in small square pieces, and you want to know which pieces you need to order. I sampled a grid of points in each box and ordered whichever piece lay underneath each point.</p>
+
+<p>For a background map on a screen that can work quite well. If the pieces are small enough, though, you can put a whole one between two rows of dots. You can miss a row of pieces. You can miss a great many rows and still have every single request come back successfully.</p>
+
+
+
+<p>There was a reason I had a slightly odd piece of graph paper to start with. The last satellite range measurement from MH370 puts the aircraft somewhere on a long curve, the seventh arc, subject to the assumptions I make about height and timing. My grid runs <em>along</em> that curve and <em>across</em> it. Its cells turn with the arc. The map server knows nothing about that grid. It cuts the world into squares in Web Mercator, the projection used by most online maps.</p>
+
+<p>The first November scan took seven rows of five points per cell. The second took five rows of five. I reconstructed the grid, including the rather unglamorous detail of how the program rounded half a cell. For the first scan I could compare the whole list of squares against the saved list. All 2,024 matched. For the second I got 1,402. I can account for every one in the download records and the count agrees. The recorded fingerprint of that second program differs from the copy I have, so the second outline is a reconstruction.</p>
+
+<p>I joined the tiles, clipped them against the original search cells and measured the intersections in an equal-area projection. Two overlapping tiles can only earn me the same square metre once. Nor do I earn credit for the half of a tile that sticks out past the edge of my search area.</p>
+
+
+
+<p>In the first area the most I could have seen through those requests was 34.7%. In the second it was 26.5%. Across the union it was 30.9%. To be generous I went back through every tile the project had logged at the same zoom, including unrelated spot checks and visits to known contacts. That takes the number to 32.4%. It would be a stretch to say I examined all those tiles. It still leaves two thirds of the ground out.</p>
+
+<h3 id="neighbours">The image I had and still could not score</h3>
+
+<p>Take a bright point on a photograph of the bottom. It could stand out strikingly on soft, flat sediment. Move the very same point onto a field of broken rock and you might have trouble picking it out. A useful first question is how much it differs from the seabed around it. For this you have to have the seabed around it.</p>
+
+<p>The first stage of the old program measured local contrast using a 15-pixel window. It grouped pixels into squares 64 pixels on a side. The second stage asked whether a square was unusual in a neighbourhood nine squares wide. A web tile holds only four of those little squares across. Wherever I put the centre in a tile, the calculation reached into all eight adjacent tiles. The old batching could lose neighbours even when I had downloaded them.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/neighbours.webp" width="1500" height="960" alt="Requiring the surrounding tiles removes almost all of the apparent support." loading="lazy"><figcaption>Requiring the surrounding tiles removes almost all of the apparent support.</figcaption></figure>
+
+<p>I ran a deliberately generous test. Suppose every delivered pixel is good. Suppose nothing goes wrong with the contrast estimate. Just from the arrangement of tiles, how many squares could possibly have had all the neighbours the second stage needed? In the first scan I got 7,536 of 32,384. In the second I got 480 of 22,432. The figure from my first page of notes that bothered me most was the one labelled “windows scored”. In the second run that counter was reporting finite <em>inputs</em> to the next calculation.</p>
+
+<p>Over the joined geographic footprint, the ceiling for complete neighbourhoods came out at 460.87 km², 4.92% of the intended area. It would be quite wrong to subtract this from 100 and report that 95% of the underwater search was missed. It is a ceiling on what one particular question could have been asked of the images by my software. And it has a different denominator from the 99.67% in Part 1. That was a check for image coverage in a specified band.</p>
+
+<div class="callout key">
+  <div class="t">Four questions I now keep separate</div>
+  <p>Did the vehicle pass over the ground? Did the public product contain an image there? Could my program calculate a score there? If the wreck were there, how often would the people and equipment looking for it recognise it?</p>
+  <p>I can answer the middle two for a large amount of the material I have. Much of the rest of this article concerns the distance between those answers and the other two.</p>
+</div>
+
+<h3 id="repair">Ordering the missing squares</h3>
+
+<p>I replaced the point sample with a geometric question. Does any part of this tile overlap the inside of the intended shape? I then asked for an additional border, kept the pieces together across batches and counted the places where the calculation had to stop. I kept copies of the bytes, their addresses and times, and a SHA-256 fingerprint of each. A duplicate request stopped the first attempt part of the way through. I checked the database and resumed from 9,786 entries.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/repaired-footprint.webp" width="1500" height="960" alt="The replacement starts with every tile touching the study area and adds the border separately." loading="lazy"><figcaption>The replacement starts with every tile touching the study area and adds the border separately.</figcaption></figure>
+
+<p>For the two original areas, the new calculation could return a second-stage result over approximately 9,301 of the 9,359 km². Within those squares there were about 8,311 km² of usable first-stage pixels. Those numbers can coexist. A square may qualify to be compared with its neighbours without every pixel in it being usable. This time I could count both.</p>
+
+<p>I extended the same check to the whole 520-cell core of the earlier flight and fuel calculation. That is the band centred on arc positions from 36.8°S to 38.8°S, out to 15 nautical miles to either side by cell centre. The end cells extend a little beyond their centres. In that larger job I used 27,738 tiles. Every one of the 3,771 shared with the earlier list had exactly the same bytes as before. The difference was in what I asked for.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/core-support.webp" width="1500" height="960" alt="The larger southern area. The calculation and the available image pixels cover different areas." loading="lazy"><figcaption>The larger southern area. The calculation and the available image pixels cover different areas.</figcaption></figure>
+
+<p>The new run supplied complete comparison neighbourhoods for 389,536 of 392,653 sample squares. Their estimated area was 22,660 km². Within them I had about 20,246 km² of usable pixels. I also had <strong>8,257 groups</strong> of high-scoring squares under that particular rule. Having fixed the problem of too few images, I had an excellent demonstration of the problem of too many interesting things to look at.</p>
+
+<p>I needed something with a known answer. There happened to be 43 places in these data that I knew people had already stopped to look at.</p>
+
+<h2 id="contacts"><span class="num">02</span>Would I have stopped the ship?</h2>
+
+<p>Suppose I make a list of the most interesting things in a sonar survey. Before I tell you about number one on the list, it would be useful to know whether my method recognises anything that an experienced analyst has already picked out. I can do that test without knowing where MH370 is.</p>
+
+<p>Geoscience Australia publishes a <a href="https://services1.arcgis.com/wfNKYeHsOyaFyPw3/arcgis/rest/services/MH370_Phase_2_contacts/FeatureServer/0">layer of 43 sonar contacts</a>. A contact is a place where somebody found something worth investigating. The group is wonderfully inconvenient for a test. It contains very different things, some with a geological explanation. Some sites have been revisited. Some are close together. It is a sample selected by people using much better information than this particular web map gives me.</p>
+
+<p>I recovered the 1,034 tiles used in the original check on those sites. I could reproduce all 43 absolute contrast scores. Sixteen crossed the old threshold. Changing the question so that only unusually bright points counted also gave sixteen. I might have been tempted to describe the method as finding about a third of the contacts. I was missing the most important number in the experiment.</p>
+
+<h3 id="next-door">What happens next door?</h3>
+
+<p>I applied the same rule to nearby windows. I kept the test area the same, allowed the same opportunity to find a high value within it, and required enough image around the edges for the calculation to work. If I give the contact a generous radius in which to find a peak and use just one pixel next door, I can make a dreadful detector look very clever.</p>
+
+
+
+<p>Thirty-eight of the contact locations qualified for the stricter comparison. Fifteen triggered the rule, about 39%. The mean for their local comparisons was <strong>42%</strong>. A method that had just given me thousands of things to look at was quite happy to send me to the ground next door.</p>
+
+<p>The surrounding windows share pixels and the same local geology. I cannot guarantee there is nothing interesting in them. A human may have marked a large object of which my shifted window also catches a piece. For these reasons I have resisted the temptation to attach a p-value to the difference. I have an excellent practical reason to distrust the queue, though. At this threshold I gain very little guidance about where to put my eyes first.</p>
+
+
+
+<h3 id="a-url-inside-a-map">The useful file was inside a map record</h3>
+
+<p>There is a second problem with the public web view. When two surveys overlap, the person who makes the composite has to decide what you see. A second look at the bottom may be sitting underneath the first. I wanted to turn one off.</p>
+
+<p>The route to that material took rather a long way round. Two requests for images came back with successful web status codes and error messages in place of pictures. A catalogue offered the outlines of the surveys. A record in the <a href="https://warehouse.ausseabed.gov.au/geoserver/ows?service=WFS&amp;version=2.0.0&amp;request=GetFeature&amp;typeNames=ausseabed%3AMH370_Phase_2_Sonar_Imagery_Backscatter_Wide_GoPhoenix__SAS__5m_2018_L0_Coverage&amp;outputFormat=application%2Fjson&amp;srsName=EPSG%3A4326&amp;count=5">AusSeabed coverage service</a> carried a download address. At the other end was <a href="https://pid.geoscience.gov.au/dataset/ga/120969">Geoscience Australia’s Phase 2 backscatter release</a>. Inside one 5,741,836,074-byte ZIP file were four more archives.</p>
+
+<p>I fetched ranges of the file, checked that the server kept giving me pieces of the same version and verified the checksums of the members. I could now look separately at the deep-tow mosaic, the autonomous underwater vehicle mosaic and the two synthetic aperture sonar products from <i>Dong Hai Jiu 101</i> and <i>GO Phoenix</i>. Between them they have about 5.47 billion non-zero samples. A sample is a value in a processed image. Four images of a rock do not give me four rocks. Nor can I recover the sequence of original sound pulses from those images.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/four-products.webp" width="1645" height="438" alt="One area in all four files. The first two have data at the centre. The last two have none in this window. The scale bars represent 500 metres." loading="lazy"><figcaption>One area in all four files. The first two have data at the centre. The last two have none in this window. The scale bars represent 500 metres.</figcaption></figure>
+
+<p>That distinction about processing matters immediately. A lot of the web imagery has white features on a dark ground. It is quite possible, after changing products, to find yourself looking at the same feature in exactly the opposite contrast. I compared parts of the web map with each of the original products at matching positions. The vehicle product agreed closely with the web image in the comparison windows. Much of the deep tow and the two synthetic aperture comparisons ran the other way.</p>
+
+
+
+<p>I stopped calling something a shadow on the basis of its colour. I kept the stored numbers and the missing-data mask separate. Two of the files use 16 bits to store little more than an 8-bit picture. One has a specific missing value of 256. Zero is common at the edges of strips. The vehicle product does not declare zero as a missing value. Excluding zero is a choice I make when I need positive support from a picture. I also tested what this choice cost me.</p>
+
+<p>At two of the 43 known sites, roughly 99.7% of the samples within 280 metres were non-zero in the deep-tow image. Both could still fail a stricter local rule. In a sensitivity check I treated tiny enclosed zero patches as if they were at the bright end of the valid range. One site went from having no valid rank at all to being in the top tenth on a compact-group test. There is no basis for painting those pixels bright. The point of doing it was to see what depended on a very small decision about missing values.</p>
+
+
+
+<h3 id="a-fresh-test">A page I had kept out of the design</h3>
+
+<p>I tried three ways of picking things out of the four mosaics. One looked for a conspicuous individual highlight. One favoured a close group. One cast a wider net. In the compact version I divided each image into cells of 16 by 16 pixels, required at least three peaks in a three-by-three group, and compared the group with its surroundings out to a square thirteen cells across. I required four fifths of the centre and at least half of the background to be usable. At a nominal five metres per pixel, the central square is about 240 metres across. That gives some intuition for the scale of feature I was asking it to notice.</p>
+
+
+
+<p>On the deep-tow layer the individual and compact rules placed 20 and 14 of 40 evaluable catalogue locations in the top tenth of their own local comparison, respectively. In the autonomous vehicle mosaic they placed five and three of 18 there. That is more encouraging than the original display test. It is also a very particular set of known places. I wanted a test I hadn't used when choosing the rules.</p>
+
+<p>I had kept aside <a href="https://www.atsb.gov.au/sites/default/files/2024-02/mh370-data-review-2022-final-report-v2.pdf#page=8">Figure 2 in Geoscience Australia’s 2022 review</a>. It shows eleven further contacts. There is an awkward little piece of cartography to do here. I have a picture in a report, with a frame, labels and marks, and I want to know which part of a very large set of images to open. I fitted the map to its printed lines of latitude and longitude. I left two landmarks out to see how badly I would miss them. I missed by 42 and 62 metres. One pixel in that printed map is about 205 metres across. Quoting the computed position to the nearest metre would be absurd.</p>
+
+
+
+<p>At the more generous matching distance, nine positions were evaluable. Each of the compact and individual rules put two in the local top tenth. For the two evaluable contacts described as possibly artificial, neither rule did even that. A small change to the radius could change a rank substantially.</p>
+
+<p>There is a humbling way of reading that result. I was asking whether I could rediscover things whose approximate positions I had been <em>given</em>. Even with that advantage my algorithm could pass right over something a professional had thought worth another look. My first priority for a high-scoring patch became finding another picture of the same ground. My first priority for a low-scoring one became finding out whether the algorithm had a fair chance to score it at all.</p>
+
+<h2 id="twice"><span class="num">03</span>The one that looked good twice</h2>
+
+<p>One of my early favourites had a dark curve, several small bright returns and a second view. It sat near the edge of a strip of tow imagery. I labelled it R0048. I could line up twelve points over a span of about 186 metres. If I turned one image or reflected it, the best I could do was eleven.</p>
+
+
+
+<p>I liked that result for about as long as it took to check the way I was moving one picture against the other.</p>
+
+<p>In a perfect world I would ask for the same geographic location in two products and the same point on the bottom would be under the cursor in both. In these products there is enough local disagreement for that to be a dangerous assumption. I allowed a translation of up to 100 metres. After the move, two highlights had to be within 15 metres to count as a pair. Each highlight could be used once. There is no prize for matching four dots on the left with the same bright boulder on the right.</p>
+
+<p>The quick version tried a short list of promising moves. The mistake was to assume it gave both the real comparison and its controls an equally good chance of finding the best move. It had missed one of the controls. I can draw the failure quite simply.</p>
+
+
+
+<p>Imagine a separate sheet of paper on which the two axes are how far to slide the second image east and north. Each possible pair puts a circle on this sheet. At its centre the two dots coincide exactly. Anywhere inside a radius of 15 metres, I would accept them. My permitted moves live in another circle of radius 100 metres around the origin. So even a pair that starts 115 metres apart can just count.</p>
+
+<p>I tested the circle centres and the places where their boundaries cross, including the boundary of the allowed move. At each trial I solved the one-to-one assignment again. A separate implementation checked the small cases, including ones right on the limit. Back at R0048 a transformed picture could now match twelve points too. The margin on which I had picked the example had completely disappeared.</p>
+
+<p>There is a small liberty I had taken in showing you R0048 first. By then I had compared 2,329 peak pairs, some from the same piece of bottom. The new calculation changed the maximum count in 1,877 comparisons. It also put new entries on the shortlist. The benefit of finding this mistake was that it altered something I wanted to keep.</p>
+
+
+
+<h3 id="moving-grid">Half a pixel</h3>
+
+<p>I was still at liberty to choose where the first sample lay. On a five-metre grid, moving the origin two and a half metres can divide one bright object across several cells or put it nearly all into one. I tried the original grid and the eight ways of shifting it half a pixel along an axis or a diagonal. I also made the rotations more closely spaced, so a pattern no longer had to beat just a few unlucky orientations.</p>
+
+
+
+<p>I took the fourteen pairs that qualified before spacing them apart, and included R0048 so I could see what had happened to it. Ten of the fifteen passed at all nine grid origins. Five passed the denser set of 143 orientation controls at the original origin. Four passed both tests. R0048 passed at none of the nine origins.</p>
+
+<p>This is a good moment to be suspicious of me. I started with two unusual-looking spots, fairly close to one another. Then I had the freedom to move one image to make them agree. There is a risk of congratulating myself twice for the very thing I selected them for. So I moved the centre of the experiment away from the highlights.</p>
+
+<h3 id="regular">Let the bottom do the alignment</h3>
+
+<p>I laid a grid down every 600 metres. For each location where two products had enough data I cut a hole in the middle of the comparison, and used the outer ring of terrain to estimate how far to move one image. Only then did I compare the features in the middle. Instead of asking if two chosen groups of dots <em>could</em> match, I was asking whether they matched under the move suggested by their surroundings.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/ring-method.webp" width="1500" height="960" alt="The surroundings provide a way to align the two images without deliberately lining up the five central returns." loading="lazy"><figcaption>The surroundings provide a way to align the two images without deliberately lining up the five central returns.</figcaption></figure>
+
+<p>There were 53,016 places with two eligible products, 1,373 with three and seven with all four. Three products make three pairs and four products make six. That is how 54,396 places gave me 57,177 comparisons. The distinction becomes important when you try to work out how often something happened.</p>
+
+
+
+<p>The rules were fairly demanding. I wanted at least nine tenths of the centre visible in both views and no more than sixty highlights in either. I attempted to determine a shift only when each side had at least four features. I needed contrast in the outer ring and a sufficiently convincing fit to it. Of 24,619 attempts to align the images, 673 passed. Of those, 21 gave me at least four one-to-one matches, spanning at least 100 metres, and beat all 71 of the rotated and reflected comparisons. Every one was a deep-tow and autonomous vehicle pairing.</p>
+
+<p>I worried about calling the outer ring independent. A filter measuring a peak near the edge of the central disc can draw on some of the same pixels used for alignment. I blanked the potentially shared pixels from the calculation. With the 700-metre ring I changed 320 of 1,346 feature lists, but none of the 673 match counts. A smaller ring was less forgiving. One attractive comparison retained its five matches but the usable fractions fell to about 74% on both sides. It had lost the right to enter the comparison in the first place.</p>
+
+<div class="m2-pair">
+<figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/a064979.webp" width="987" height="486" alt="A064979 · Paired returns in the two image products, outlined in amber." loading="lazy"><figcaption>A064979 · Paired returns in the two image products, outlined in amber.</figcaption></figure>
+<figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/l48045.webp" width="987" height="486" alt="L48045 · Paired returns in the two image products, outlined in amber." loading="lazy"><figcaption>L48045 · Paired returns in the two image products, outlined in amber.</figcaption></figure>
+</div>
+
+<p>These are the two examples I would keep if I had to throw away the rest of this chapter. At A064979 I got five pairs. I tried 24 other placements of the surrounding window without changing the inner objects. Only the original placement preserved all five pairings. The little group on which I had spent so much effort was acutely sensitive to the background I had used to line it up.</p>
+
+<p>L48045 gave sixteen matches. The very same sixteen correspondences survived fifteen of the 25 placements. At least five matches survived 23. Pull back a little and the points run down the sides of a broad bend in the seabed. I had built something that was quite good at recognising the same complicated piece of geology twice.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/l48045-wide.webp" width="1520" height="1048" alt="L48045 · Follow the bend beyond the matched points in the two wider views below them." loading="lazy"><figcaption>L48045 · Follow the bend beyond the matched points in the two wider views below them.</figcaption></figure>
+
+<p>None of the 21 came from my quieter terrain class, defined here by a slope below 3° and local relief below 45 metres in a nine-by-nine patch of the depth grid. It would be lovely to conclude that the rough ground contained all the interesting things. There were only <strong>ten</strong> usable alignment comparisons on that quieter ground. A featureless patch of sediment supplies very little by which to align two pictures. The very bottom on which I might most easily notice an isolated piece of wreckage was the bottom my test was least equipped to compare.</p>
+
+<p>There are two failures here, and they point in opposite directions. A convincing repeat can be a natural landform. And an absence of repeats can mean my alignment test has run out of seabed to hold on to. I kept the <a href="#atlas-repeats">full set of 21</a> so you can judge how varied those pictures are.</p>
+
+<h2 id="south"><span class="num">04</span>My 2,600 square kilometres</h2>
+
+<p>The title of Part 1 made a promise that it ought to be very easy to keep. If somebody gave me a map and a pencil, I should be able to draw round the 2,600 square kilometres I meant.</p>
+
+<p>In fact I could draw round two different things.</p>
+
+
+
+<p>One is the rectangle I used to describe the escarpment on the website. It is a convenient view of the bottom. The other consists of four groups of cells from the model, each turned through a slight angle with the satellite arc. These are the groups I had added together to get the probability in the article. Each group contains fifteen cells.</p>
+
+<p>I measured the two shapes again from their vertices. The rectangle covers 3,218 km². The four groups cover 2,661 km². They share only 1,780 km². Give a survey planner the rectangle in place of the four groups and you leave out 881 km² of the ground I was talking about. You also add 1,438 km² of other ground. The extra two contacts in the table below are both in the second group of cells.</p>
+
+<table class="m2-data">
+  <caption>Two ways I had described the southern area</caption>
+  <thead><tr><th scope="col">Footprint</th><th scope="col">Area, km²</th><th scope="col">Mapped contacts</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Website rectangle</th><td>3,218.27</td><td>5</td></tr>
+    <tr><th scope="row">Four groups of model cells</th><td>2,660.85</td><td>7</td></tr>
+    <tr><th scope="row">Ground in both</th><td>1,780.30</td><td>5</td></tr>
+  </tbody>
+</table>
+
+<p>The 12.1% in the old calculation belongs to the four groups. It depends on the distribution of flights I put into that calculation, the model of detection on steep ground and the weight I gave earlier searches. I know which cells carried that number. I have much less confidence about what it means in the ocean.</p>
+
+<h3 id="filenames">A small discovery in a dead catalogue</h3>
+
+<p>I wanted the follow-up reports for those seven contacts. A symbol on a map gives very little sense of what was seen when a vehicle went back. Some of the old addresses for these data now lead nowhere useful. I found a copy of the <a href="https://web.archive.org/web/20220221134754id_/https://dapds00.nci.org.au/thredds/catalog/iy57/documents/contact_reports/catalog.html">contact-report directory as it appeared in February 2022</a>. An index of filenames had survived.</p>
+
+<p>There were 669 PDF names. Some had upper-case extensions. Some referred to several contacts. Nine codes had one-letter suffixes that my first pass dropped. Keeping those letters gave me 674 distinct code occurrences. Every one of the 43 published map features could be linked by at least one exact code to a single filename, with 43 different files in all. One site cited four codes, of which I could find only three.</p>
+
+
+
+<p>This is where I ran out of archive. The copies I could find included the directory and omitted the reports themselves. An entry tells me a much better name to ask for. It doesn't tell me what was on page six. I have kept the exact links and the failed requests with the research record.</p>
+
+<h3 id="contact-reality">Five bright pixels</h3>
+
+<p>At one of the mapped sites there are five bright pixels in the tow image. They extend just under 29 metres between centres. Their principal axis is about four degrees from the recorded survey heading. I would like you to look at the first image and decide how readily you think you would recognise the group again.</p>
+
+<div class="m2-pair">
+<figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/five-pixels-tow.webp" width="366" height="366" alt="Deep tow · Five bright samples near the centre. The scale bar represents 50 metres." loading="lazy"><figcaption>Deep tow · Five bright samples near the centre. The scale bar represents 50 metres.</figcaption></figure>
+<figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/five-pixels-auv.webp" width="366" height="366" alt="Autonomous vehicle · The same 300 metres across, with the scale bar again at 50 metres." loading="lazy"><figcaption>Autonomous vehicle · The same 300 metres across, with the scale bar again at 50 metres.</figcaption></figure>
+</div>
+
+<p>In the 25-metre disc in the vehicle view there was no vehicle pixel that stood out by even four of the robust local scales I was using, under either choice of nearby background. At another site I could get one possible pairing within ten metres. Change the surrounding ring and I lost it. An apparent alignment with the survey direction makes me want to check the instrument and the mosaic join. It leaves open other explanations.</p>
+
+<p>So I tried the same rule on places where I had a much better idea what the object was. With the closer ring the two-view test missed all three evaluable wreck controls. With the wider ring it picked up one. That observation puts a fairly severe limit on how reassuring I can find the empty right-hand picture. The data include different vehicles, different viewing angles and different opportunities to resolve the same object. An image pair is a particularly poor excuse to count two independent misses.</p>
+
+
+
+<h3 id="dark">What the black part of a sonar picture means</h3>
+
+<p>In Part 1 I showed two very dark patches near the escarpment and a comparison from flatter ground. I retrieved those same three illustrations and looked up the value under each of 4,915,200 display pixels in the separate products. The question was simple. When both surveys were available, which one had I been looking at?</p>
+
+
+
+<p>Where there was autonomous vehicle coverage, the rank correlation of display brightness with the stored vehicle value was more negative than −0.9998 in all three windows. With the deep-tow value the absolute correlation was below 0.05. The negative sign comes from the display convention. These comparisons tell me just how faithfully I had been looking at one product. I could have zoomed that web view all night without learning much about the one underneath.</p>
+
+<p>Take just the pixels that appeared very dark in the old illustrations and had both products available. How often did the tow image show an unusually high stored value there too? With a fixed cut at 230, the two escarpment examples were at 23.6% and 18.8%. The flatter comparison was at 11.8%. That sounds like a useful difference. Define the high values using the top tenth of each local distribution instead. I now get 15.2%, 16.3% and <strong>19.2%</strong>. The comparison site comes first.</p>
+
+
+
+<p>The questions differ. One uses the same byte cut wherever I go. The other asks for an extreme relative to that particular neighbourhood. Neither recovers the strength of the returning sound in physical units. A strong conclusion about the viability of an underwater search ought to survive rather more than a choice of how to display a picture.</p>
+
+<h3 id="all-four">Counting every five-metre square</h3>
+
+<p>I rebuilt the four areas on an equal-area grid five metres across. Counting the centres inside the four outlines gave 106,434,211 squares. I looked up the corresponding values in all four surveys. Only deep tow and the autonomous vehicle contributed usable pixels in these four blocks. Each square represents 25 square metres in this projection. Its value is a sample from an existing raster. I have gained no resolution by giving it a new address.</p>
+
+
+
+<p>There were 6,594 squares with neither value, 58,187,966 with one and 48,239,651 with two. So there is remarkably little blank ground in this southern selection, about 0.165 km² at the chosen sampling, and a very considerable amount with just one recorded view. The distribution of second looks is uneven. The <a href="https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=233">operational search account</a> describes how investigators returned to difficult ground and recorded areas of reduced detection separately. Selection for another look is useful information in its own right.</p>
+
+
+
+<p>For the rest of this test a high stored value will appear dark in the grey pictures. I deliberately chose a severe cut at 241 and kept two questions separate. At 63.07 km² I had only one available value and it was that high. At another 14.63 km² I had two and they were <em>both</em> that high. Lower the cut to 230 and the two areas become 135.39 and 43.37 km². If somebody asks me for “the area in shadow”, I can already give them several very precise, very different and quite unsatisfactory answers.</p>
+
+
+
+<p>An area in square kilometres is also a poor description of an object that might have to fit inside it. A line one pixel wide can have a very large area if you follow it for long enough. I grouped five-by-five samples into 25-metre squares. I required at least 20 of the 25 samples to meet the rule, then joined squares that shared a side. Diagonally touching corners did not suffice.</p>
+
+<p>With every available image required to be dark, but a single image allowed, the largest connected group contained 5,079 squares. Require two images, both dark, and the largest group falls to 222. The widest of the paired groups had a local width of about 225 metres by the grid estimate. A separate check from that sampled centre to the square edges gave about 215 metres across. These are dimensions of regions selected by a colour rule. The dimensions of a real debris field and its visibility could be very different.</p>
+
+
+
+<h3 id="ridge">Would a vehicle have seen over the ridge?</h3>
+
+<p>There was one more useful question I could ask without the original survey lines. Put an observer a kilometre away in the horizontal plane, 125 metres above the local bottom at that point. Draw a straight line from there to my patch of bottom. Does the seafloor rise through that line?</p>
+
+<p>I did this in 72 directions, five degrees apart, and asked whether the relief came more than ten metres above the line. I sampled the path every 25 metres using a <a href="https://www.ga.gov.au/about/projects/marine/mh370-data-release">Geoscience Australia depth product</a> with much coarser, 150-metre grid spacing. The smaller step helps trace the interpolated surface. It cannot put a missing boulder into the depth model. The <a href="https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=98">ATSB report</a> describes tests at several tow heights and range settings. My horizontal offsets are an experiment. I have no record of a vehicle occupying these 72 positions.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/profile-b205.webp" width="1202" height="646" alt="B205 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area." loading="lazy"><figcaption>B205 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area.</figcaption></figure>
+
+<p>At B205 a very dark strip in the tow image passes the centre of the circle. The autonomous vehicle image stops short of that centre. In the simple geometry the bottom interrupts 45 of the 72 directions. Shift the centre 125 metres north, south, east or west and the lowest fraction in those four repeats is still about 46%. At this site I would like the original swath edge, the towfish altitude and the bottom-tracking record. With those three things I could replace 72 invented observers with the one that mattered.</p>
+
+<div class="m2-grid three">
+<figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/profile-b302.webp" width="1202" height="646" alt="B302 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area." loading="lazy"><figcaption>B302 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area.</figcaption></figure>
+<figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/profile-b304.webp" width="1202" height="646" alt="B304 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area." loading="lazy"><figcaption>B304 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area.</figcaption></figure>
+<figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/profile-b311.webp" width="1202" height="646" alt="B311 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area." loading="lazy"><figcaption>B311 · Deep tow on the left and the autonomous vehicle image on the right. The circle marks the test area.</figcaption></figure>
+</div>
+
+<p>The three sites above are a different proposition. Each is dark in two products. At the central settings the respective counts are 24, 29 and 27 of 72 directions. They also reach a quarter or more after the four shifts. I tried this test on thirteen of the strict paired selections. Twelve had sufficient depth information at the centre, six reached a quarter, eleven could be assessed for the shifts and just three stayed above the cut. At 500 metres horizontal range and 100 metres above the bottom, none did after the shifts.</p>
+
+
+
+<p>The geometry omits refraction, the beam pattern, the actual path and attitude, the sediment and the height of anything standing off the bottom. Calling 45 out of 72 a probability of missing a wreck would require, among other things, that somebody chose the survey direction at random from my circle. They didn't. What I have is a short list of places where knowing the direction would change my interpretation.</p>
+
+<p>I made one last attempt to improve the topography. The <a href="https://pid.geoscience.gov.au/dataset/ga/82625">Phase 1 optimal bathymetry release</a> contained sheets with enticing names like “40m” and “45m”. I examined all 51 TIFFs in the archive. Fifty were colour pictures. The one single-band numerical grid missed all seven areas I checked. The directory labelled for 32-bit GeoTIFFs contained a saved catalogue page and its supporting files. One of the “45m” sheets covering the northern work had pixels about a hundred metres across. That is how close I came to measuring a slope from the colours on a map.</p>
+
+
+
+<p>If I were asking for southern data tomorrow, I would start with the four examples above. They tell me why I want the records. They would be a very poor basis for sending a ship to four points. To see what a quite different failure of coverage looks like, I need to move a few hundred kilometres north.</p>
+
+<h2 id="gaps"><span class="num">05</span>Two places where the pictures stop</h2>
+
+<p>If you want a particularly good example of why my opening sentence was wrong, there is one in a <a href="https://www.atsb.gov.au/sites/default/files/2024-02/mh370-data-review-2022-final-report-v2.pdf#page=9">figure published by the people who took the trouble to check</a>. In 2022 Geoscience Australia reviewed some of the original imagery for the ATSB. On their map a thin lilac strip marks ground with a lower probability of detection.</p>
+
+<p>I traced four sections of that line, leaving out the main interruptions, and sampled them 1,982 times. At how many of those points could I get a sonar image? <strong>All 1,982.</strong> At how many could my contrast program do its sums? About 99.6% of them. The map is only about 109 metres to a pixel and my points are about 50 metres apart, so many of these tests are practically the same test. For the purpose of finding a counterexample, one would have done.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/lilac.webp" width="1500" height="960" alt="A line flagged for reduced detection in the 2022 review still has visible pixels along its entire sampled length." loading="lazy"><figcaption>A line flagged for reduced detection in the 2022 review still has visible pixels along its entire sampled length.</figcaption></figure>
+
+<p>The <a href="https://www.atsb.gov.au/mh370-data-review">review's conclusion</a> was that an aircraft debris field in the area it reviewed was highly unlikely. I have no new information to overturn that judgement. What the strip neatly disposes of is the idea that I could have reached it myself by counting the number of times the website gave me a picture.</p>
+
+<h3 id="second-zone">Moving north along the arc</h3>
+
+<p>My 99.67% was for a particular southern band. The second area I wanted to look at was much larger, 1,176 of my original cells between 34°S and 36.8°S. In places along this part of the arc you can watch the older survey end and then, some distance away, the outline of a later survey begin. I wanted to know what was left between them.</p>
+
+<p>I have the four public image products from the earlier search. For Ocean Infinity's work in 2018, an extremely useful <a href="https://github.com/lilani-dk/mh370-open-search-map">reconstruction by lilani-dk</a> traces the area shown on the Malaysian progress maps. The author puts the typical uncertainty at the edges on the order of a kilometre or two. A kilometre is an enormous distance when you are measuring the sliver between two shaded regions.</p>
+
+<p>I divided the images into blocks of 16 pixels each way. A single non-zero value in any of the four corresponding blocks was enough for me to discard a point. Then I removed everything inside the 2018 outline. Finally I extended that outline by a distance I could vary. I repeated the calculation on grids 100, 50 and 25 metres apart. The fine grid lets me measure the shape of the staircase at the edges rather better. The steps are still the size of the original blocks.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/gap-sequence.webp" width="1500" height="960" alt="The two largest remaining areas with a three kilometre allowance around the 2018 reconstruction." loading="lazy"><figcaption>The two largest remaining areas with a three kilometre allowance around the 2018 reconstruction.</figcaption></figure>
+
+
+<p>At zero allowance I measure nearly 622 km². At three kilometres I get 163.68 km² in 41 pieces. Two of them account for 161.67 km². I called them G3-01 and G3-02, in order of area, with the 3 there to remind me which assumption had made them. There's a reason to give them names. Once you start varying the width, the second biggest patch can split in two, or be somewhere else entirely.</p>
+
+
+
+<p>The first is about 21 km across at its longest and I can fit a circle of radius 2.24 km inside it. The second is twice as long, with room for a circle of only 1.54 km radius. Extend the 2018 footprint by a further two kilometres and the two largest pieces are now 76.52 and 3.48 km². Even when I add ten kilometres there is a piece of about 13.8 km² left in the vicinity of the first. That was the first reason I became more interested in G3-01.</p>
+
+<h3 id="count-zero">Twenty million zeroes</h3>
+
+<p>I went back to the files. I wanted to know if the apparent lack of imagery was a consequence of how I had grouped the pixels. This time I read every original pixel centre inside both outlines in each product. I found 89 non-zero values in the first and 54 in the second. So much for a completely blank patch.</p>
+
+<p>Now take fifty metres off each edge. The first shape shrinks to 82.21 km² and the second to 70.53 km². I get 11,699,875 values in the first, 8,338,647 in the second and <em>every one of them is zero</em>.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/gap-edges.webp" width="1500" height="960" alt="Changing the allowance to ten kilometres leaves a very different set of edges." loading="lazy"><figcaption>Changing the allowance to ten kilometres leaves a very different set of edges.</figcaption></figure>
+
+<p>I can reproduce that sentence exactly, which makes it particularly dangerous. The same square metre of ocean can contribute several values. Zero is how a file can store empty space, and the products differ in how explicitly they tell you that. An area can have been visited, photographed in acoustic detail, studied by a human and still contribute precisely zero to a file on my laptop. What I can send to somebody who holds the missing information is a very well defined question.</p>
+
+<h3 id="progress-maps">The colour of the ink</h3>
+
+<p>Before doing that, I wanted to see the maps from which the 2018 outline had been drawn. I recovered copies of the Malaysian updates of <a href="https://web.archive.org/web/20210411182714id_/http://www.mh370.gov.my/en/mh370-underwater-search-2018?download=132:3-april-2018-english-version">3 April</a> and <a href="https://web.archive.org/web/20190920215828id_/http://mh370.gov.my/en/mh370-underwater-search-2018?download=150:29-may-2018-english-version">29 May 2018</a>. Their file fingerprints matched the ones in the map project. For each diagram I used eight little crosses where the latitude and longitude lines meet. I left the search boundary out of the fit altogether.</p>
+
+<p>Leaving out one cross at a time and seeing where the other seven put it, I was at worst about 600 metres out on the first map and 760 metres on the second with my main projection. I tried two other projections. I let the green ink get paler and blurrier, sampled right round the two outlines as well as inside them, and allowed the shading to grow another two pixels. My smallest remaining separation was about 1.15 km.</p>
+
+
+
+<p>These are related drawings of a campaign. I would expect errors in their drafting to be related too. The exercise gives me some confidence that I didn't lose the patches by projecting one map badly. A diagram made to tell families how much progress a ship had made can hardly be expected to settle whether a particular strip of bottom was visible.</p>
+
+<h3 id="close-ship">A ship a mile away</h3>
+
+<p>The thing most likely to make this whole chapter obsolete had already happened by the time I wrote it. The <a href="https://www.mot.gov.my/en/Kenyataan%20Media/Year%202026/MH370%20Search%20Operation%202025-2026%20-%20Update%20to%20Families.pdf">Malaysian Ministry of Transport's March 2026 update to families</a> describes about 7,571 km² of surveying over two phases, ending on 23 January 2026. It also records work before the agreement was signed. The <a href="https://www.afp.com/en/malaysia-says-search-missing-flight-mh370-has-resumed">search resumed in December</a>. Some of the earlier activity has been <a href="https://mh370.radiantphysics.com/2025/03/31/update-on-the-search-for-mh370/">interpreted as filling gaps</a>.</p>
+
+<p>So I checked 3,417 time-stamped surface positions in four of the <a href="https://www.mh370-caption.net/index.php/2025-armada-78-06-paths/">public vessel records</a>. The last one I used was at 21:00 UTC on 15 December 2026. The closest slow position I found to G3-01 was only 1.49 km from its edge. To G3-02 it was 8.57 km. Both came from the same few days in February 2025, before the agreement. The corresponding distances in the December 2026 record were 19.83 and 13.45 km.</p>
+
+
+
+<p>Here “slow” means a reported speed under four knots, an arbitrary cut I can change. Most of the records are hourly. In the early series I found intervals of two, six and nine hours. I can join two positions with a line, put a buffer round the line and make almost any amount of ground look searched. The vehicle I want to know about was capable of leaving the ship.</p>
+
+<p>The first request I would make is for the accepted underwater swaths, any gaps or degraded sections in them, and the dates, especially 25–28 February 2025. If there is good coverage across G3-01 I can cross off the best reason I have for singling it out. I would be delighted to lose it that cheaply.</p>
+
+<p>There is a rather different reason to lose it. I haven't yet established whether I can get an aeroplane there.</p>
+
+<h2 id="messages"><span class="num">06</span>Eight seconds on page 41</h2>
+
+<p>There is a lovely property of the last few satellite messages. You can go and read them. In the <a href="https://www.atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf#page=41">December 2014 release of the communications log</a> there is a time, 00:19:29.416 on 8 March, followed a few rows later by 00:19:37.443. At the right of the page are two columns that will occupy much of the remainder of this article.</p>
+
+<p>The aircraft had been talking to a ground station via a satellite. In the ground station's record you can see how early or late a burst of radio arrived relative to a slot reserved for it. This is the Burst Timing Offset, BTO. You can also see how far its frequency was from the one expected. This is the Burst Frequency Offset, BFO. The two numbers have very different uses.</p>
+
+<p>Imagine a torch which only flashes on receipt of a signal. You know where you stood when you sent the signal and you know when the flash came back. To use a stopwatch to work out how far away the torch is, you need to know how long it waits before flashing. For the aircraft you have to take out the part of the journey between the station and the satellite, account for delays in the equipment and know exactly which clock you have started. What remains tells you something about distance from the satellite. Intersect the corresponding sphere with a surface at the height at which you think the aircraft was flying and you have a ring. Only part of it is within reach.</p>
+
+
+
+<p>Frequency is sensitive to relative motion along the line of sight. The satellite moves, the aircraft moves and the equipment tries to compensate for some of that movement. An error in an oscillator can look deceptively like a change in speed. So can getting the vertical motion wrong. The two frequencies here, +182 and −2 Hz, are a large part of the reason I care about the descent.</p>
+
+<h3 id="transcription">Going back to the columns</h3>
+
+<p>Before looking for anything new I wanted to know whether I had copied down the old measurements properly. I read 1,117 rows from 45 pages of tables, using the channel to locate the row and the positions of the columns to tell the two numbers apart. There were 599 rows with numerical offsets. I recovered the same raw timing and frequency for all seventeen of the return-channel rows used or annotated in my ABYSSAL reference file. Rounding to whole seconds had moved a timestamp by at most 0.461 seconds.</p>
+
+<p>There were also 51 and 29 readings during the two attempted calls. Their average frequency offsets round to the two numbers I had used. The first includes a pair at the same time on different channels. I tried getting a little more out of them by asking how the main channel changed between the first five seconds and the last five. It rose by 0.80 Hz in one call and 2.03 Hz in the other.</p>
+
+
+
+<p>For 854 versions of the powered flight, under one interpolation of the frequency compensation, the predicted changes ran from 0.17 to 0.30 Hz and from 0.46 to 0.65 Hz. The discrepancy is interesting. The difference <em>between the flights</em> is less than a fifth of a hertz in each case. I can change my answer by deciding how to weight a clump of closely spaced messages. I am reluctant to choose between flights on that basis.</p>
+
+<h3 id="ack">The measurement I had left out</h3>
+
+<p>Back to page 41. The raw timings are 23,000 and 49,660 microseconds. Taken at face value, the extra 26,660 millionths of a second would represent an increase of nearly 4,000 km in the one-way radio path in eight seconds. That remarkable performance tells us quite a lot about the radio protocol.</p>
+
+<p>The old ABYSSAL calculation corrects the first timing by 4,600 µs and leaves the second out of the range calculation. I went back to <a href="https://www.atsb.gov.au/sites/default/files/2022-12/AE-2014-054_MH370-Definition%20of%20Underwater%20Search%20Areas_3Dec2015.pdf#page=24">Appendix A of the ATSB's December 2015 report</a> and the <a href="https://www.atsb.gov.au/sites/default/files/media/5733804/Bayesian_Methods_MH370_Search_3Dec2015.pdf#page=40">Defence Science and Technology Group's account</a> of the anomalous log-on acknowledgements. There is a way of recovering useful timing information from them. It involves taking off a whole number of cycles.</p>
+
+<p>For the last acknowledgement there is only one integer which brings the second reading anywhere near the first. Four. The empirical correction is 7,820 microseconds per cycle. The nominal period of the clock is 7,812.5 microseconds. You can do the whole of the calculation in the margin.</p>
+
+<table class="m2-data">
+  <caption>The same two bursts under two timing conventions, in microseconds</caption>
+  <thead><tr><th scope="col">Reading</th><th scope="col">Calculation</th><th scope="col">Corrected</th><th scope="col">Change</th></tr></thead>
+  <tbody>
+  <tr><th scope="row">First burst</th><td>23,000 − 4,600</td><td>18,400</td><td>—</td></tr>
+  <tr><th scope="row">Empirical</th><td>49,660 − 4 × 7,820</td><td>18,380</td><td>−20</td></tr>
+  <tr><th scope="row">Nominal clock</th><td>49,660 − 4 × 7,812.5</td><td>18,410</td><td>+10</td></tr>
+  </tbody>
+</table>
+
+
+
+<p>They disagree even on the sign of the change. The thirty-microsecond difference amounts to about 4.5 km of one-way slant range. The distance along the Earth's surface depends on where you are and how high you are. A good many of the things I have been measuring are considerably narrower than that.</p>
+
+<p>I used 62 µs either side of the first value and 43 µs either side of the second as comparison scales, drawing on the <a href="https://www.atsb.gov.au/sites/default/files/media/5733804/Bayesian_Methods_MH370_Search_3Dec2015.pdf#page=99">published timing analysis</a>. You will see me ask for a flight to fit the empirical value, the clock value, or both. “Both” asks whether its prediction lies in the overlap of two intervals for <em>one</em> message. Multiplying two likelihoods for that same message would give me a spurious increase in precision.</p>
+
+<p>There is a useful warning earlier in the log. The exchange at 18:25 has the same problem, this time with five cycles. I had fifteen distinct early settings which fitted the first of those timings. Under the narrower 43 µs check, how many fitted the corrected acknowledgement too? None, with either correction. I am quite prepared to use these intervals to see which conclusions are fragile. I wouldn't rule out a piece of ocean on the strength of missing one by a microsecond.</p>
+
+<h3 id="ground">Calibrating the stopwatch</h3>
+
+<p>The <a href="https://doi.org/10.1017/S037346331400068X">original Inmarsat analysis</a> contains a particularly helpful calibration. Before take-off we know where the aeroplane is. Use the satellite's position to calculate how long a round trip ought to take, compare that with the logged number and you can estimate the equipment offset. The value I inherited was −495,679 µs.</p>
+
+
+
+<p>I recovered the seventeen readings in the published table, interpolated the satellite positions at the precise message times and got −495,679.08 µs. It is a wonderfully close agreement until you look at the individual answers. The sample standard deviation was 31.09 µs. I found another 37 readings, which gave −495,677.41 µs with a spread of 29.96 µs. Those extra readings were concentrated in just three minutes. If the equipment happened to be running a little differently in one of them, counting every burst separately could give that minute a very large vote.</p>
+
+<p>It will be useful to remember that spread of thirty or so microseconds. Later on I will show you a set of flights which get through my timing test with about half a microsecond to spare.</p>
+
+<h2 id="forecast"><span class="num">07</span>Hiding the last range</h2>
+
+<p>Suppose I hand you all the messages up to 00:11 and the amount of fuel I think is left. You are allowed to decide how fast to fly, how high and in which direction. I will tell you the two final frequency measurements, so you can make some estimate of the descent. There is one number you may not see. How close can you get to predicting the last arc?</p>
+
+<p>To play this game you need somewhere to start. I had been starting my flights from a dot ten nautical miles beyond a waypoint called MEKAR. It is an approximation I inherited from the <a href="https://www.mot.gov.my/en/MH370%20Investigation%20Report/01-Report/MH370SafetyInvestigationReport.pdf#page=52">Malaysian investigation report</a>. One of the first things I did was to draw the dot on top of the line on the Geoscience Australia map. The end of the line was 5.15 km away.</p>
+
+<h3 id="radar">Where exactly is beyond?</h3>
+
+<p>There is a small kink in airway N571 at MEKAR. “Beyond” could mean carrying on in the direction from which I arrived, or following the airway. I looked up the <a href="https://aip.caam.gov.my/aip%20pdf/ENR/ENR%203/ENR%203.3/Area%20Navigaton%20Routes%20%28RNAV%29.pdf#page=7">Malaysian route sheet dated 2 June 2011</a> and checked the waypoints against the <a href="https://aip.caam.gov.my/aip/eAIP/2025-09-04-AIRAC/html/eAIP/WM-ENR-4.4-en-MS.html">later point table</a>. Following the onward course with the earlier coordinates moved my starting point 1.07 km. I was still 4.09 km from the end of the line.</p>
+
+
+
+<p>I had something else to go on. The <a href="https://www.mh370-caption.net/index.php/malaysian-civil-atc-radar-data-atc-caption-2025/">MH370-CAPTION release of civil radar data</a> includes a correction to the direction of the Butterworth returns. There is a trap here. The coordinates derived from the polar data have the correction. The alternative pair derived from the x and y columns keep the old azimuth. These are two descriptions of the same returns.</p>
+
+<p>The corrected series for this aircraft runs to 18:01:20.73 UTC. A robust estimate of the ground speed over the last 172 seconds gave 511 knots. Over the last 297 seconds I got 507. Shorten the interval to thirty seconds and I have only four returns spanning sixteen seconds. What I would like to do with them is extrapolate another 1,251 seconds.</p>
+
+<p>Via VAMPI and MEKAR, with instant turns at the waypoints, I need an average of about 505 knots to reach the route-sheet projection, and 511 knots for the end of the map line. I don't think those speeds can decide it. The straight segment on the map is a very tempting source of extra points. It is a line somebody has drawn between places. It has no little clock ticks along it.</p>
+
+<p>The release was useful for a second reason. Before 17:21 I could compare the winds in my <a href="https://doi.org/10.24381/cds.bd0915c6">ERA5 weather reconstruction</a> with winds inferred from aircraft reports. Over 501 vectors the root mean square difference was 3.51 knots, falling to 2.52 knots for the 303 at flight level 350. A good check that I had the components and signs the right way round. Six hours and an ocean away, I have no such check.</p>
+
+<h3 id="leave-a-message-out">Teaching the flight too much</h3>
+
+<p>A heading and a track are different instructions. Hold a heading and you keep the nose pointing the same way while the wind carries you sideways. Hold a track and you turn into the wind enough to keep going in the chosen direction over the ground. You can give either instruction relative to true or magnetic north. You can also approximate a route along a geodesic, the shortest path over the reference ellipsoid. Over several hours these small distinctions can put you in quite different water.</p>
+
+<p>In one set of fits I allowed a single cruise setting. In another I allowed a change. Speed, course and height could all be different afterwards. I penalised disagreement with the satellite measurements and the fuel calculation. You would expect the second model to be able to fit the observations more closely. I wanted to know what happened to an observation it hadn't seen.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/omission.webp" width="1500" height="960" alt="Five earlier message pairs left out in turn. The last timing was retained in this comparison." loading="lazy"><figcaption>Five earlier message pairs left out in turn. The last timing was retained in this comparison.</figcaption></figure>
+
+<p>In an early experiment, leaving out each of five pairs of timing and frequency readings in turn, the single setting won all five. Its total squared error in my scaled units was 9.11 against 42.53. The flexible model was very good at threading a path through the available points. It often went a long way round to do it. There was a problem with the winner too. The complete single-setting fit had spent about 888 kg more fuel than I had given it by the assumed exhaustion time. I had allowed a penalty for that. The aircraft would have had to find the fuel.</p>
+
+<p>I tried charging the model for making large changes in course, Mach number and height, and scored the missing messages using the same scales across all the fits. That helped in 57 of 80 paired comparisons between two-setting models. The average squared error for the missing pair fell from 7.32 to 2.58. This is a useful test of the freedom I've given the model, with a fairly fundamental limitation. I kept the final timing in <em>all</em> of those fits. They know how far they have to get.</p>
+
+<h3 id="predict">How far would they get on their own?</h3>
+
+<p>I started again with prescribed speeds, headings and heights. This time I left the last range out. I used seven epochs of observations through 00:11, evaluated the fuel requirement and picked the winners on those criteria. It took 5,760 attempts with one setting and 25,600 with two. Many of these are different ways of starting the same calculation. Only after making the selections did I compare the predicted and measured timing at 00:19:29.</p>
+
+<p>There is a snag with giving the aircraft the right amount of fuel. The earlier part of its flight uses some. In one check, changing the assumed altitude over the earlier segment shifted the allowance by about 915 kg. By way of comparison, repeating the powered calculation on a one-second grid changed the estimated fuel remaining by at most 1.16 kg across 854 examples. It would be quite easy to spend a week improving the latter number.</p>
+
+
+
+<p>With the higher allowance and more flexibility on fuel flow, the single-setting winner missed by about 33 µs. With the lower allowance its counterpart missed by 132 µs. The winners with a change of setting missed by 23 to 32 µs in the central descent example, for positions spread along the arc from roughly 34.6°S to 36.5°S. The better single-setting example was around 37.4°S. I can do a respectable job of predicting how far the radio signal has travelled and be hundreds of kilometres out on where it came from.</p>
+
+<p>There are two limits to the word “prediction” here. I already knew the final reading from my earlier work. And I used the final frequencies, with an assumed oscillator behaviour, to estimate two downward speeds. I checked that deliberately changing the withheld number by 12,345 µs changed the corresponding error and left the fitted history alone. That checks the separation in the program. It doesn't erase the number from my head.</p>
+
+<p>So far every point I have put on the seventh arc has been a position in the air.</p>
+
+<h2 id="going-down"><span class="num">08</span>The last message is above the water</h2>
+
+<p>You can draw a very fine line through the Indian Ocean with a satellite range. What you would like for the underwater search is a position on the bottom. In between there is however much flying the aeroplane did after its last transmission, followed by a journey through several kilometres of water. I tried to model the first part. I haven't solved the second.</p>
+
+<p>I began with 59 selected powered flights. For each I varied the initial rate of descent, how soon the descent steepened, the bank and the behaviour of the radio oscillator. This gave me 240 versions of the last part of the flight for each powered route. Out of 14,160 I had 11,318 in which the model got through the final messages inside the limits I had set.</p>
+
+<p>A falling aircraft is giving up height and gaining speed. Asking it to keep to a prescribed speed and simply lowering its altitude can quietly make an enormous amount of energy disappear. I used a point mass and accounted for the work done against drag. The direction of the lift matters. Bank the aeroplane and some of the force which might have been supporting its weight is now turning it. To keep the same vertical support it has to generate more lift, which changes the drag again.</p>
+
+<p>There is no flight recorder telling me what those forces were. Starting at the second message, I tried four lift settings, four choices about what to do with the bank and three amounts of additional drag. I stopped at sea level, after three minutes, or when the assumptions of the calculation broke down. A particularly important boundary is Mach 0.89, the operating limit I used for the model. There is nothing in the laws of physics that obliges an aircraft in distress to observe it.</p>
+
+
+
+<p>Of 543,264 combinations, 510,218 hit the speed limit. Only 16,294 reached sea level in the calculation. The latter took another 38 to 180 seconds and travelled between about 9 and 37 km horizontally. It would be a mistake to infer that the aircraft must have arrived within that distance of the arc. Look at what happened to the other half a million attempts.</p>
+
+<p>For a particularly uncomfortable example, take the 7,671 completions which also passed my original check on the first timing. Of those, 7,364 used the largest increase in drag coefficient I had allowed, 0.025. The rest used 0.01. <strong>None finished with my original drag alone.</strong> I have no measurement of what extra drag the aeroplane was producing, let alone a way to infer a particular configuration from that result.</p>
+
+<h3 id="lost-south">How I made the south disappear</h3>
+
+<p>None of those 16,294 completions ended in my four southern blocks. The closest was about 212 km from one of the 82 sample centres I had kept there. This looked like quite a serious problem for my original area. So I started at the other end of the calculation and followed the southern flights through each difficulty in turn.</p>
+
+
+
+<p>Of the 59 powered routes just <em>one</em> gave me any positions south of 37.5°S at the first final message. It gave me 98. Sixty-two were within the speed limit and passed the earlier timing check. I had tried 48 ways of continuing each of those. Of the resulting 2,976 attempts, 2,949 hit the speed limit and the other 27 were still above the water when their downward speed fell to zero. I had lost every one of them before I drew the picture.</p>
+
+<p>I extended the range of drag and tried a deliberately dubious extrapolation of the speed limit up to Mach 0.99 as a diagnostic. Across the larger set of 905,440 continuations, the number reaching the water went from 120,797 under my usual limit to 657,696 under the higher one. I still didn't reach the four blocks. Every one of the 380 arrivals within 20 km of the southern sample centres came from the same powered path. That is quite a thin representation of several hours of possible flying.</p>
+
+<h3 id="four">Four ways into a gap</h3>
+
+<p>Further north, four of the original 7,671 were inside the two gaps. Three shared the same powered route and went into G3-02. The fourth, from a different route, went into G3-01. I checked the identities all the way back to the earlier flights. I stepped the simulation more finely. I moved each endpoint by a few metres in different directions and looked the original pixel up again.</p>
+
+
+
+<p>The G3-01 example was 2.53 metres inside my outline. Move it five metres in each of 36 directions and eleven of the new points are outside. Twelve lie over a block with some visible data, even though the individual pixel remains blank for all 36. The other three survive offsets of 300 metres. On the nominal clock correction for the acknowledgement just two of the four survive the timing test. One of the failures misses the cut by 0.24 µs. One of the successes clears it by 0.12 µs.</p>
+
+<p>Now the other reason for doing all this work on the clocks should be apparent. I could make a promising hit on a piece of missing map depend on a fraction of the rounding error of my old timestamps.</p>
+
+<h3 id="weather">Changing the air as the aircraft falls</h3>
+
+<p>My first descent calculation held the local weather fixed. I had already downloaded the air temperature, winds and heights at a series of pressure levels. I checked the interpolation at 512 positions away from the grid points and followed the aircraft down through that changing atmosphere. The airspeed determines the aerodynamic forces. The ground velocity is what carries the aircraft across my map. The difference between them changes on the way down.</p>
+
+
+
+<p>In a replay of the earlier crossings, changing the motion equations and gravity shifted the middle result by roughly 440 metres relative to the archive. With the revised temperature and height calculation it was about 468 metres. With changing wind it was 1,194 metres. For comparison, shortening the calculation steps in this check changed the positions by at most 18 centimetres.</p>
+
+<p>There was a mistake I nearly made here. I knew which flights had landed in the gaps before I changed the weather. I could rerun just those, count how many I kept and go home. What about the ones just outside?</p>
+
+<p>I put all the starts back. Under the empirical timing correction I lost twelve of my previous crossings and gained 65. There were now 114 in the first gap and 24 in the second. Ask for agreement under either interpretation of the clock, whichever turns out to be right, and I am left with 19 and 22 respectively. All 41 come from just <strong>two powered paths</strong>, both relatively poor fits to the earlier observations compared with some of the alternatives.</p>
+
+
+
+<p>For scale, this run involved 894,880 continuations of which 118,629 reached the sea. Two instructions, “hold the previous bank” and “level the wings”, do the same thing when the wings are already level. Combining such duplicates left 113,857 distinct successful settings. I repeated the calculation with smaller steps and got 113,846. One borderline case changed again when I shortened them further. The identities of the crossings and the decisions about which were 300 metres inside survived. It is possible to know very precisely what a set of equations does with the wrong atmosphere, the wrong starting height or the wrong amount of drag.</p>
+
+<p>At this point I changed the question. Instead of watching where the flights went and being excited when one stumbled into a place I liked, I would ask the calculation to go there on purpose.</p>
+
+<h2 id="let-go"><span class="num">09</span>What happens when I let go?</h2>
+
+<p>If you send me a point in the Indian Ocean and I send you back a reconstruction of the flight which ends at your point, what have you learnt?</p>
+
+<p>Possibly quite a lot. If I have had to burn fuel at half the usual rate, or make an impossible turn, you might want to reconsider your point. If I get there with an ordinary-looking flight, you have learnt that I can get there. Whether the satellite measurements took me there is a different question. To find that out I have to take your finger off the map.</p>
+
+<h3 id="choosing">Flying to a point I chose</h3>
+
+<p>I started with the interiors of the two gaps and five interesting patches of southern seabed. I asked for a flight which balanced errors in the earlier timings and frequencies, fuel use, changes in the cruise settings and the first final range. To this cost I added a term for missing the chosen point at sea level. I could make that term very expensive indeed. When I was done I put the flight through the calculations again at a finer interval and solved for the fuel flow it would actually require.</p>
+
+<p>My first result appeared decisive. All forty southern attempts failed a check that the multiplier on the fuel flow should be within 4% of one. I was about to dismiss them when I looked at how close to the edge they were. I changed the way I took a step along a constraint, checked it against a second solver and let the program finish the fit on a ten-second grid.</p>
+
+
+
+<p>Sixteen of the forty now passed the physical and position checks. They got to four of the five sites, at worst 14.61 metres from the intended point for those sixteen. They all needed the higher allowance and a fuel-flow multiplier between 0.96015 and 0.96040. My lower limit was 0.96000. Even the closest first timing was out by 112 µs. I had made two fairly useful discoveries. The earlier failure on fuel was partly my fault, and I could put an aircraft within metres of somewhere of my choosing while making a very poor job of the satellite measurements.</p>
+
+<p>I let the aircraft navigate in five different ways. I varied the early part of the flight and the time at which it could change settings. I checked the results with both long and short time steps, and tried asking for 100 metres instead of 500 metres. Of seven places I had picked, one of the southern ones, B405, could meet my position requirement and the empirical timing tests with this family of wings-level finishes. The best example missed the second timing by 23.08 µs on one correction and 53.08 µs on the other. The cut was 43. I could do better on the underlying flight cost if I gave up trying to get there.</p>
+
+<p>At this stage it would have been extremely easy to write a paragraph dismissing the two gaps. The earlier flights which had reached them all used a turn at 18:38. I had offered the new calculation 18:30 and 18:36. I had also told it to keep its wings level. The comparisons had different aeroplanes in all but name.</p>
+
+<h3 id="release-one">My first attempt to take the target away</h3>
+
+<p>I added the missing turn time, three early histories and a set of banked descents. I included three places I had already seen successful flights reach, as well as reference points on the arc. The reference points have their own weakness. They were defined for a measurement in the air and I was asking to finish at the surface. This was an experiment about the flexibility of my model. I had looked at the answers before choosing some of the questions.</p>
+
+<p>There were 48,000 attempts in the expanded comparison. In one stage I took 21,732 successful targeted fits and re-ran the optimiser without charging for missing the target. Among 2,312 that had fitted both interpretations of the final timing, 1,939 again met the physical checks, 43 still passed the timing tests and none of those stayed in the corresponding gap.</p>
+
+
+
+<p>There was a problem with that result too. The optimiser had a reason to care about the first timing. I was checking the second <em>afterwards</em>. The moment I took the target away I was perfectly happy to reward a new flight which made a nonsense of the second timing, provided it fitted the rest a little better. Then I threw it out for doing what I had asked.</p>
+
+<h3 id="release-two">A fairer comparison</h3>
+
+<p>So I gave the optimiser a reason to stay inside the timing intervals. I kept the changing atmosphere and improved the way I integrated the powered flight. I made two copies of each starting set of controls. In one I replayed the settings as they stood, recalculating the fuel requirement. In the other I let the settings change with no price at all on the final position. The equations, weather, integration boundaries and checks were the same for both copies.</p>
+
+<p>As well as the 2,312 former targets I kept 2,400 starts which had never been charged for missing a destination. I tried each of the 4,712 under four ways of treating time. That gave 18,848 new fits. I am going to concentrate on the one where I asked for the first timing and the overlap of both intervals for the acknowledgement. I required the result to pass the checks at two step sizes. For a gap to count, I had to be in the same gap at both resolutions.</p>
+
+
+
+<p>Of the 2,312 former targets, 775 passed the physical tests on replay in the updated model and 766 also passed the common timing tests. After I let the controls change, 1,756 passed both sets of checks. Comparing those totals directly would tell you almost nothing about where any particular fit went. I paired them up by their original job and attempt numbers.</p>
+
+<p>There were <strong>685</strong> for which I had two satisfactory results to compare. Look at where they went.</p>
+
+
+
+<table class="m2-data">
+  <caption>Matched flights passing the physical and timing checks before and after the refit</caption>
+  <thead><tr><th scope="col">On replay</th><th scope="col">To G3-01</th><th scope="col">To G3-02</th><th scope="col">To neither</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">In G3-01</th><td>2</td><td>6</td><td>615</td></tr>
+    <tr><th scope="row">In G3-02</th><td>0</td><td>0</td><td>0</td></tr>
+    <tr><th scope="row">In neither</th><td>0</td><td>0</td><td>62</td></tr>
+  </tbody>
+</table>
+
+<p>Of the 623 which started in the first gap, two stayed there, six went to the other gap and 615 went to neither. There was no corresponding group starting in the second gap in this paired test. So there is no estimate here of how easily a flight in the second one would leave it. Over all 685 pairs the median movement was <strong>211 km</strong>. The longest was 856 km.</p>
+
+
+
+<p>I find the comparison with the other 2,400 starts particularly instructive. Of the 445 passing both before and after, all began and ended outside the two gaps. The median movement was about <em>280 metres</em>. I hadn't built a machine which routinely flung its answer halfway across the ocean whenever you asked it to have a second go.</p>
+
+<p>That doesn't tell me that the answer 211 km away is the right one. These are local fits. Several starts can lead to practically the same flight. I have chosen which quantities to penalise, how hard to penalise them and which ways of flying are worth trying. The comparison shows me just how much of the apparent precision of a successful targeted reconstruction can come from knowing the destination in advance.</p>
+
+<h3 id="seventeen">The seventeen that came back</h3>
+
+<p>Counting all the refits which passed the common test, including those that hadn't passed on replay, I had eleven former targets in the two gaps and six examples from the 2,400 other starts. Four of the six were in the first gap and two in the second. I would quite like to describe those six as independent predictions. They share starting choices based on a reference near 36°S and some descent settings chosen after seeing earlier successes. The seventeen as a whole include just four distinct combinations of my principal assumptions.</p>
+
+<p>For each fit I found the closest it came to failing any of the timing checks at either resolution. All seventeen had between 0.517 and 0.544 microseconds to spare. This is suspiciously close to the 0.55 µs inward allowance I gave the optimiser to help a borderline solution survive a change in step size. Remember the ground calibration.</p>
+
+
+
+
+<p>Ask the existing fits to leave a single microsecond spare and all seventeen go. It sounds devastating. But suppose I had asked for that extra microsecond while fitting the flight. Could the calculation have found a slightly different way of doing it?</p>
+
+<p>I went back to the original starts and did exactly that. Sixteen could now pass with a microsecond in hand and still finish in their respective gaps. Ask for five microseconds and seven survive. Ask for ten and six survive. The first question measures how close to an edge I stopped. The second asks how much room I have to move. They give almost opposite impressions of the very same seventeen flights.</p>
+
+<p>One last embarrassment belongs here. While trying to repeat a small group on its own, I got an answer more than four kilometres away from the one in the full run. My integration steps had been split wherever <em>any</em> flight in the batch changed settings. Take away the neighbours and you changed the numerical problem very slightly. Near a choice between fits that was enough. I fixed all eight boundaries for every flight, reran the 18,848 fits and checked the original fifteen batches byte for byte. The full batches were unchanged. I also repeated the seventeen starts at all four margins.</p>
+
+<p>This is the result I would take with me to the next attempt at MH370. I can produce apparently excellent flights into both holes in the pictures. Give the same calculation less information about where I want to go and, very often, there is an equally serviceable ocean a long way away. I would like something which arrived independently of the satellite. Sound, perhaps.</p>
+
+<h2 id="sound"><span class="num">10</span>A noise off the coast of Australia</h2>
+
+<p>At about 01:07:47 UTC on 8 March, an instrument in the water off Portland, Victoria, recorded a short burst of low-frequency sound. It is quite conspicuous when you draw it like this.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/pulse-late.webp" width="1500" height="960" alt="The Portland recording and its earlier counterpart. The bright band is an increase in acoustic energy." loading="lazy"><figcaption>The Portland recording and its earlier counterpart. The bright band is an increase in acoustic energy.</figcaption></figure>
+
+<p>If all I showed you was this picture, I would be doing much the same thing as showing you the brightest patch in five billion pixels of sonar without letting you see the patch next door. The comparison in the figure comes from the preceding recording on the same instrument.</p>
+
+
+
+<p>The other burst arrived about fifteen minutes earlier. That is too early for a direct arrival from either of my two gaps after the last transmission. The two bursts rank fourth and third among the strongest 8–20 Hz peaks in 96 files on that instrument. Divide their energy into seven broad frequency bands and they are each other's nearest neighbour in the whole set. Slide the detailed filtered waveform of one along every other recording and the other file ranks only 42nd in one direction and 44th in the other. There are many ways to sound roughly alike.</p>
+
+<h3 id="sampling">An ocean recorded in instalments</h3>
+
+<p>I'd missed the instrument altogether in the first version of my acoustic test. I had been using recorder 3274. There is also a 3275 in the <a href="https://imos-data.s3-ap-southeast-2.amazonaws.com/IMOS/ANMN/Acoustic/Portland_MH370.zip">Portland release</a> from Australia's <a href="https://imos.org.au/facility/national-mooring-network/acoustic-observatories">Integrated Marine Observing System</a>. They record for a few minutes at a time and their schedules are offset by about five minutes. This is an enormous help if the sound you want arrives just after one switches off. It also means you can have two instruments at a site and still have no way to check a noise on the other one.</p>
+
+<p>I had another timing problem of my own making. I had taken the time in the filename as the time of the first sample. I read the recorder footers and used the checks of each clock before and after deployment to interpolate a correction. For 3274 the reconstructed start was typically 14.76 seconds later than the name suggested. On three sets where I could check the arithmetic against supplied file lists I got within a millisecond. Both calculations assume linear clock drift.</p>
+
+
+
+<p>I went through 540 recordings. One of the files from Perth Canyon, marked as valid, contained the value 511 on 1,840,649 of its 1,841,978 samples. A full second of unchanging output was enough to discard it. And a few files finish just short of the second I was trying to read. I cut the comparison to 306 seconds per file. These are small changes with a surprisingly large bearing on whether two instruments appear to have heard something together.</p>
+
+<p>As a check I used three events described in the <a href="https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf#page=382">Curtin University report in Appendix H of the operational search account</a>. I found short increases in broadband energy within 2.3 seconds of all three times at Perth Canyon. It was encouraging that the program could find transient sounds in a file when I knew there were some to find. I have no comparable recording of this aircraft hitting the sea.</p>
+
+<h3 id="coincidence">Giving the rest of the day the same chance</h3>
+
+<p>For each place on a grid along and either side of the arc I tried origin times every two seconds from 00:19:37 to 00:23:00. I calculated a range of arrival times at Perth Canyon and Portland using 1,475 to 1,495 metres per second, with another five seconds either way. I measured short changes in energy between 8 and 40 Hz against the usual level at each frequency in the same file. I gave the pair the score of the <em>weaker</em> site. One very loud noise off Portland can't make Perth hear it.</p>
+
+<p>First problem. Of 257,550 combinations of place and time, only 40,465 had the necessary samples at both sites in the initial comparison. With just the first Portland instrument there had been none for my two gaps under this design.</p>
+
+<p>Second problem. Given that many chances, I am going to find a best coincidence. To decide if it was impressive I moved the whole experiment fifteen minutes later, then another fifteen and so on. I gave each comparison only those places and times it shared with the original window, down to the unrounded availability of the samples.</p>
+
+
+
+<p>In 44 of 86 comparisons, the later part of the day did at least as well. Restrict the sources to G3-01 and I got 53 of 85. In G3-02 it was 61 of 85. One window had no shared coverage in either gap. These tests overlap, use the same instruments and depend on what was making noise that day. I can't turn them into a calibrated false-alarm rate. I can lose a good deal of enthusiasm for the best coincidence.</p>
+
+<p>There are also published plots of detections at the distant monitoring arrays at Cape Leeuwin and Diego Garcia. I recovered 270 marks from one plot and 802 from the other, including repeated detections. In the 30–40°S part of my arc grid, out to 45 nautical miles either side, I found no match to a plotted mark in both direction and time under my tests. My own readings of three reference marks were off by as much as 25.6 seconds and 0.52°. I have the figures, not the original continuous recordings from those arrays. I have no means of determining which sounds never made it onto the plot.</p>
+
+<h3 id="acoustic-clock">Could the Portland sound have got there in time?</h3>
+
+<p>There is a more direct objection to my first picture. Working backwards at 1,484 metres per second from the time of the maximum puts the source in either gap before the last transmission. But the speed of sound varies with temperature, salinity and pressure. A few metres per second sustained for the best part of an hour is a lot of seconds. I went looking for the state of the ocean that day.</p>
+
+<p>I obtained two estimates of the water column, <a href="https://doi.org/10.25914/6009627c7af03">BRAN2020</a> and <a href="https://doi.org/10.48670/moi-00021">GLORYS</a>. I calculated <a href="https://www.teos-10.org/pubs/gsw/html/gsw_sound_speed.html">sound speed</a> and density through the column along the route. Sound can travel in several characteristic patterns through the depth of the ocean, called modes. I estimated how quickly a packet of energy would arrive in different modes. I varied the frequency and the depth at which I ended the calculation. Some of the higher modes were distinctly sensitive to that artificial bottom.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/sound-clock.webp" width="1500" height="960" alt="The time of arrival, compared with the time the aircraft would have needed to reach the sea." loading="lazy"><figcaption>The time of arrival, compared with the time the aircraft would have needed to reach the sea.</figcaption></figure>
+
+<p>Across six example source positions in the two gaps, the latest origin I could get for the Portland peak in this exercise was 3.56 seconds <em>after</em> the second transmission. The first two modes put even the latest origin before it. Then I did an extremely generous calculation for each of my 11,318 aircraft states. Keep the assumed height and downward speed, remove every bit of upward force and let gravity do the rest. The shortest time to sea level was 22.11 seconds.</p>
+
+<p>Neither of these numbers is a hard limit on the accident. The positions and heights come from flights I constructed. I have left parts of the continental shelf out of the acoustic calculation. I cannot establish that a signal would have reached the recorder, and I chose the peak before trying this explanation for it. The nearest regional seismic record I obtained was about 200 km from the hydrophone. The land stations offered no clear corroboration. I have no identification for the noise. I would leave it out of a case for searching either gap.</p>
+<div class="callout honest"><div class="t">What comes next</div><p>The chapters on debris drift, barnacle temperatures and what I would request from the survey archives are still to come. The figures here are a first selection from the research notebook.</p></div><h2 id="atlas"><span class="num">A</span>Sonar atlas</h2><h3 id="atlas-repeats">The 21 repeat comparisons</h3><p>Each panel shows a pair of surveys of the same seabed. Orange rings link the bright returns after alignment. Each upper image covers 1,025 metres across. Open any panel to inspect it. A repeat demonstrates that two surveys have features in common. None identifies an aircraft.</p><div class="m2-atlas"><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L00393.webp" width="1520" height="1048" alt="L00393 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L00393 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L00838.webp" width="1520" height="1048" alt="L00838 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L00838 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L03788.webp" width="1520" height="1048" alt="L03788 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L03788 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L04429.webp" width="1520" height="1048" alt="L04429 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L04429 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L06492.webp" width="1520" height="1048" alt="L06492 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L06492 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L15703.webp" width="1520" height="1048" alt="L15703 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L15703 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L18433.webp" width="1520" height="1048" alt="L18433 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L18433 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L18628.webp" width="1520" height="1048" alt="L18628 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L18628 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L19562.webp" width="1520" height="1048" alt="L19562 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L19562 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L22216.webp" width="1520" height="1048" alt="L22216 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L22216 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L27426.webp" width="1520" height="1048" alt="L27426 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L27426 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L30966.webp" width="1520" height="1048" alt="L30966 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L30966 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L36040.webp" width="1520" height="1048" alt="L36040 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L36040 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L36073.webp" width="1520" height="1048" alt="L36073 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L36073 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L36617.webp" width="1520" height="1048" alt="L36617 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L36617 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L38382.webp" width="1520" height="1048" alt="L38382 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L38382 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/l48045-wide.webp" width="1520" height="1048" alt="L48045 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L48045 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L48099.webp" width="1520" height="1048" alt="L48099 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L48099 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L49215.webp" width="1520" height="1048" alt="L49215 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L49215 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L49218.webp" width="1520" height="1048" alt="L49218 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L49218 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L49364.webp" width="1520" height="1048" alt="L49364 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L49364 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure></div><h3 id="credits">Image credits</h3><p>Sonar and relief by <a href="https://www.ga.gov.au/about/projects/marine/mh370-data-release">Geoscience Australia and the governments of Australia, Malaysia and the People’s Republic of China</a>. The 2018 reconstruction is by <a href="https://github.com/lilani-dk/mh370-open-search-map">lilani-dk</a>. Acoustic data from Australia’s <a href="https://imos.org.au/">Integrated Marine Observing System</a>. Adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Crops, shading and annotations by ABYSSAL. </p>
+
+      </article>
+      <div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="in">
+      <div>
+        <b>Rory Millard</b>
+        <span>ABYSSAL is a research workbench by Rory Millard: Bayesian search and physical signal extraction.</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../projects.html">Work</a>
+        <a href="../nozzle-optimisation/index.html">GPPS Paper</a>
+        <a href="../orbital/index.html">Orbital</a>
+        <a href="../abyssal/index.html">ABYSSAL</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:j7yma3egrrm9nxaa.16ls4@aleeas.com">Email</a>
+        <a href="https://www.linkedin.com/in/rorymillard1/" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
