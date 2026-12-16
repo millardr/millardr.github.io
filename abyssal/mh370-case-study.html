@@ -92,9 +92,9 @@
   <ul>
     <li><b>Everything here is public data with receipts</b>, and the case is an <b>ordinary ABYSSAL project</b>: no MH370 plugin, no special buttons. The satellite arc is a ring observation, the flight model is a distance ring with alternative readings, the debris and barnacles are area statements, and every seabed search is a completed search with a detection probability.</li>
     <li><b>Satellite timing, Doppler and a calibrated Boeing 777 fuel model</b> together put the end of the flight on the 7th arc between <b>33°S and 38.8°S</b>, most likely 37–38.5°S. The far south (beyond 39.5°S) runs out of fuel; the north (beyond 32.5°S) cannot be reached by any manoeuvre that fits the data.</li>
-    <li><b>Coverage gaps cannot hide it.</b> The public sonar mosaic images 99.67% of the ±25 NM band in the high-probability zone. If MH370 lies in searched ground, it was imaged and missed, most plausibly on steep fracture-zone walls where towed sonar casts shadows.</li>
+    <li><b>Image coverage.</b> The public sonar mosaic images 99.67% of the ±25 NM band in the high-probability zone. I originally wrote <s>Coverage gaps cannot hide it.</s> That conclusion went beyond what a picture could tell me. <a href="mh370-case-study-part-2.html#gaps">See the two gaps I rechecked in Part 2.</a></li>
     <li><b>Hydrophones, seismometers, oil slicks, altimeters, contrails, radio propagation, ship tracks</b>: all tried on real 2014 data, all null or impossible. Each is documented below with the number that decides it.</li>
-    <li><b>The final map</b> puts about 43% of the probability in a 22,800 km² re-look of the fuel-peak core (36.8–38.8°S, within 15 NM of the arc), and 12% in a single 2,600 km² escarpment massif near <b>38.1°S, 88.2°E</b>, the densest ground in the Indian Ocean on this evidence. Five of the ATSB's own 43 published sonar contacts lie inside it, all reviewed and none identified as wreckage.</li>
+    <li><b>The final map</b> puts about 43% of the probability in a 22,800 km² re-look of the fuel-peak core (36.8–38.8°S, within 15 NM of the arc), and 12% in a single 2,600 km² escarpment massif near <b>38.1°S, 88.2°E</b>, the densest ground in the Indian Ocean on this evidence. A <a href="mh370-case-study-part-2.html#south">check of the boundaries</a> puts seven published contacts inside the four groups of model cells, five inside the descriptive rectangle. None has been identified as MH370.</li>
   </ul>
 </div>
 
@@ -472,9 +472,9 @@
 
 <h2 id="ch-seabed"><span class="num">10</span>Reading the seabed again</h2>
 
-<p>If the wreck is in searched ground, it was imaged and missed. So the investigation re-read the public sonar mosaic over the densest searched ground with ABYSSAL's own anomaly detector, <code>abyssal.detect.anomaly</code>. It covered 2,024 tiles at about 3.8 m per pixel over 1,900 km² (25% of the steady-flight prior) and, in Revision 3, 1,452 more tiles over the northern fuel peak. The detector looks for clusters of bright returns that stand out from their own surroundings, which is what a field of wreckage looks like at this resolution.</p>
+<p>I tried to find unusually bright clusters in the public sonar mosaic with ABYSSAL's anomaly detector, <code>abyssal.detect.anomaly</code>. The first scan requested 2,024 tiles at about 3.8 m per pixel. I reconstructed 1,402 for the second, with 3,402 distinct tiles after overlap. My <a href="mh370-case-study-part-2.html#pixels">later reconstruction of both footprints</a> found that I had left large spaces between requests. An aircraft in surveyed ground could also have been obscured in the original images.</p>
 
-<p>It was calibrated first on the 43 contacts the original search flagged for review, including the two 19th-century shipwreck debris fields it found. It flags 16 of the 43 (37%) and puts the median contact in the top 12% of its window: real sensitivity, but far from perfect. The top 40 candidates were then inspected by eye at the finest zoom the tile server offers. All are geology: scarps, ridge crests, outcrops, boulders and swath seams. No debris field was recognised. The ATSB's analysts had the raw sonar at about 1 m; the public product is about 5 m.</p>
+<p>I checked the rule against 43 published contacts selected for review, including two 19th-century shipwreck debris fields. It flagged 16 of the 43 and put the median contact in the top 12% of its window. The <a href="mh370-case-study-part-2.html#contacts">comparison with nearby ground</a> in Part 2 showed how little that tells me about detection performance. I found plausible geological features or survey seams among the 40 images I inspected and recognised no aircraft debris field. The original analysts had much finer sonar imagery than this roughly five-metre product.</p>
 
 <figure class="shot bleed reveal"><img  src="../assets/abyssal/mh370x-scan-candidates.webp" srcset="../assets/abyssal/mh370x-scan-candidates-640.webp 640w, ../assets/abyssal/mh370x-scan-candidates-1280.webp 1280w, ../assets/abyssal/mh370x-scan-candidates.webp 1600w" sizes="(max-width: 900px) 100vw, 1100px" width="1600" height="1070" decoding="async" alt="Grid of 40 sonar mosaic chips around the top detector candidates: escarpments, ridge crests, outcrops and swath seams." loading="lazy"><figcaption><b>The top 40 debris-cluster candidates</b> from the public mosaic of the densest searched ground. Every one is geology.</figcaption></figure>
 
@@ -492,7 +492,7 @@
 
 <h3>The contacts on the massif</h3>
 
-<p>The published contact list is where the original search and this analysis meet. Nine of the 43 contacts lie within the frame below, and <b>five lie inside the ~2,600 km² escarpment massif</b> that the evidence now ranks first. That massif is about 2% of the ATSB's searched area but holds 12% of its contacts. Rough ground makes bright returns, so that is expected, and the reviewers' own notes say so. It also means this is the ground where a wreck would be hardest to tell apart from rock.</p>
+<p>Nine of the 43 published contacts lie within the frame below. Five lie inside the rectangle I used to describe the escarpment. The four groups of cells on which I calculated the 12.1% model probability contain seven. I had conflated the two outlines in the original text. <a href="mh370-case-study-part-2.html#south">Part 2 measures the overlap</a> and compares separate sonar views of the same terrain.</p>
 
 <figure class="shot bleed reveal"><img  src="../assets/abyssal/mh370x-chart-massif.webp" srcset="../assets/abyssal/mh370x-chart-massif-640.webp 640w, ../assets/abyssal/mh370x-chart-massif-1280.webp 1280w, ../assets/abyssal/mh370x-chart-massif.webp 2163w" sizes="(max-width: 900px) 100vw, 1100px" width="2163" height="1745" decoding="async" alt="Close map of the escarpment massif near 38 degrees south 88.3 degrees east: the final probability density, four ringed re-survey targets and nine numbered published sonar contacts." loading="lazy"><figcaption><b>Where the evidence and the ATSB's own contacts meet.</b> Final posterior around the massif, the top four re-survey targets (rings, from the terrain-aware plan at finer resolution than this grid) and the published contacts (diamonds), numbered north to south as in the table.</figcaption></figure>
 
@@ -561,7 +561,7 @@
 
 <h2 id="ch-final"><span class="num">12</span>The final map</h2>
 
-<p>Put together, the evidence leaves MH370 in one of two places. Either it is <b>already inside searched ground, imaged and missed</b>, most plausibly on the steep fracture-zone walls of the fuel-constrained peak. Or it is <b>beyond the searched width after a controlled glide</b>, which the final BFOs argue against. The far south and the north, the two frontiers that dominated the previous revision, are physically closed.</p>
+<p>The final model in Part 1 favoured the fracture-zone walls near the fuel-constrained peak. I also considered how far a glide could have taken the aircraft. My original conclusion that these possibilities exhausted the search was too strong. The <a href="mh370-case-study-part-2.html#going-down">descent tests in Part 2</a> show how many flight calculations stopped before reaching the water. The map below preserves the original assumptions and result.</p>
 
 <figure class="shot bleed reveal"><img  src="../assets/abyssal/mh370x-s17-oi2025-core.webp" srcset="../assets/abyssal/mh370x-s17-oi2025-core-640.webp 640w, ../assets/abyssal/mh370x-s17-oi2025-core-1280.webp 1280w, ../assets/abyssal/mh370x-s17-oi2025-core.webp 3440w" sizes="(max-width: 900px) 100vw, 1100px" width="3440" height="1806" decoding="async" alt="ABYSSAL final probability map over the 7th-arc core: probability concentrated on the escarpments and the edges of searched footprints." loading="lazy"><figcaption><b>The final evidence state in ABYSSAL</b>, core view. The 90% region is 404,465 km², but the density inside it is anything but uniform.</figcaption></figure>
 
@@ -646,8 +646,8 @@
 <tr><td>2014 satellite "objects"</td><td>Published positions</td><td>732 km from the arc; 0.85 m/s for 10 days</td><td><span class="v no">Ruled out</span></td></tr>
 <tr><td>Impact ripples at DART buoys</td><td>Physics</td><td>~0.5 mm at 1,000 km, under metre-scale swell</td><td><span class="v no">Impossible</span></td></tr>
 <tr><td>Maldives sighting</td><td>BTO</td><td>−13,200 µs residual; after the last log-on</td><td><span class="v no">Ruled out</span></td></tr>
-<tr><td>Coverage gaps</td><td>GA mosaic, 60 m pixels</td><td>Gaps that could hide 250 m: 0.013% of prior</td><td><span class="v no">Ruled out</span></td></tr>
-<tr><td>Mosaic re-read for debris</td><td>3,476 tiles, ABYSSAL detector</td><td>All candidates geology</td><td><span class="v no">Null</span></td></tr>
+<tr><td>Coverage gaps</td><td>GA mosaic, 60 m pixels</td><td>0.013% of this prior in gaps meeting the 250 m cut</td><td><a href="mh370-case-study-part-2.html#gaps">Unresolved</a></td></tr>
+<tr><td>Mosaic re-read for debris</td><td>3,402 distinct tiles, ABYSSAL detector</td><td>Incomplete coverage</td><td><a href="mh370-case-study-part-2.html#pixels">Revisited</a></td></tr>
 <tr><td>Terrain shadows</td><td>ETOPO 2022 + mosaic</td><td>5.9–8.8% deep shadow on the escarpments</td><td><span class="v yes">Used</span></td></tr>
 </tbody>
 </table>
