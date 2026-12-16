@@ -145,9 +145,71 @@ function measure(){
  let sum=0
  const [l,t,r,b]=box
  const stride=data.grid.grid.width/4
- for(let y=t;y<b;y++)for(let x=l;x<r;x++)sum+=feed.v[y*stride+x]
+ const left=Math.max(0,l),right=Math.min(stride,r),top=Math.max(0,t),bottom=Math.min(feed.v.length/stride,b)
+ if(left>=right||top>=bottom){text('measurement','This selection lies outside the mapped rectangle. The model assigns no position to outside probability.');return}
+ for(let y=top;y<bottom;y++)for(let x=left;x<right;x++)sum+=feed.v[y*stride+x]
  const mass=16*sum*current.mapped
- text('measurement',format(16*(b-t)*(r-l))+' km² · '+(mass?(mass<.00001?'less than 0.001%':'about '+pct(mass,mass<.01?3:2)):'0%')+' of all probability on represented cells.')
+ text('measurement',format(16*(bottom-top)*(right-left))+' km² inside the grid · '+(mass?(mass<.00001?'less than 0.001%':'about '+pct(mass,mass<.01?3:2)):'0%')+' of all probability on represented cells.')
+}
+// Marginal effects averaged over every order of the selected observations.
+// Each subset is a complete fitted model. Overlaps use the stored joint term.
+function contributions(states,flight,level,allocation,mask,metric){
+ const factorial=[1,1,2,6,24,120]
+ const number=n=>{let k=0;while(n){n&=n-1;k++}return k}
+ function measure(subset){
+  const row=states[flight+String(subset).padStart(2,'0')+(subset<4?'c':level)]
+  const outside=row.by[allocation][0]
+  return [row.c50,row.c90,100*outside,100*(1-outside)*row.four,100*(1-outside)*row.gaps][metric]
+ }
+ const n=number(mask),count=factorial[n]
+ const initial=measure(0),final=measure(mask)
+ const values=[]
+ let total=0
+ for(let i=0;i<5;i++){
+  const flag=1<<i
+  if(!(mask&flag)){values.push([0,0,0,0]);continue}
+  const rest=mask^flag
+  let mean=0,lo=Infinity,hi=-Infinity
+  for(let before=rest;;before=(before-1)&rest){
+   const change=measure(before|flag)-measure(before),k=number(before)
+   mean+=change*factorial[k]*factorial[n-k-1]/count
+   lo=Math.min(lo,change);hi=Math.max(hi,change)
+   if(!before)break
+  }
+  values.push([mean,lo,hi,final-measure(rest)])
+  total+=mean
+ }
+ check(Math.abs(total-(final-initial))<1e-8)
+ return {values,initial,final,count}
+}
+function drawContributions(){
+ const choice=options(),metric=Number(el('outcome').value)
+ const mask=choice.inside.reduce((s,on,i)=>on?s|(1<<i):s,0)
+ const {initial,final,values,count}=contributions(data.states,choice.flight,choice.detect,data.choices.indexOf(Number(choice.outside)),mask,metric)
+ const digits=metric===4?5:3
+ const km=metric<2
+ const m=v=>km?area(v):v.toFixed(metric===4?5:2)+'%'
+ const diff=v=>{
+  if(Math.abs(v)<1e-12)return '0'
+  const x=Math.abs(v)
+  const a=km?(x<.5?x.toFixed(2):format(x)):x<.5*10**(-digits)?x.toExponential(1):x.toFixed(digits)
+  return (v>0?'+':'−')+a
+ }
+ const unit=km?'km²':'percentage points'
+ text('impactTotals',m(initial)+' → '+m(final))
+ text('impactLabel',!mask?'No updates selected':count>1?count+' possible orders':'One observation')
+ text('impactUnit','Average change in '+unit)
+ const scale=Math.max(...values.map(v=>Math.abs(v[0])),1e-12)
+ for(let i=0;i<5;i++){
+  const [mean,lo,hi,last]=values[i]
+  const row=el('contribution-'+fields[i])
+  const on=!!(mask&(1<<i))
+  row.dataset.sign=!on?'off':mean>0?'increase':'decrease'
+  const bar=row.querySelector('i')
+  bar.style.width=(on?50*Math.abs(mean)/scale:0)+'%'
+  row.querySelector('strong').textContent=on?diff(mean):'Off'
+  row.querySelector('small').textContent=on?'Range '+diff(lo)+' to '+diff(hi)+'  ·  Added last '+diff(last):'Excluded from this result'
+ }
 }
 function results(prev){
  const s=current
@@ -166,6 +228,7 @@ function results(prev){
    line+=' Previous 50% area '+area(prev.c50)+'.'
  }
  text('change',line)
+ drawContributions()
  measure()
 }
 function status(waiting,failure=false){
@@ -178,7 +241,7 @@ function status(waiting,failure=false){
   el("chart").parentElement.style.minHeight="";el("stats").parentElement.style.minHeight=""
  }
  el("copy").disabled=waiting||failure
- for(const k of ['stats','chart','targets'])el(k).hidden=waiting||failure
+ for(const k of ['stats','chart','targets','impact'])el(k).hidden=waiting||failure
  root.setAttribute('aria-busy',String(waiting))
  root.dataset.failed=failure?'yes':'no'
  el('notice').hidden=!waiting&&!failure
@@ -207,6 +270,7 @@ async function load(){
   results(previous)
   repaint()
   root.dataset.ready=current.key
+  if(firstJump){firstJump=false;showImpact()}
  }catch(e){
   if(my!==serial)return
   cache.clear();feed=undefined;current=undefined;rendered=undefined
@@ -215,7 +279,8 @@ async function load(){
  }
 }
 function change(){ledger.push(last);if(ledger.length>100)ledger.shift();last=options();load()}
-for(const input of root.querySelectorAll('select,input'))input.addEventListener('change',change)
+for(const input of root.querySelectorAll('.m2m-inputs select,.m2m-inputs input'))input.addEventListener('change',change)
+el('outcome').addEventListener('change',()=>{if(current)drawContributions()})
 watch('undo',()=>{if(ledger.length){last=ledger.pop();restore(last);load()}})
 watch('before',()=>{for(const k of fields.slice(1))el(k).checked=false;change()})
 watch('retry',load)
@@ -316,7 +381,7 @@ function changeZoom(by){
  if(zoom===1)focus('all');else draw()
 }
 function switchMode(next){kind=next;repaint()}
-function coord(x,y){return [clamp(Math.floor((x-x0)/scale/4),0,1061),clamp(Math.floor((y-y0)/scale/4),0,1095)]}
+function coord(x,y){return [Math.floor((x-x0)/scale/4),Math.floor((y-y0)/scale/4)]}
 function locate(ev){
  const rect=canvas.getBoundingClientRect()
  return coord(ev.clientX-rect.left,ev.clientY-rect.top)
@@ -404,8 +469,17 @@ if(parts){
  const selected={flight:parts[1],inside:fields.map((_,i)=>!!(Number(parts[2])&(1<<i))),detect:parts[3],outside:parts[4]}
  if(incoming===signature(selected)+'-'+selected.outside)last=selected
 }
+let firstJump=location.hash==='#contributions'
+function showImpact(){
+ if(location.hash!=='#contributions')return
+ if(!current){firstJump=true;if(!serial)load();return}
+ el('impact').open=true
+ requestAnimationFrame(()=>el('impact').scrollIntoView({block:'start'}))
+}
+window.addEventListener('hashchange',showImpact)
 restore(last)
-if(window.IntersectionObserver){
+if(firstJump)load()
+else if(window.IntersectionObserver){
  const observer=new IntersectionObserver(entries=>{
   if(entries.some(e=>e.isIntersecting)){observer.disconnect();if(serial===0)load()}
  },{rootMargin:'1100px'})

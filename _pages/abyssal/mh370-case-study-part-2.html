@@ -13,7 +13,7 @@
   "kicker": "<span>ABYSSAL · MH370</span><span class=\"lv\">Case study · Part 2</span>",
   "h1": "MH370, Part 2. Testing my own search area",
   "dek": "I went back to the satellite messages, the last eight seconds of the flight record and five billion pixels of sonar imagery. The first thing I found was a hole in my own search.",
-  "meta": "<span><b>December 2026</b></span><span>Interactive probability map · Eleven chapters and a sonar atlas</span>",
+  "meta": "<span><b>December 2026</b></span><span>Interactive probability map · Twelve chapters and a sonar atlas</span>",
   "assets": [
     "mh370-part-2.css",
     "mh370-map.css",
@@ -42,6 +42,7 @@
   <ul>
     <li><b>I have not located MH370.</b> I found no sonar contact that I could identify as the aircraft. There is no small area here to which I can attach a high probability of finding it.</li>
     <li><b><a href="#experimental-map">Explore the new probability map</a>.</b> Half the probability within the mapped corridor fits in 48,392 km². Nine tenths takes 365,157 km². The model leaves 14.88% outside the grid, so half of <em>all</em> the probability takes 84,132 km².</li>
+    <li><b><a href="#orders">Two empty searches pull in opposite directions.</a></b> I added the five observations in all 120 possible orders. One survey always widens my mapped 50% area, the other always narrows it, under the reference assumptions.</li>
     <li><b>My four old areas now hold 8.12%.</b> They held 12.11% in November. A single 1,000 km² rectangle in the best of the shapes I tried holds 3.54% before allowing for detection.</li>
     <li><b>Two patches near 35°S deserve a records check.</b> They cover about 86 and 76 km². In their interiors I found no non-zero return in any of four public image products. There are good reasons to think later search work could have reached them.</li>
     <li><b>My old southern target survives as a question about difficult terrain.</b> Parts look quite different in two views of the same ground. Other parts remain dark in both. I can now say which pictures I would ask to see at full resolution, and why.</li>
@@ -55,7 +56,7 @@
 
 <h3 id="experimental-map">Try the calculation</h3>
 
-<p>Start by turning off <b>Australian-led survey</b>. Watch the change in the area that holds half the probability. Then turn it on again and try lower detection. I get very different answers from the same satellite data. You can also measure an area of your own.</p>
+<p>Start by turning off <b>Australian-led survey</b>. Watch the change in the area that holds half the probability. Then turn it on again and try lower detection. I get very different answers from the same satellite data. You can also measure an area of your own. Open <b>What moved the answer?</b> just below the map to see each observation’s contribution.</p>
 
 <section id="m2-map" aria-label="Explore the MH370 probability model" data-dir="../assets/abyssal/mh370-2/atlas/" aria-busy="true">
   <div class="m2m-head">
@@ -137,13 +138,34 @@
     <div><span>Two image gaps</span><b data-id="gaps"></b></div>
     <div><span>Best scattered 1,000 km²</span><b data-id="ceiling"></b></div>
   </div>
+  <details id="contributions" class="m2m-impact" data-id="impact" hidden>
+    <summary>What moved the answer?<span data-id="impactLabel"></span></summary>
+    <div class="m2m-effects">
+      <label>Measure the change in
+        <select data-id="outcome" aria-label="Quantity to explain">
+          <option value="0">Mapped 50% area</option><option value="1">Mapped 90% area</option>
+          <option value="2">Probability outside the map</option>
+          <option value="3">Four old areas</option><option value="4">Two image gaps</option>
+        </select>
+      </label>
+      <div class="m2m-impact-total"><span>Starting value → current value</span><strong data-id="impactTotals"></strong></div>
+      <p>Keep the flight model and other assumptions fixed. Add the selected observations in every possible order. How much does each step change the answer on average?</p>
+      <div class="m2m-standard"><span data-id="impactUnit"></span><span>− Less &nbsp; / &nbsp; More +</span></div>
+      <div class="m2m-step" data-id="contribution-terminal"><span>Last two frequencies</span><div><i></i></div><strong></strong><small></small></div>
+      <div class="m2m-step" data-id="contribution-surface"><span>Surface search</span><div><i></i></div><strong></strong><small></small></div>
+      <div class="m2m-step" data-id="contribution-shield"><span>Ocean Shield · 2014</span><div><i></i></div><strong></strong><small></small></div>
+      <div class="m2m-step" data-id="contribution-a"><span>Australian-led survey</span><div><i></i></div><strong></strong><small></small></div>
+      <div class="m2m-step" data-id="contribution-b"><span>Ocean Infinity · 2018</span><div><i></i></div><strong></strong><small></small></div>
+      <p>Each range shows how the change varies with the order. “Added last” compares the current model with one that leaves out just that item. The averages add up to the overall change, subject to rounding. <a href="#orders">How to read this</a>.</p>
+    </div>
+  </details>
   <details class="m2m-help">
     <summary>How the controls change the map</summary>
     <div>
       <p><strong>Flight.</strong> Change the starting distribution. Each choice uses the same range reference. “Mainly” puts 95% in the named family and 5% in a broad alternative. Arc length alone uses the broad alternative throughout. The last pair of frequencies separately changes the assumed odds of extended travel by a factor of five.</p>
       <p><strong>Searches.</strong> The surface estimate uses a smoothed reading of a search study. The underwater terms use one schematic 2014 band, four public image products pooled as one campaign and three possible 2018 boundaries. When two campaigns overlap I account for shared difficulty. The same ground can be hard to image twice. No evidence from ship tracks or unconfirmed contacts enters the map.</p>
       <p><strong>Outside.</strong> Probability beyond the modelled ocean receives no penalty from these searches. Changing its initial weight changes the fraction I can map. It leaves the order of the squares within the map alone.</p>
-      <p><strong>Measure.</strong> Choose Measure, then drag a box or tap two corners. On a keyboard, focus the map and use the arrows and Enter. Measurements sum complete 4 km display pixels. They include only the represented probability and use the whole model as denominator. The 50% and 90% areas above use the original 1 km grid.</p>
+      <p><strong>Measure.</strong> Choose Measure, then drag a box or tap two corners. On a keyboard, focus the map and use the arrows and Enter. Measurements sum complete 4 km display pixels inside the grid rectangle. They include only the represented probability and use the whole model as denominator. The 50% and 90% areas above use the original 1 km grid.</p>
       <p>The maps replay 352 calculations in ABYSSAL with seven outside allocations each. The 4 km display averages retain density to within 0.20% relative precision before colour clipping. The orange and blue masks show the share of each pixel inside the original ranked sets. See <a href="#how-flight-enters">flight choices</a>, <a href="#survey-assumptions">search assumptions</a> and <a href="#outside-map">outside probability</a>.</p>
     </div>
   </details>
@@ -876,5 +898,64 @@
 <p>For the last part of the flight I allowed a compact displacement with a ten nautical mile standard deviation across the arc, and an extended alternative stretching out to 110 nautical miles before smoothing. I started the extended alternative at 20%. I gave the last pair of frequency observations a fifth as much likelihood under extended travel. That factor is an interpretation of the descent evidence. It is not a measured rate of recovery from a descent. The pair takes the extended share down to 4.76%. After allowing for the searches it is back up to about 24%. A flight that takes the aircraft farther from the arc has an easier time explaining why nobody found it close to the arc.</p>
 
 <p>That is the most useful thing I got out of making all these ideas occupy the same map. I can see two pieces of evidence pulling in opposite directions, decide how much I trust each interpretation, and calculate the cost of changing my mind.</p>
+
+<h2 id="orders"><span class="num">12</span>Two empty searches with opposite effects</h2>
+
+<p>There is a little trick you can play on the map. Leave the flight alone and <a href="?p2=r27c-2#experimental-map">take out the Australian-led underwater search</a>. The area containing half the mapped probability falls from 48,392 to 9,818 km². Put it back. Now <a href="?p2=r23c-2#experimental-map">take out the 2018 search</a>. The area <em>rises</em> to 57,748 km².</p>
+
+<p>In both cases I have removed the same piece of news about an aeroplane. Somebody went to look for it and came home without it. Why does one search make my map so much bigger and the other make it smaller?</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/replay-ledger.webp" width="1550" height="1040" alt="The ABYSSAL research view with five observations selected at left, the probability map in the centre and the two sets of areas at right." loading="lazy"><figcaption>The same calculation open in my experimental ABYSSAL reader. Twenty-four records sit behind the model. Five switches change the result. I can open the others to find out, among other things, why I kept the drift and acoustic tests out. The last two underwater searches share one likelihood where they overlap.</figcaption></figure>
+
+<p>It helps to imagine counting the squares out loud. Before I start, most of the weight sits on a relatively small number of them. An intensive search of all those squares that came up empty would leave me counting out a great many of the lighter ones. But suppose the ship went elsewhere. If it took weight off the lighter squares I might have to count <em>fewer</em> of the heavy ones to get to half.</p>
+
+<p>In this calculation the Australian-led campaign takes a great deal of weight off the part of the ocean the flight favours. The 2018 outline has a different relationship to it. And I can check whether I have simply got this result by being clever about which switch I touch last.</p>
+
+<h3 id="order-test">A hundred and twenty ways to get to the same answer</h3>
+
+<p>I put the five switches in a line. The last two frequencies, the surface search, the small early underwater search, the Australian-led campaign and the 2018 search. I started with none of them on and wrote down the area after each one went in. Then I tried every other order. Five choices for the first place, four for the second, three for the third, two for the fourth. I ended up with 120 lists of five changes.</p>
+
+<p>The five entries on any one list take me from 12,853 to 48,392 km². Each list draws on the same 32 possible combinations of switches. If I use both later campaigns I look up the calculation that allows for the possibility that the same difficult ground frustrated both of them. Half the overlap model assumes shared difficulty. The other half assumes independent misses.</p>
+
+<table class="m2-data">
+<caption>Change in the mapped 50% area when I add each observation. All figures are square kilometres, rounded independently.</caption>
+<thead><tr><th scope="col">What goes in</th><th scope="col">On average</th><th scope="col">Smallest change</th><th scope="col">Largest change</th></tr></thead>
+<tbody>
+<tr><th scope="row">Final frequencies</th><td>−3,844</td><td>−7,047</td><td>+226</td></tr>
+<tr><th scope="row">Surface search</th><td>−403</td><td>−3,847</td><td>+297</td></tr>
+<tr><th scope="row">Early underwater search</th><td>−56</td><td>−180</td><td>−1</td></tr>
+<tr><th scope="row">Australian-led survey</th><td>+44,310</td><td>+38,574</td><td>+51,785</td></tr>
+<tr><th scope="row">2018 survey</th><td>−4,467</td><td>−13,190</td><td>−190</td></tr>
+</tbody></table>
+
+<p>The two large underwater searches have opposite signs in <strong>every one of the 120 orders</strong>. The effect is remarkably consistent given how little I know about the detection rates. It is still conditional on the specific flight, coverage and detection models in that table. A hundred and twenty rearrangements of the same five things give me one test of that explanation. They do not give me 120 independent pieces of evidence.</p>
+
+<p>The other result I like here is a square kilometre. Put the surface search in last, when I have everything else, and the count falls from 48,393 to 48,392. I could have done just that test, written down one square kilometre and dismissed the surface search as irrelevant. Look at its row. In one comparison it takes 3,847 km² off the count. In another it adds 297.</p>
+
+<p>The average column is a <a href="https://www.lamsade.dauphine.fr/~airiau/Teaching/CoopGames/2011/coopgames-7%5B8up%5D.pdf">Shapley value</a> for this particular question. Its attraction here is quite practical. I can share out the change without having to defend an order for reading the file. Choose <a href="#contributions">What moved the answer?</a> under the map and you can do the same calculation for the 90% area, the probability outside, my original four areas or the two holes near 35°S.</p>
+
+<h3 id="outside-interaction">A clue that does nothing on its own</h3>
+
+<p>The last two frequencies give me the clearest example of an interaction. Start with 2% off the map. Give me the two frequencies on their own. How much is off the map now?</p>
+
+<p>Still 2%. I chose it that way. I have an interpretation of what those numbers might say about how far the aircraft travelled beyond the last transmission. I have no independent reason in this experiment to say that getting those numbers, averaged over the flight possibilities, is more likely inside my very large study area than outside it.</p>
+
+<p>Now give me the searches first. That takes the outside probability to 9.04%. Add the frequencies last and it rises to 14.88%. They have pushed more of my belief towards a part of the ocean in which I then have to explain why the searches missed it. The outside possibility begins to look rather better. The information about a descent and the information about an unsuccessful search have acquired a meaning together that neither has on its own.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-2/replay-low.webp" width="1550" height="1040" alt="The same ABYSSAL view with lower assumed detection. The outside share is 6.54% and the 50% area for the whole model is 15,185 square kilometres." loading="lazy"><figcaption>One change to the detection assumptions. Compare the two area rows at right with the first picture. The private reader adjusts its colour scale to the peak. The <a href="?p2=r31l-2#experimental-map">interactive version above</a> keeps the colour scale fixed for comparisons.</figcaption></figure>
+
+<p>There is a limit to what the exercise can explain. I have given it a distribution that already contains a great deal of work on the flight. I could switch off all five observations and I would still have a very definite opinion about which part of the Indian Ocean to look in. Some of that opinion rests on a remarkably short interval near the beginning of the satellite record.</p>
+
+<p>In each of the four steady-flight families, more than 99.99% of the weight after the fuel correction uses a starting assumption that moves the aircraft twelve nautical miles to one side of an airway. The calculation gives me positions on the airway, then positions beside it. It leaves out the flight between them. The continuous routes I tried earlier give me another way of approaching that problem. They also give me a reason to keep the starting distribution open to challenge.</p>
+
+<h3 id="map-check">Taking the map apart and putting it back together</h3>
+
+<p>I wanted to be able to close the program that made the map, open the work on another machine and tell whether I was looking at the same result. A picture gets me surprisingly little of the way there. Even two perfectly identical pictures might disagree about the probability outside the picture.</p>
+
+<p>So I kept the starting distributions, the table of adjustments for each combination of related searches, the index of all the wet squares, and one final number for everywhere else. I stored which records each switch draws on, the assumptions attached to it, and a fingerprint of each input. I also kept a copy of the answer, so I could refuse to show the map if I could not reproduce it.</p>
+
+<p>I opened that file in the experimental reader, changed the model, put it back and checked all 2,920,495 numbers. The largest relative difference between the browser and the original calculation was 2.22 × 10<sup>−16</sup>, around the limit of the arithmetic. I got the same area counts in twelve checks covering different histories, searches and starting allowances for somewhere outside. The reader uses the original one-square-kilometre cells for measurements. The smaller download on this page uses blocks of sixteen for the picture and the original cells for the area statistics.</p>
+
+<p>All of that precision is useful for catching mistakes I have made in moving numbers about. It leaves me with essentially the same scientific question I had before opening the file. How much confidence should I have in the part of the answer I put there myself?</p>
 
 <h2 id="atlas"><span class="num">A</span>Sonar atlas</h2><h3 id="atlas-repeats">The 21 repeat comparisons</h3><p>Each panel shows a pair of surveys of the same seabed. Orange rings link the bright returns after alignment. Each upper image covers 1,205 metres across. Open any panel to inspect it. A repeat demonstrates that two surveys have features in common. None identifies an aircraft.</p><div class="m2-atlas"><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L00393.webp" width="1520" height="1048" alt="L00393 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L00393 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L00838.webp" width="1520" height="1048" alt="L00838 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L00838 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L03788.webp" width="1520" height="1048" alt="L03788 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L03788 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L04429.webp" width="1520" height="1048" alt="L04429 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L04429 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L06492.webp" width="1520" height="1048" alt="L06492 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L06492 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L15703.webp" width="1520" height="1048" alt="L15703 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L15703 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L18433.webp" width="1520" height="1048" alt="L18433 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L18433 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L18628.webp" width="1520" height="1048" alt="L18628 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L18628 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L19562.webp" width="1520" height="1048" alt="L19562 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L19562 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L22216.webp" width="1520" height="1048" alt="L22216 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L22216 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L27426.webp" width="1520" height="1048" alt="L27426 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L27426 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L30966.webp" width="1520" height="1048" alt="L30966 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L30966 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L36040.webp" width="1520" height="1048" alt="L36040 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L36040 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L36073.webp" width="1520" height="1048" alt="L36073 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L36073 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L36617.webp" width="1520" height="1048" alt="L36617 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L36617 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L38382.webp" width="1520" height="1048" alt="L38382 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L38382 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/l48045-wide.webp" width="1520" height="1048" alt="L48045 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L48045 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L48099.webp" width="1520" height="1048" alt="L48099 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L48099 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L49215.webp" width="1520" height="1048" alt="L49215 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L49215 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L49218.webp" width="1520" height="1048" alt="L49218 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L49218 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure><figure class="shot m2-small"><img src="../assets/abyssal/mh370-2/L49364.webp" width="1520" height="1048" alt="L49364 · Aligned views with unmarked detail and the wider seabed below." loading="lazy"><figcaption>L49364 · Aligned views with unmarked detail and the wider seabed below.</figcaption></figure></div><h3 id="credits">Image credits</h3><p>Probability maps use <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> relief, reprojected and shaded in ABYSSAL. Sonar and local relief by <a href="https://www.ga.gov.au/about/projects/marine/mh370-data-release">Geoscience Australia and the governments of Australia, Malaysia and the People’s Republic of China</a>. The 2018 reconstruction is by <a href="https://github.com/lilani-dk/mh370-open-search-map">lilani-dk</a>. Acoustic data from Australia’s <a href="https://imos.org.au/">Integrated Marine Observing System</a>. Adapted under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Crops, shading and annotations by ABYSSAL. </p>
