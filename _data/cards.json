@@ -101,14 +101,21 @@
   "slug": "abyssal-mh370-case-study-part-2",
   "title": "MH370, Part 2 · Testing my own search area | Rory Millard",
   "desc": "I rebuilt the MH370 probability map. Half of the mapped probability fits in 48,392 km². How much does that depend on what earlier sonar searches could see?",
-  "kicker": "ABYSSAL",
+  "kicker": "ABYSSAL · MH370 · Part 2",
+  "theme": "abyssal"
+ },
+ {
+  "slug": "abyssal-mh370-case-study-part-3",
+  "title": "MH370, Part 3 · Where did Ocean Infinity look? | Rory Millard",
+  "desc": "I tried to reconstruct the latest search from the ship’s movements. In a year I could check, I put a third of the area in the wrong place.",
+  "kicker": "ABYSSAL · MH370 · Part 3",
   "theme": "abyssal"
  },
  {
   "slug": "abyssal-mh370-case-study",
   "title": "MH370 inside ABYSSAL: from an empty map to a 2,600 km² target",
   "desc": "A complete, progressive reconstruction of the search for Malaysia Airlines flight 370 inside ABYSSAL's ordinary workbench: every public dataset with receipts, every engine including the ones that failed, satellite rings, a calibrated Boeing 777 fuel model, 155,000 manoeuvring flights, debris drift, barnacle temperatures, hydrophones, seismometers, sonar mosaics, satellites and altimeters, fused into one auditable probability map.",
-  "kicker": "ABYSSAL",
+  "kicker": "ABYSSAL · MH370 · Part 1",
   "theme": "abyssal"
  },
  {

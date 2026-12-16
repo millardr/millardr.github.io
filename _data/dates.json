@@ -22,12 +22,17 @@
  "_pages/abyssal/mh370-case-study-part-2.html": {
   "modified": "2026-12-16",
   "published": "2026-12-16",
-  "sha": "0d540443f6aab9df"
+  "sha": "9749e4b7061c5221"
+ },
+ "_pages/abyssal/mh370-case-study-part-3.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "fbec1b91a5cbe5eb"
  },
  "_pages/abyssal/mh370-case-study.html": {
   "modified": "2026-12-16",
   "published": "2026-11-24",
-  "sha": "cf1f0c5a6c71fbe1"
+  "sha": "1c60482296d75432"
  },
  "_pages/contact.html": {
   "modified": "2026-12-15",
@@ -37,7 +42,7 @@
  "_pages/index.html": {
   "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "4fb73fe1512bdb9d"
+  "sha": "2cfd6ed78ee67d62"
  },
  "_pages/methodology.html": {
   "modified": "2026-12-15",
@@ -105,9 +110,9 @@
   "sha": "ff58f4eb1842ec8c"
  },
  "_pages/projects.html": {
-  "modified": "2026-12-15",
+  "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "62f7e9b40ddc8786"
+  "sha": "22f5e85bf88322f7"
  },
  "_pages/propulsion-mdo/index.html": {
   "modified": "2026-12-15",
@@ -117,7 +122,7 @@
  "_pages/writing.html": {
   "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "2bcdd6e462499b7a"
+  "sha": "b784b7c9cdb14244"
  },
  "_series/01-a-tour.html": {
   "modified": "2026-11-23",
@@ -167,6 +172,6 @@
  "_series/index.html": {
   "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "5bae55c67bf84fa3"
+  "sha": "d8f3a823a7616a58"
  }
 }

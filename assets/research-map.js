@@ -123,14 +123,34 @@
       tags: ['correlated-risk', 'weak-signals', 'sims', 'abyssal', 'bayesian'],
     },
     {
-      id: 'mh370', domain: 'abyssal', kind: 'essay', x: 0.12, y: 0.83, r: 8.8,
+      id: 'mh370', domain: 'abyssal', kind: 'essay', x: 0.068, y: 0.805, r: 7.8,
       title: 'MH370 Inside ABYSSAL: From Empty Map to 2,600 km²',
-      short: 'MH370 Case Study',
+      short: 'MH370 · I',
       href: 'abyssal/mh370-case-study.html',
       meta: 'Raw-Data Forensic Case Study · Nov 2026',
       desc: 'Rebuilding the MH370 search strictly from raw public measurements: Inmarsat BTO/BFO through historical winds, calibrated B777 fuel burn, 155,000 tracks, sonar coverage, drifters, barnacles, and every lead that failed.',
       tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370'],
     },
+    // Start MH370 extensions
+    {
+      id: 'mh370-2', domain: 'abyssal', kind: 'essay', x: 0.16, y: 0.845, r: 7.8,
+      title: "MH370, Part 2 · Testing my own search area",
+      short: 'MH370 · II',
+      href: 'abyssal/mh370-case-study-part-2.html',
+      meta: 'ABYSSAL · Sonar and probability',
+      desc: "I went back to the sonar and rebuilt the probability map. Half the mapped probability fits in 48,392 km².",
+      tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370', 'sonar and probability'],
+    },
+    {
+      id: 'mh370-3', domain: 'abyssal', kind: 'essay', x: 0.254, y: 0.823, r: 7.8,
+      title: "MH370, Part 3 · Where did Ocean Infinity look?",
+      short: 'MH370 · III',
+      href: 'abyssal/mh370-case-study-part-3.html',
+      meta: 'ABYSSAL · Ocean Infinity',
+      desc: "I tried to reconstruct the latest search from the ship’s movements. In a year I could check, I put a third of the area in the wrong place.",
+      tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370', 'ocean infinity'],
+    },
+    // End MH370 extensions
     {
       id: 'abyssal-engines', domain: 'abyssal', kind: 'essay', x: 0.37, y: 0.67, r: 6.4,
       title: 'ABYSSAL: Inside the 16 Signal Engines',
@@ -209,6 +229,10 @@
 
   // Intellectual cross-domain bridges (gpps-nozzle strictly separate from mdo-study!)
   const EDGES = [
+    // MH370 connections
+    ['mh370', 'mh370-2', 'weak-signals'],
+    ['mh370-2', 'mh370-3', 'weak-signals'],
+    // End connections
     ['mh370', 'abyssal-hub', 'correlated-risk'],
     ['abyssal-hub', 'note-fifth', 'correlated-risk'],
     ['note-fifth', 'methodology', 'correlated-risk'],
@@ -319,6 +343,10 @@
           <div class="rmap-qcol">
             <b style="color:#f07b3f">ABYSSAL &amp; MH370</b>
             <a href="${relHref('abyssal/mh370-case-study.html')}">MH370 Raw-Data Study</a>
+            <!-- More MH370 -->
+            <a href="${relHref('abyssal/mh370-case-study-part-2.html')}">MH370 2 · Sonar and probability</a>
+            <a href="${relHref('abyssal/mh370-case-study-part-3.html')}">MH370 3 · Ocean Infinity</a>
+            <!-- End MH370 -->
             <a href="${relHref('abyssal/index.html')}">ABYSSAL Overview</a>
             <a href="${relHref('abyssal/engines.html')}">16 Signal Engines</a>
             <a href="${relHref('abyssal/evidence.html')}">Real-Data Validation</a>

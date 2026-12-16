@@ -1,0 +1,27 @@
+.prose .ms-parts{border-block:1px solid var(--line);margin:0 0 2.1rem;padding:1rem 0;display:flex;gap:.45rem 1.1rem;align-items:baseline;flex-wrap:wrap;font:500 .8rem/1.5 var(--mono)}
+.prose .ms-parts a{color:var(--ink);text-decoration:none}.prose .ms-parts a:hover,.prose .ms-parts a[aria-current]{color:var(--accent);text-decoration:underline;text-underline-offset:.3em}
+.ms-parts .ms-brand{flex-basis:100%;letter-spacing:.09em;font-size:.75rem;color:var(--accent)}
+.prose .ms-parts.ms-bottom{margin:3.6rem 0 0}
+.prose .ms-lab{padding:clamp(16px,3vw,36px);margin:2.6rem 0 2.8rem;background:#141516;color:#f3f1e9;border:1px solid #373d40;border-radius:7px;font:400 1rem/1.5 var(--sans,system-ui);font-variant-numeric:tabular-nums}
+.prose .ms-lab *{box-sizing:border-box}.prose .ms-lab [hidden]{display:none!important}
+.prose .ms-lab h3{font-family:var(--display,Georgia);font-size:clamp(1.65rem,3vw,2.7rem);line-height:1.04;color:#fff;margin:0 0 1.5rem}
+.prose .ms-lab label,.ms-lab .ms-tick,.ms-lab small{display:block;color:#c0c6cc;font:500 .75rem/1.5 var(--mono);letter-spacing:0}
+.ms-lab [data-inputs]{display:grid;grid-template-columns:1.25fr 1fr .72fr;gap:14px}
+.ms-lab :is(button,select){display:block;min-height:44px;min-width:0;width:100%;font:500 .93rem/1.3 var(--sans,system-ui);color:#f6f4ed;background:#212425;border:1px solid #555b60;border-radius:3px;padding:.5rem;cursor:pointer;margin-top:.3rem}
+.ms-lab button{width:auto;padding:.45rem 1.2rem;font-size:.8rem;margin:0}
+.ms-lab :is(button,select):focus-visible{outline:3px solid #f7a449;outline-offset:3px}
+.ms-lab :is(button,select):hover{border-color:#f7a449}
+.prose .ms-lab p{color:#d9dfe3;font-family:inherit;font-size:.97rem;line-height:1.55;margin:1.45rem 0 1rem}
+.ms-lab .ms-body{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:16px;border-block:1px solid #394148}
+.ms-lab .ms-body strong{font:400 clamp(1.6rem,3.2vw,2.5rem)/1.2 var(--display,Georgia);color:#f8f4ed}
+.ms-lab .ms-body div:nth-child(2) strong{color:#f7a449}
+.ms-lab .ms-line{height:13px;background:#3d4549;position:relative;margin:1.7rem 7px .6rem}
+.ms-lab .ms-line i{position:absolute;inset:0 0 0 auto;background:#72bfd8}
+.ms-lab .ms-line b{position:absolute;display:block;border:2px solid #151515;background:#f7a449;width:9px;height:29px;top:-8px;transform:translateX(-50%)}
+.ms-lab .ms-tick{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ms-lab .ms-tick em{font-style:normal;color:#f7a449}
+.prose .ms-lab .ms-scope{color:#bcc6cd;font-size:.87rem;margin-bottom:0}
+.prose .ms-note{padding:1em 1.2em;border-left:2px solid var(--accent);margin:2.2em 0;font-size:.97em;background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.prose .ms-note p{font-size:inherit}.prose .ms-note p:first-child{margin-top:0}.prose .ms-note p:last-child{margin-bottom:0}
+.prose .ms-code{white-space:pre-wrap;overflow-wrap:anywhere;margin:1.6rem 0;line-height:1.65;background:#141516;color:#f6e6ca;padding:clamp(.8rem,2vw,1.6rem);border-radius:4px;font-size:.82rem}
+@media(max-width:660px){.ms-lab [data-inputs]{grid-template-columns:1fr 1fr}.ms-lab label:first-child{grid-column:span 2}.ms-lab .ms-body>div:nth-child(2){order:2;flex-basis:100%}.ms-lab .ms-tick em{flex-basis:100%;order:2}.prose .ms-parts{font-size:.74rem}}

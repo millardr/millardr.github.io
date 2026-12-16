@@ -338,6 +338,10 @@ def build_seo(out: str, source: Path, title: str, desc: str, fallback_image: str
             art["isPartOf"] = {"@type": "CreativeWorkSeries", "@id": f"{SITE}/abyssal/#series", "name": SERIES_NAME,
                                "url": f"{SITE}/abyssal/"}
             art["position"] = extra["series"]
+        if extra.get("mh370_part"):
+            art["isPartOf"] = {"@type": "CreativeWorkSeries", "@id": f"{SITE}/abyssal/#mh370-series",
+                               "name": "The MH370 investigation", "url": f"{SITE}/abyssal/#mh370-series"}
+            art["position"] = extra["mh370_part"]
         if extra.get("proficiency"):
             art["proficiencyLevel"] = extra["proficiency"]
         graph += [{"@type": "WebPage", "@id": page_id, "url": url, "name": title, "isPartOf": {"@id": WEBSITE_ID},
@@ -745,6 +749,9 @@ def page_seo(meta: dict, parts: list[dict]) -> dict:
     if out.startswith("abyssal/"):
         extra = {"card_kicker": "ABYSSAL", "priority": 0.8,
                  "keywords": ["ABYSSAL", "Bayesian search", "remote sensing", "signal processing", "validation"]}
+        if meta.get("mh370_part"):
+            extra["mh370_part"] = meta["mh370_part"]
+            extra["card_kicker"] = f'ABYSSAL · MH370 · Part {meta["mh370_part"]}'
         if out == "abyssal/evidence.html":
             extra["dataset"] = {
                 "@type": "Dataset", "@id": f"{SITE}/abyssal/evidence.html#dataset",
@@ -899,7 +906,10 @@ def main() -> None:
         meta["_src"] = path
         out = ROOT / meta["out"]
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(render_page(meta, body, parts), encoding="utf-8")
+        page = render_page(meta, body, parts)
+        if meta.get("mh370_part", 0) >= 3:
+            page = re.sub(r"[ \t]+$", "", page, flags=re.M)
+        out.write_text(page, encoding="utf-8")
         print(meta["out"])
     for src, dst in REDIRECTS.items():
         (ROOT / src).write_text(redirect_page(src, dst), encoding="utf-8")
