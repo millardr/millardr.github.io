@@ -22,22 +22,27 @@
  "_pages/abyssal/mh370-case-study-part-2.html": {
   "modified": "2026-12-16",
   "published": "2026-12-16",
-  "sha": "457a50ea1f0dafb8"
+  "sha": "47adfe274cb8b3ae"
  },
  "_pages/abyssal/mh370-case-study-part-3.html": {
   "modified": "2026-12-16",
   "published": "2026-12-16",
-  "sha": "2e1320d3b957f92f"
+  "sha": "95824369e8e4ceaf"
  },
  "_pages/abyssal/mh370-case-study-part-4.html": {
   "modified": "2026-12-16",
   "published": "2026-12-16",
-  "sha": "b431c113c2c5e08f"
+  "sha": "155bc29f7baa73b7"
+ },
+ "_pages/abyssal/mh370-case-study-part-5.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "8099aa3592adaa71"
  },
  "_pages/abyssal/mh370-case-study.html": {
   "modified": "2026-12-16",
   "published": "2026-11-24",
-  "sha": "0fe5b93dd36c75ba"
+  "sha": "8aa065b93fad4c17"
  },
  "_pages/contact.html": {
   "modified": "2026-12-15",
@@ -47,7 +52,7 @@
  "_pages/index.html": {
   "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "956bce938f5a998f"
+  "sha": "b923dd94d396bc65"
  },
  "_pages/methodology.html": {
   "modified": "2026-12-15",
@@ -107,27 +112,47 @@
  "_pages/orbital/05-the-magnetic-bottle.html": {
   "modified": "2026-12-16",
   "published": "2026-12-15",
-  "sha": "438111766119bc88"
+  "sha": "60dbc41deb827267"
  },
  "_pages/orbital/06-holding-the-sky-hostage.html": {
   "modified": "2026-12-16",
   "published": "2026-12-16",
   "sha": "f85f19538a7897d0"
  },
+ "_pages/orbital/06-sputnik-s-catalog.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "50ba12f6cfe1ee13"
+ },
  "_pages/orbital/07-osint-forensics.html": {
   "modified": "2026-12-16",
   "published": "2026-12-16",
   "sha": "845e34c5c78b2966"
  },
+ "_pages/orbital/07-sputnik-s-geiger-and-sunlight.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "9589ec83ad176ebf"
+ },
+ "_pages/orbital/08-sputnik-s-shadow-and-watchers.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "f35b45e2a9672f11"
+ },
+ "_pages/orbital/09-sputnik-s-architecture-and-coercion.html": {
+  "modified": "2026-12-16",
+  "published": "2026-12-16",
+  "sha": "748d10a607ee8a04"
+ },
  "_pages/orbital/index.html": {
   "modified": "2026-12-16",
   "published": "2026-12-14",
-  "sha": "cd9ef35883a52300"
+  "sha": "36d8584b4bad2b75"
  },
  "_pages/projects.html": {
   "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "ad674550b1176b6e"
+  "sha": "df93dcb626107649"
  },
  "_pages/propulsion-mdo/index.html": {
   "modified": "2026-12-15",
@@ -137,7 +162,7 @@
  "_pages/writing.html": {
   "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "b64d94c7dcdb70bf"
+  "sha": "5c507c9e57ce27a1"
  },
  "_series/01-a-tour.html": {
   "modified": "2026-11-23",
@@ -187,6 +212,6 @@
  "_series/index.html": {
   "modified": "2026-12-16",
   "published": "2026-11-21",
-  "sha": "c00e2f321dde2628"
+  "sha": "2f5d40046945c409"
  }
 }

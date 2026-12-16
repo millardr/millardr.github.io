@@ -33,3 +33,14 @@
 #voyage-lab [data-footprint] b{background:#f7a449}
 #voyage-lab button{margin-top:1rem}
 @media(max-width:660px){#voyage-lab label:first-child{grid-column:auto}#voyage-lab [data-inputs]{grid-template-columns:1fr}}
+
+#cell-lab [data-inputs]{grid-template-columns:1fr;gap:4px}
+#cell-lab label{position:relative;grid-column:auto;padding-right:0}
+#cell-lab output{float:right;color:#f7a449;margin-left:.6rem}
+#cell-lab input{display:block;width:100%;height:34px;margin:0;accent-color:#f7a449;cursor:pointer}
+#cell-lab input:focus-visible{outline:2px solid #f7a449;outline-offset:2px}
+#cell-lab .ms-strips{display:grid;grid-template-columns:auto 1fr;gap:3px 1rem;align-items:center;font:500 .78rem/1.5 var(--mono);margin:1.1rem 0 1.45rem;color:#d9dfe3}
+.ms-strips div{position:relative;height:20px;background:repeating-linear-gradient(to right,#313438 0,#313438 1px,#222527 1px,#222527 25%)}
+.ms-strips :is(i,b,em){position:absolute;top:0;bottom:0;left:0;width:50%;background:#72bfd8}
+.ms-strips b{background:#f7a449}.ms-strips em{background:#fcf3d8}
+#cell-lab button{margin-top:1rem}

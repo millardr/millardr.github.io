@@ -1,0 +1,148 @@
+/* Project Sputnik-S — Swiss Precision Monograph / Instrument Dossier Identity */
+:root {
+  --sp-paper: #f7f5f0;
+  --sp-panel: #fbfaf6;
+  --sp-ink: #111317;
+  --sp-muted: #5a606d;
+  --sp-rule: rgba(17, 19, 23, 0.16);
+  --sp-rule-strong: rgba(17, 19, 23, 0.42);
+  --sp-cobalt: #1a47a0;
+  --sp-vermilion: #c03221;
+  --sp-sage: #1e6b4d;
+  --sp-ochre: #b56b12;
+}
+html[data-theme="dark"] {
+  --sp-paper: #0f1115;
+  --sp-panel: #15181e;
+  --sp-ink: #eceae4;
+  --sp-muted: #989ea9;
+  --sp-rule: rgba(236, 234, 228, 0.14);
+  --sp-rule-strong: rgba(236, 234, 228, 0.36);
+  --sp-cobalt: #6ea0f5;
+  --sp-vermilion: #e86f5c;
+  --sp-sage: #67c29c;
+  --sp-ochre: #e3a74f;
+}
+
+.sp-series {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 20px;
+  padding: 13px 0; margin: 0 0 2.4em;
+  border-top: 2px solid var(--sp-ink); border-bottom: 1px solid var(--sp-rule-strong);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.sp-series .sp-brand { color: var(--sp-vermilion); font-weight: 700; margin-right: 6px; }
+.sp-series a { text-decoration: none; color: var(--sp-muted); border-bottom: 1.5px solid transparent; padding-bottom: 2px; }
+.sp-series a:hover { color: var(--sp-ink); }
+.sp-series a[aria-current="page"] { color: var(--sp-ink); font-weight: 700; border-bottom-color: var(--sp-cobalt); }
+
+.sp-thesis {
+  margin: 2.2em 0; padding: 6px 0 6px 24px;
+  border-left: 3px solid var(--sp-vermilion);
+  font-family: var(--serif); font-style: italic; font-size: 1.38em; line-height: 1.42;
+  color: var(--sp-ink);
+}
+
+.sp-ledger {
+  margin: 2.2em 0 2.6em; padding: 20px 24px;
+  background: var(--sp-panel);
+  border-top: 2px solid var(--sp-ink); border-bottom: 1px solid var(--sp-rule-strong);
+}
+.sp-ledger .sp-k {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--sp-cobalt); font-weight: 700; margin-bottom: 12px;
+}
+.sp-ledger ul { margin: 0; padding-left: 1.15em; font-family: var(--sans); font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.sp-ledger li { margin-bottom: 9px; }
+.sp-ledger li:last-child { margin-bottom: 0; }
+.sp-ledger b { color: var(--sp-ink); }
+
+.sp-ep {
+  display: inline-block; font-family: var(--mono); font-size: 9.5px;
+  letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
+  padding: 1.5px 6px; border: 1px solid; vertical-align: baseline; margin-right: 4px;
+}
+.sp-ep.data { color: var(--sp-cobalt); border-color: var(--sp-cobalt); }
+.sp-ep.phys { color: var(--sp-sage); border-color: var(--sp-sage); }
+.sp-ep.inf  { color: var(--sp-ochre); border-color: var(--sp-ochre); }
+.sp-ep.spec { color: var(--sp-vermilion); border-color: var(--sp-vermilion); }
+
+figure.sp-plate {
+  margin: 2.6em 0; padding: 0;
+  border-top: 1px solid var(--sp-rule-strong); border-bottom: 1px solid var(--sp-rule);
+  background: var(--sp-panel);
+}
+figure.sp-plate.bleed { width: min(1040px, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
+figure.sp-plate img { width: 100%; height: auto; display: block; }
+html[data-theme="dark"] figure.sp-plate img { filter: brightness(0.92) contrast(1.04); }
+figure.sp-plate figcaption {
+  padding: 13px 18px 15px; font-family: var(--sans); font-size: 13.5px; line-height: 1.56;
+  color: var(--sp-muted); border-top: 1px solid var(--sp-rule);
+}
+figure.sp-plate figcaption b { color: var(--sp-ink); font-weight: 600; }
+
+.sp-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 2.4em 0; }
+@media (max-width: 760px) { .sp-pair { grid-template-columns: 1fr; } }
+.sp-pair figure.sp-plate { margin: 0; }
+
+.sp-table {
+  width: 100%; border-collapse: collapse; margin: 2em 0 2.4em;
+  font-family: var(--sans); font-size: 13.8px; line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+.sp-table caption {
+  text-align: left; font-family: var(--mono); font-size: 10.5px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-cobalt); margin-bottom: 8px;
+}
+.sp-table th, .sp-table td { padding: 9px 10px; border-bottom: 1px solid var(--sp-rule); text-align: left; }
+.sp-table thead th { border-bottom: 2px solid var(--sp-ink); font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-muted); }
+.sp-table td.n, .sp-table th.n { text-align: right; font-family: var(--mono); font-size: 12.8px; }
+
+/* Real-Time Physics Instrument Canvases */
+.sp-lab {
+  margin: 2.8em 0; background: var(--sp-panel);
+  border-top: 2px solid var(--sp-ink); border-bottom: 1px solid var(--sp-rule-strong);
+  border-left: 1px solid var(--sp-rule); border-right: 1px solid var(--sp-rule);
+}
+.sp-lab.bleed { width: min(980px, calc(100vw - 32px)); margin-left: 50%; transform: translateX(-50%); }
+.sp-lab-head {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+  padding: 12px 18px; border-bottom: 1px solid var(--sp-rule);
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+}
+.sp-lab-head .t { color: var(--sp-ink); font-weight: 700; }
+.sp-lab-head .s { color: var(--sp-muted); }
+.sp-lab-body { padding: 16px 18px 18px; }
+.sp-lab canvas { display: block; width: 100%; height: auto; border: 1px solid var(--sp-rule); background: #101319; }
+.sp-ctls {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+  margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--sp-muted);
+}
+.sp-ctl { display: flex; flex-direction: column; gap: 5px; }
+.sp-ctl span { display: flex; justify-content: space-between; color: var(--sp-ink); }
+.sp-ctl input[type="range"] { width: 100%; accent-color: var(--sp-cobalt); cursor: pointer; }
+.sp-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.sp-pill {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 5px 10px; background: transparent; color: var(--sp-muted);
+  border: 1px solid var(--sp-rule-strong); cursor: pointer;
+}
+.sp-pill.active, .sp-pill:hover { background: var(--sp-ink); color: var(--sp-paper); border-color: var(--sp-ink); }
+.sp-readout {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px;
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--sp-rule);
+}
+.sp-readout div small { display: block; font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--sp-muted); }
+.sp-readout div b { display: block; font-family: var(--mono); font-size: 15.5px; color: var(--sp-ink); margin-top: 3px; }
+.sp-lab .sp-note { margin: 12px 0 0; font-family: var(--sans); font-size: 13px; line-height: 1.5; color: var(--sp-muted); }
+
+.sp-preds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 2.2em 0 2.6em; }
+@media (max-width: 720px) { .sp-preds { grid-template-columns: 1fr; } }
+.sp-pred {
+  padding: 16px 18px; background: var(--sp-panel);
+  border-top: 2px solid var(--sp-cobalt); border-bottom: 1px solid var(--sp-rule-strong);
+}
+.sp-pred .pk { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-cobalt); font-weight: 700; margin-bottom: 6px; }
+.sp-pred h4 { font-family: var(--serif); font-size: 18.5px; margin: 0 0 8px; line-height: 1.25; }
+.sp-pred p { font-family: var(--sans); font-size: 13.8px; line-height: 1.54; color: var(--ink-2); margin: 0 0 8px; }
+.sp-pred .fl { font-family: var(--mono); font-size: 11px; line-height: 1.48; color: var(--sp-muted); padding-top: 8px; border-top: 1px solid var(--sp-rule); }
+.sp-pred .fl b { color: var(--sp-ink); }

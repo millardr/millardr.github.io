@@ -1,0 +1,151 @@
+<!--meta
+{
+  "out": "orbital/09-sputnik-s-architecture-and-coercion.html",
+  "title": "Project Sputnik-S, Part IV · Architecture, Dipole Trap, and Coercion · Rory Millard",
+  "desc": "Reverse-engineering what is technologically possible for Sputnik-S: graded-Z shielding, Soyuz-2.1b mass closure, China's 0/55 dipole trap, a 24-ordering Shapley audit of Western resilience, Schelling's breakeven p*, Bayesian OSINT posteriors, and six falsifiable 2026-2031 predictions.",
+  "active": "part9",
+  "layout": "note",
+  "maths": true,
+  "crumb": "Sputnik-S · IV · Architecture & Coercion",
+  "card_kicker": "Project Sputnik-S · Part IV",
+  "kicker": "Project Sputnik-S · Part IV · Reverse-Engineering &amp; Strategic Coercion",
+  "h1": "Reverse-Engineering Sputnik-S",
+  "dek": "With five open-source detection streams established, we turn to what is technologically possible: closing the Soyuz-2.1b mass budget, proving China’s 0-of-55 dipole trap, decomposing Western resilience across 24 Shapley orderings, and laying down six falsifiable predictions for 2026–2031.",
+  "meta": "<span>Sims 8–12 · 8 High-DPI Plates</span><span>24-Order Shapley · Bayesian OSINT · 6 Predictions</span><span>December 2026</span>",
+  "assets": ["sputnik-s.css"],
+  "hero_cls": ""
+}
+-->
+
+<nav class="sp-series" aria-label="Project Sputnik-S series">
+  <span class="sp-brand">PROJECT SPUTNIK-S</span>
+  <a href="05-the-magnetic-bottle.html">00 · Physics Baseline</a>
+  <a href="06-sputnik-s-catalog.html">01 · The 2,000 km Ghost</a>
+  <a href="07-sputnik-s-geiger-and-sunlight.html">02 · Salt Noise &amp; Sunlight</a>
+  <a href="08-sputnik-s-shadow-and-watchers.html">03 · Shadow, Clock &amp; Watchers</a>
+  <a href="09-sputnik-s-architecture-and-coercion.html" aria-current="page">04 · Architecture &amp; Coercion</a>
+</nav>
+
+<p class="lead">Across Parts I, II, and III, we stayed anchored to what can be measured from the ground: 12,926 real CelesTrak spacecraft, NOAA’s Solar Cycle 25 archive, and five open-source inverse-physics channels. Now we answer the remaining three questions directly: <strong>what is technologically possible inside an operational Sputnik-S bus, why would Moscow build it, and what exact counter-architecture breaks its coercive grip?</strong></p>
+
+<p>Everything below keeps our epistemic boundaries explicit. Where the physics and numerical models establish a constraint, it is labelled <span class="sp-ep phys">Established Physics</span>. Where we deduce strategic behaviour from orbital asymmetry or diplomatic votes, it is labelled <span class="sp-ep inf">Strategic Inference</span>. Where we reverse-engineer candidate spacecraft subsystems or make time-bound forecasts, it is labelled <span class="sp-ep spec">Technical Speculation</span>.</p>
+
+<h2 id="bus" data-toc="01 · Reverse-engineering the bus"><span class="sec-no">Section I · <span class="sp-ep phys">Established Physics</span> &amp; <span class="sp-ep spec">Technical Speculation</span></span>Closing the Sputnik-S engineering budget: graded-Z vaults, Soyuz mass, and the inspection catch-22</h2>
+
+<p>Start with an honest self-audit of <a href="05-the-magnetic-bottle.html">Chapter V (Part 0)</a>. There, I noted that Cosmos 2553 tumbled after absorbing <code>~219.5 krad</code> behind <code>2 mm</code> aluminium over three years at <code>2,000 km</code>, and I wrote casually that you cannot easily hide a live nuclear package from a close-range inspector without adding hundreds of kilograms of bulky polyethylene. Coding the actual shielding and mass-closure calculations (Simulations 8 and 9) forced me to refine both claims.</p>
+
+<p>First, <strong>graded-Z vaulting solves central-avionics survival cheaply</strong>. Pure aluminium stops electrons poorly at multi-MeV energies because relativistic electrons decelerate inside the shield and radiate penetrating secondary bremsstrahlung X-rays. Replacing pure aluminium with a three-layer <strong>graded-Z vault</strong>—outer <code>3 mm</code> low-Z aluminium to slow primary particles, middle <code>1.5 mm</code> high-Z tantalum (<code>Ta</code>) to absorb secondary bremsstrahlung photons, and inner <code>1 mm</code> aluminium to catch fluorescence—weighs just **<code>16.1 kg</code>** around a <code>0.45 m²</code> flight-computer and Permissive Action Link (PAL) vault, yet cuts the <code>2,000 km</code> annual inner-belt dose **80-fold**, from <code>73.2</code> down to **<code>0.92 krad/yr</code>** (Plate 4.1). Cosmos 2553’s early-2025 tumble therefore does <em>not</em> prove Russia cannot build a 10-year sleeper; it points instead to unshielded peripheral hardware—star trackers, reaction-wheel electronics, and solar-array drives—outside the central vault.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p4_01_graded_z_bremsstrahlung.webp" width="1600" height="730" loading="lazy" alt="Log-scale bar chart comparing annual 2,000 km inner-belt TID behind 2 mm Al, 6 mm Al, 12 mm Al, 16.1 kg graded-Z Ta/Al, and 28.5 kg heavy graded-Z vaults.">
+  <figcaption><b>Plate 4.1 — Graded-Z Vaulting at 2,000 km (Simulation 9).</b> A <code>16.1 kg</code> <code>Al/Ta/Al</code> vault cuts annual inner-belt dose <code>80×</code> (<code>73.2 → 0.92 krad/yr</code>), extending central PAL and flight-computer life well past a decade.</figcaption>
+</figure>
+
+<p>Second, <strong>even a heavily moderated, evasive sleeper closes comfortably on a routine <code>Soyuz-2.1b / Fregat</code> launch</strong> (<code>1,750 kg</code> payload capacity to <code>2,000 km, 67°</code> from Plesetsk). Stacking a <code>220 kg</code> dirty-fission U-238 package (Part 0 showed this delivers <code>3.7×</code> more trapped β⁻ electrons per kg than a clean 1 Mt fusion bomb), a <code>28.5 kg</code> heavy graded-Z PAL vault, <code>540 kg</code> of bus structure/power/encrypted RF+optical comms, <code>260 kg</code> of hydrazine keep-out propellant (<code>~400 m/s</code> Δv for RPO evasion or orbit-lowering), and a full <code>250 kg</code> borated-polyethylene (<code>CH₂-B</code>) neutron-moderation shell still leaves **<code>451.5 kg</code> of unallocated mass margin** (Plate 4.2).</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/p4_02_soyuz_mass_closure.webp" width="1400" height="650" loading="lazy" alt="Cumulative mass-closure waterfall for a hypothetical Sputnik-S sleeper on a 1,750 kg Soyuz-2.1b/Fregat launch leaving 451.5 kg unallocated margin.">
+    <figcaption><b>Plate 4.2 — Soyuz-2.1b / Fregat Mass Closure.</b> No heavy <code>Angara-A5</code> telegraphing is required; a full moderated sleeper rides inside a routine military Soyuz fairing with <code>451.5 kg</code> to spare.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/p4_03_inspector_neutronics_trade.webp" width="1400" height="660" loading="lazy" alt="Dual-axis plot of 10-minute 5-sigma HPGe gamma and He-3 neutron detection ranges alongside 30-metre neutron integration time versus CH2-B moderator mass.">
+    <figcaption><b>Plate 4.3 — The Inspection Catch-22 (Simulation 8).</b> Adding <code>250 kg CH₂-B</code> shrinks 10-min <code>He-3</code> range from <code>41.1 m</code> to <code>13.2 m</code> and stretches <code>30 m</code> verification from <code>2.8 min</code> to <code>4.4 hrs</code>—forcing a multi-hour loiter or an evasive burn.</figcaption>
+  </figure>
+</div>
+
+<p><span class="sp-ep spec">Technical Speculation</span> Put Plates 4.1–4.3 together with our Part III OSINT findings, and the most coherent operational concept for Sputnik-S is a **3-to-4-bus orbital shell game**: physically similar <code>Cosmos</code> spacecraft launched on routine <code>Soyuz-2.1b</code> boosters, only one of which carries a live high-fission-fraction payload behind a graded-Z PAL vault (gated to Russia’s strategic nuclear C2 via dual RF + narrow-beam optical uplinks) and hydrazine keep-out thrusters. Washington cannot tell which bus is live without committing close-range RPO inspectors to multi-hour <code>30 m</code> station-keeping—which either exposes the live pit or provokes a keep-out manoeuvre that flags it anyway.</p>
+
+<h2 id="china" data-toc="02 · China’s 0-of-55 dipole trap"><span class="sec-no">Section II · <span class="sp-ep phys">Established Physics</span> &amp; <span class="sp-ep inf">Strategic Inference</span></span>China’s dilemma: 0 out of 55 fast-kill regimes spare Guowang</h2>
+
+<p>A recurring geopolitical objection asks whether Moscow could tune a low-yield, low-altitude burst to disable American <code>Starlink</code> (<code>473–550 km</code>) while sparing its most critical strategic partner, China (<code>Qianfan</code> at <code>1,076 km</code> and <code>Guowang/Hulianwang</code> at <code>1,156 km</code> in our live December 2026 CelesTrak download). To eliminate any chance that we missed a hidden sweet spot, Simulation 10 ran an exhaustive **80-cell dipole grid search** across 10 detonation altitudes (<code>350–1,400 km</code>) and 8 dirty-fission yields (<code>20–1,000 kt</code>, 90% fission), integrating 180-point inclined orbits at every cell.</p>
+
+<p>The result is absolute: **55 of the 80 cells kill Starlink in <code>≤ 14 days</code>. Literally 0 out of 55 spare China’s <code>Guowang</code> constellation.**</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/p4_04_china_dipole_80cell_heatmap.webp" width="1400" height="680" loading="lazy" alt="80-cell heatmap over detonation altitude and dirty-fission yield displaying Starlink kill days over Guowang kill days; zero of 55 fast-kill regimes spare China.">
+    <figcaption><b>Plate 4.4 — Exhaustive 80-Cell Dipole Grid (Starlink d / Guowang d).</b> Every single regime that kills Starlink rapidly also kills <code>Guowang</code>—and drives <code>Tiangong</code> cabin dose to <code>60–90 rad/hr</code>, forcing emergency <code>Shenzhou</code> evacuation within hours.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/p4_05_dipole_arch_geometry.webp" width="1400" height="720" loading="lazy" alt="True-scale Earth geomagnetic dipole cross-section showing an L=1.20 field line arching from 400 km mid-latitude straight through Guowang at 1,145 km at the equator.">
+    <figcaption><b>Plate 4.5 — Why Dipole Geometry Betrays Beijing.</b> A dipole field line is an arch, not a flat shell: an <code>L = 1.20</code> burst at <code>400 km</code> mid-latitude arches up to <code>1,274 km</code> at the magnetic equator—slicing straight through <code>Guowang</code> where trapped electrons live for a decade.</figcaption>
+  </figure>
+</div>
+
+<p><span class="sp-ep inf">Strategic Inference</span> That geometry explains why Beijing’s private posture diverges sharply from Moscow’s. When Russia vetoed the April 2024 U.S.–Japan UN Security Council resolution reaffirming Article IV of the Outer Space Treaty, **China abstained** rather than joining the veto. Beijing is investing tens of billions in <code>Guowang</code>, <code>Qianfan</code>, reusable boosters (<code>Zhuque-3</code>, <code>Long March 10/12A</code>), its <code>Yaogan</code> maritime-targeting network, and <code>Tiangong</code>. A Russian orbital nuclear burst would salt the exact orbital commons China needs to contest American space dominance—giving Xi Jinping a concrete material incentive to enforce quiet red lines against live deployment while hedging <code>Guowang</code> Block 2 radiation hardness and MEO/GEO (<code>BeiDou-3</code>, <code>Tianlian</code>) fallbacks.</p>
+
+<h2 id="shapley" data-toc="03 · 24-order Shapley &amp; Schelling p*"><span class="sec-no">Section III · <span class="sp-ep phys">24-Order Shapley Audit</span> &amp; <span class="sp-ep inf">Deterrence Math</span></span>Deployment without use, Schelling’s \(p^*\), and what actually breaks coercion</h2>
+
+<p>If detonating Sputnik-S infuriates China, evacuates <code>Tiangong</code> and the <code>ISS</code>, and blinds Russia’s own LEO ISR, why build it at all? Because <strong>an un-detonated orbital nuclear weapon is worth vastly more than a detonated one.</strong> Once parked silently overhead, it operates as a <strong>nuclear fleet-in-being</strong> that flips the burden of the first shot in space onto Washington—forcing the United States to choose between tolerating an always-on nuclear guillotine over <code>11,145+</code> Starlinks or becoming the first nuclear superpower to kinetically attack another’s sovereign nuclear asset in peacetime.</p>
+
+<p>Nor does indiscriminate collateral damage erase credibility. By Thomas Schelling’s classic deterrence threshold—<em>“the threat that leaves something to chance”</em>—coercion works whenever Western leaders assign a detonation probability above \(p^* = C_{\text{target}} / V_{\text{NATO}}\). Because a <code>550 km</code> burst over **Point Nemo** (<code>48.9°S, 123.4°W</code>) keeps its entire <code>2,557 km</code> E1 HEMP horizon over empty ocean (<code>0</code> terrestrial casualties, <code>0</code> melted transformers), it creates a bloodless, sub-terrestrial escalation rung that is far more plausible than burning a city. Under today’s baseline pLEO monoculture, Moscow needs only **<code>p* = 0.10</code>** (<code>0.08</code> at the 2030 Solar Minimum) to exert severe coercive leverage.</p>
+
+<p>To measure what actually breaks that leverage—without hand-waving—Simulation 11 ran an exact **\(4! = 24\)-ordering Shapley decomposition** across four concrete Western counter-architecture pillars: (1) **Graded-Z + RHBD Avionics Hardening** (<code>Starshield</code>/<code>PWSA</code>), (2) **<code>50 pT</code> Space-Based VLF Radiation Belt Remediation** (follow-on to AFRL’s 2019 <code>DSX</code> 80 m dipole cutting belt lifetime from <code>463 d</code> / <code>1,850 d</code> down to <code>11.7 d</code>), (3) **<code>350 km</code> Self-Flushing VLEO Tier (<code>τ = 17.5 d</code>) + <code>0.0 krad</code> MEO Optical Backbone**, and (4) **<code>20 km</code> Stratospheric HAPS** (<code>Zephyr</code>/<code>Skydweller</code> belt-proof theatre comms).</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/p4_06_shapley_24order_resilience.webp" width="1400" height="600" loading="lazy" alt="Exact 24-ordering Shapley horizontal bar chart showing average blackout reduction and order ranges for VLF, VLEO+MEO, HAPS, and Hardening in 2026 Moderate Solar vs 2030 Solar Minimum.">
+    <figcaption><b>Plate 4.6 — Exact 24-Order Shapley Audit (Simulation 11).</b> A <code>50 pT</code> space-based VLF fleet moves resilience **5× more** (<code>−47.1 d</code> in 2026; <code>−97.4 d</code> in 2030 Solar Min) than passive satellite hardening (<code>−9.2 d</code> / <code>−18.3 d</code>).</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/p4_07_schelling_breakeven_surface.webp" width="1400" height="640" loading="lazy" alt="Progression of Schelling breakeven credibility threshold p* from 0.10 under baseline pLEO to above 1.0 when VLF, VLEO+MEO, and HAPS are combined.">
+    <figcaption><b>Plate 4.7 — Breaking the Hostage-Taker’s Math.</b> Combining VLF remediation, <code>350 km</code> VLEO + MEO OISLs, and <code>20 km</code> HAPS collapses effective NATO blackout from <code>120–240 d</code> to <code>~2.3 d</code> and pushes \(p^* &gt; 1.0\)—rendering orbital coercion mathematically impossible.</figcaption>
+  </figure>
+</div>
+
+<h2 id="bayes" data-toc="04 · Bayesian OSINT &amp; 6 predictions"><span class="sec-no">Section IV · <span class="sp-ep inf">Intelligence Discrimination</span> &amp; <span class="sp-ep spec">Falsifiable Predictions</span></span>Where the public record sits today—and six falsifiable predictions for 2026–2031</h2>
+
+<p>Before closing, we should be completely disciplined about what public evidence actually establishes as of 16 December 2026. Running our explicit Bayesian OSINT discriminator (Simulation 12) across Cosmos 2553’s <code>2,000 km</code> launch (<code>2022</code>), Russia’s UN OST veto / China’s abstention (<code>2024</code>), and Cosmos 2553’s <code>219.5 krad</code> tumble (<code>2025</code>) places current open-source posteriors at **<code>82.5%</code> R&amp;D / Qualification Programme**, **<code>14.4%</code> Political Signalling Bluff**, and **<code>3.1%</code> Operational Live Weapon** (Plate 4.8). Public OSINT alone cannot yet confirm a live weapon in orbit—yet it specifies the exact observables (<code><50 km</code> automated RPO keep-out burns, <code>12th GUMO</code> Plesetsk custody surges, and a crash USSF/DARPA VLF budget pivot) that would drive \(P(\text{Operational})\) to **<code>80.1%</code>**.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p4_08_bayesian_osint_trajectory.webp" width="1600" height="750" loading="lazy" alt="Stacked Bayesian posterior bars tracking R&D, Bluff, and Operational Live Weapon probabilities from pre-2022 through late 2026 and branching future observables.">
+  <figcaption><b>Plate 4.8 — Bayesian OSINT Posterior Trajectory (Simulation 12).</b> Open-source evidence through December 2026 still favours R&amp;D (<code>82.5%</code>). Three future observables—RPO evasion, <code>12th GUMO</code> Plesetsk logistics, and a crash USSF VLF/VLEO pivot—cross the operational threshold decisively (<code>80.1%</code>).</figcaption>
+</figure>
+
+<p>Good defence analysis puts skin in the game. Here are **six specific, falsifiable predictions** for 2026–2031 derived from Parts I–IV:</p>
+
+<div class="sp-preds">
+  <div class="sp-pred">
+    <div class="pk">Prediction 01 · 2026–2029 · Operational Posture</div>
+    <h4>Shell-game ambiguity, zero peacetime detonations</h4>
+    <p>Russia will not detonate a nuclear device in orbit in peacetime or a limited proxy conflict. If Moscow deploys operationally, it will favour 2–4 physically similar high-LEO <code>Cosmos</code> buses maximizing coercive ambiguity while preserving diplomatic deniability.</p>
+    <div class="fl"><b>Falsified if:</b> Russia conducts an overt peacetime demonstration burst, or launches zero follow-on high-LEO test/sleeper buses for 3+ years post-Cosmos 2553.</div>
+  </div>
+  <div class="sp-pred">
+    <div class="pk">Prediction 02 · FY2027–2029 · U.S. Space Force</div>
+    <h4>Pentagon pivots from pure pLEO to VLF RBR + 350 km VLEO</h4>
+    <p>U.S. Space Force, SDA, and DARPA budgets will visibly fund MEO optical crosslinks, a drag-compensated <code>300–350 km</code> VLEO tactical tier, and at least one funded follow-on to AFRL’s <code>DSX</code> VLF wave-injection mission.</p>
+    <div class="fl"><b>Falsified if:</b> FY2027–2029 US space budgets double down exclusively on unhardened <code>550–1,000 km</code> pLEO shells with zero public RBR or VLEO lines.</div>
+  </div>
+  <div class="sp-pred">
+    <div class="pk">Prediction 03 · 2026–2029 · Beijing’s Dilemma</div>
+    <h4>China refuses to back orbital nukes &amp; quietly hedges Guowang</h4>
+    <p>Beijing will continue refusing to join Russian UN vetoes defending orbital nuclear weapons while quietly tightening <code>Guowang</code> Block 2 radiation specs and keeping PLA targeting backed up in MEO/GEO (<code>BeiDou-3</code>, <code>Tianlian</code>).</p>
+    <div class="fl"><b>Falsified if:</b> China joins a Russian UN veto defending nuclear weapons in space or signs a joint Sino-Russian orbital deterrence pact.</div>
+  </div>
+  <div class="sp-pred">
+    <div class="pk">Prediction 04 · 2027–2030 · Space Domain Awareness</div>
+    <h4>Close-range LEO RPO shadowing becomes publicly trackable</h4>
+    <p>Commercial trackers (<code>LeoLabs</code>, <code>Slingshot</code>) will document repeated <code><50 km</code> close-approach shadowing of high-LEO Russian <code>Cosmos</code> payloads by Western inspectors—and evasive phasing burns by any bus Moscow wants kept uninspected.</p>
+    <div class="fl"><b>Falsified if:</b> High-LEO Russian <code>Cosmos</code> payloads (<code>1,200–2,000 km</code>) fly completely unshadowed by Western RPO craft through 2029.</div>
+  </div>
+  <div class="sp-pred">
+    <div class="pk">Prediction 05 · 2029–2031 · Solar Cycle 25 Minimum</div>
+    <h4>Strategic leverage peaks approaching the 2030–2031 Solar Minimum</h4>
+    <p>As NOAA <code>F10.7</code> declines toward <code>~70 sfu</code> in <code>2030–2031</code>, thermospheric contraction (<code>~16×</code> thinner air at <code>550 km</code>) stretches both belt persistence and post-strike Kessler cascade risk—making <code>2029–2031</code> the peak NATO–Russia orbital arms-control flashpoint.</p>
+    <div class="fl"><b>Falsified if:</b> Orbital nuclear risk fades from NATO/US strategic posture reviews as Solar Cycle 25 reaches minimum.</div>
+  </div>
+  <div class="sp-pred">
+    <div class="pk">Prediction 06 · 2026–2030 · Sub-Orbital Insurance</div>
+    <h4>Stratospheric HAPS returns as “belt-proof” theatre comms</h4>
+    <p>NATO and Indo-Pacific militaries will expand procurement of <code>20 km</code> solar-powered stratospheric platforms (<code>Zephyr</code>, <code>Skydweller</code>, stratospheric balloons) explicitly framed as radiation-belt-resilient backups to commercial LEO.</p>
+    <div class="fl"><b>Falsified if:</b> Military HAPS programmes are cancelled or remain confined strictly to border-patrol trials with no space-denial role.</div>
+  </div>
+</div>
+
+<div class="callout honest">
+  <div class="t">Complete Project Sputnik-S Provenance &amp; Data Audit</div>
+  <p><b>Real public datasets analysed:</b> Live CelesTrak GP records downloaded 16 December 2026 (<code>12,926</code> active spacecraft across 9 operational groups + NORAD <code>51511</code> / <code>2022-011A</code> GP &amp; SATCAT) and NOAA SWPC monthly Solar Cycle 25 <code>F10.7</code> archives (<code>3,335</code> records).</p>
+  <p><b>Numerical models &amp; plates:</b> 12 simulations across <code>space_nuke.py</code>, <code>space_nuke_mc.py</code>, <code>space_nuke_part2.py</code>, and <code>space_nuke_osint.py</code>, rendered into 32 high-DPI Swiss Monograph WebP plates and 4 real-time HTML5 physics instruments. All analyst-assigned Bayesian likelihoods and Shapley C2 weights are stated explicitly in code and prose so every assumption can be challenged.</p>
+</div>

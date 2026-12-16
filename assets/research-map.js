@@ -159,6 +159,15 @@
       desc: "I hid six hours of vessel positions, looked for lights from orbit and tried to put the underwater vehicles back on the map.",
       tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370', 'following the ship'],
     },
+    {
+      id: 'mh370-5', domain: 'abyssal', kind: 'essay', x: 0.207, y: 0.973, r: 7.8,
+      title: "MH370, Part 5 · How much does a model decide?",
+      short: 'MH370 · V',
+      href: 'abyssal/mh370-case-study-part-5.html',
+      meta: 'ABYSSAL · Testing the models',
+      desc: "Four open models, a missing 97 seconds and a test of how much ground survives a change of mind.",
+      tags: ['weak-signals', 'correlated-risk', 'abyssal', 'mh370', 'testing the models'],
+    },
     // End MH370 extensions
     {
       id: 'abyssal-engines', domain: 'abyssal', kind: 'essay', x: 0.37, y: 0.67, r: 6.4,
@@ -242,6 +251,7 @@
     ['mh370', 'mh370-2', 'weak-signals'],
     ['mh370-2', 'mh370-3', 'weak-signals'],
     ['mh370-3', 'mh370-4', 'weak-signals'],
+    ['mh370-4', 'mh370-5', 'weak-signals'],
     // End connections
     ['mh370', 'abyssal-hub', 'correlated-risk'],
     ['abyssal-hub', 'note-fifth', 'correlated-risk'],
@@ -358,6 +368,7 @@
             <a href="${relHref('abyssal/mh370-case-study-part-2.html')}">MH370 2 · Sonar and probability</a>
             <a href="${relHref('abyssal/mh370-case-study-part-3.html')}">MH370 3 · Ocean Infinity</a>
             <a href="${relHref('abyssal/mh370-case-study-part-4.html')}">MH370 4 · Following the ship</a>
+            <a href="${relHref('abyssal/mh370-case-study-part-5.html')}">MH370 5 · Testing the models</a>
             <!-- End MH370 -->
             <a href="${relHref('abyssal/index.html')}">ABYSSAL Overview</a>
             <a href="${relHref('abyssal/engines.html')}">16 Signal Engines</a>

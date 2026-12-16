@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" class="orbital orbital-ice">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard</title>
+  <meta name="description" content="An open-source orbital forensics investigation into Sputnik-S and its precursor Cosmos 2553 (NORAD 51511), built directly on 12,926 live CelesTrak active satellites and NOAA Solar Cycle 25 measurements.">
+  <link rel="canonical" href="https://millardr.github.io/orbital/06-sputnik-s-catalog.html">
+  <meta name="author" content="Rory Millard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:site_name" content="Rory Millard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://millardr.github.io/orbital/06-sputnik-s-catalog.html">
+  <meta property="og:title" content="Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard">
+  <meta property="og:description" content="An open-source orbital forensics investigation into Sputnik-S and its precursor Cosmos 2553 (NORAD 51511), built directly on 12,926 live CelesTrak active satellites and NOAA Solar Cycle 25 measurements.">
+  <meta property="og:image" content="https://millardr.github.io/assets/abyssal/demo-live.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:alt" content="Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard: Rory Millard">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:author" content="https://millardr.github.io/about.html">
+  <meta property="article:tag" content="orbital mechanics">
+  <meta property="article:tag" content="Kessler syndrome">
+  <meta property="article:tag" content="spaceborne SAR">
+  <meta property="article:tag" content="forward-scatter radar">
+  <meta property="article:tag" content="Starlink">
+  <meta property="article:tag" content="Starshield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard">
+  <meta name="twitter:description" content="An open-source orbital forensics investigation into Sputnik-S and its precursor Cosmos 2553 (NORAD 51511), built directly on 12,926 live CelesTrak active satellites and NOAA Solar Cycle 25 measurements.">
+  <meta name="twitter:image" content="https://millardr.github.io/assets/abyssal/demo-live.webp">
+  <meta name="twitter:image:alt" content="Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard: Rory Millard">
+  <link rel="alternate" type="application/rss+xml" title="Rory Millard — writing" href="https://millardr.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://millardr.github.io/orbital/06-sputnik-s-catalog.html#webpage","url":"https://millardr.github.io/orbital/06-sputnik-s-catalog.html","name":"Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard","isPartOf":{"@id":"https://millardr.github.io/#website"},"breadcrumb":{"@id":"https://millardr.github.io/orbital/06-sputnik-s-catalog.html#breadcrumb"},"inLanguage":"en-GB"},{"@type":"TechArticle","@id":"https://millardr.github.io/orbital/06-sputnik-s-catalog.html#article","headline":"Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard","name":"Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard","description":"An open-source orbital forensics investigation into Sputnik-S and its precursor Cosmos 2553 (NORAD 51511), built directly on 12,926 live CelesTrak active satellites and NOAA Solar Cycle 25 measurements.","url":"https://millardr.github.io/orbital/06-sputnik-s-catalog.html","mainEntityOfPage":{"@id":"https://millardr.github.io/orbital/06-sputnik-s-catalog.html#webpage"},"image":["https://millardr.github.io/assets/abyssal/demo-live.webp"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":[{"@type":"Person","@id":"https://millardr.github.io/#person","name":"Rory Millard","url":"https://millardr.github.io/about.html"}],"publisher":{"@id":"https://millardr.github.io/#person"},"inLanguage":"en-GB","isAccessibleForFree":true,"keywords":["orbital mechanics","Kessler syndrome","spaceborne SAR","forward-scatter radar","Starlink","Starshield","Starmind","kinetic ASAT"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rory Millard","item":"https://millardr.github.io/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://millardr.github.io/writing.html"},{"@type":"ListItem","position":3,"name":"Orbital Warfare","item":"https://millardr.github.io/orbital/"},{"@type":"ListItem","position":4,"name":"Sputnik-S · I · Real Catalog"}],"@id":"https://millardr.github.io/orbital/06-sputnik-s-catalog.html#breadcrumb"}]}</script>
+  <meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080c15" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../assets/rm.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme-orbital-ice')||'light';if(t)document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}</script>
+  <link rel="preload" href="../assets/fonts/inter-normal-latin-6ab57b19.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-normal-latin-f24c3215.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-italic-latin-97c9a2c1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-normal-latin-0a7197f9.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/vendor/katex/katex.min.css">
+  <script defer src="../assets/vendor/katex/katex.min.js"></script>
+  <script defer src="../assets/vendor/katex/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="../assets/series.css">
+  <link rel="stylesheet" href="../assets/orbital.css">
+  <link rel="stylesheet" href="../assets/research-map.css">
+  <link rel="stylesheet" href="../assets/sputnik-s.css">
+  <script defer src="../assets/series.js"></script>
+  <script defer src="../assets/research-map.js"></script>
+  <script defer src="../assets/orbital.js"></script>
+  <script defer src="../assets/sputnik-s-labs.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="sitebar">
+    <div class="in">
+      <a class="home" href="../index.html"><span aria-hidden="true">&larr;</span> Rory Millard</a>
+      <nav aria-label="Rory Millard's site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+    </div>
+  </div>
+  <header class="topbar productbar">
+    <div class="in">
+      <a class="product" href="../orbital/index.html" aria-label="ORBITAL ATLAS, overview"><span class="pmark" aria-hidden="true"></span>ORBITAL ATLAS</a>
+      <span class="crumb">Sputnik-S · I · Real Catalog</span>
+      <nav aria-label="ORBITAL ATLAS sections" id="site-nav"><span class="nav-k" aria-hidden="true">ORBITAL ATLAS</span><a href="../orbital/index.html">Overview</a><a href="../orbital/01-starlink-military.html">I · Spy Net</a><a href="../orbital/02-where-space-breaks.html">II · 1M Sats</a><a href="../orbital/03-bullets-of-steel-and-ice.html">III · ASAT</a><a href="../orbital/04-ice-bullets.html">IV · Ice</a><a href="../orbital/05-the-magnetic-bottle.html">V · Bottle</a><a href="../orbital/06-sputnik-s-catalog.html" aria-current="page">Sputnik-S I</a><a href="../orbital/07-sputnik-s-geiger-and-sunlight.html">Sputnik-S II</a><a href="../orbital/08-sputnik-s-shadow-and-watchers.html">Sputnik-S III</a><a href="../orbital/09-sputnik-s-architecture-and-coercion.html">Sputnik-S IV</a><span class="nav-k site" aria-hidden="true">Rory Millard</span><span class="nav-site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></span></nav>
+      <button class="map-btn" type="button" data-open-map aria-label="Open interactive research map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="7" cy="7" r="2.2"/><path d="M8 16.5 16 7.5M9 7.5 16 16.5M8.2 18h7.6"/></svg>Map<span class="kbd">⌘K</span></button>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="in">
+      <div class="kicker"><span class="dot"></span>Project Sputnik-S · Part I · Real-Data Orbital Forensics</div>
+      <h1>The Ghost at 2,000 Kilometres</h1>
+      <p class="dek">Before speculating about classified Russian hardware codenamed Sputnik-S, I downloaded 12,926 live active satellites from CelesTrak, the live ephemeris of Cosmos 2553 (NORAD 51511), and six years of NOAA solar flux. The orbit itself is the first confession.</p>
+      <div class="meta"><span>12,926 Live CelesTrak Satellites (16 Dec 2026)</span><span>8 High-DPI Plates · Live Orbital Shell Lab</span><span>December 2026</span></div>
+      
+      
+    </div>
+  </section>
+  <main class="page" id="main">
+    <div class="article-grid">
+      <aside class="toc" aria-label="On this page"></aside>
+      <article class="prose">
+<nav class="sp-series" aria-label="Project Sputnik-S series">
+  <span class="sp-brand">PROJECT SPUTNIK-S</span>
+  <a href="05-the-magnetic-bottle.html">00 · Physics Baseline</a>
+  <a href="06-sputnik-s-catalog.html" aria-current="page">01 · The 2,000 km Ghost</a>
+  <a href="07-sputnik-s-geiger-and-sunlight.html">02 · Salt Noise &amp; Sunlight</a>
+  <a href="08-sputnik-s-shadow-and-watchers.html">03 · Shadow, Clock &amp; Watchers</a>
+  <a href="09-sputnik-s-architecture-and-coercion.html">04 · Architecture &amp; Coercion</a>
+</nav>
+
+<p class="lead">Every public argument about Russia’s alleged orbital nuclear weapon—reportedly designated <strong>Sputnik-S</strong> in November 2026 European intelligence briefings, following Washington’s February 2024 warning—starts at the wrong end of the telescope. Commentators begin with speculation about what is welded inside a classified fairing, and only later glance up at the sky.</p>
+
+<p>I wanted to invert that workflow completely. Before speculating about warhead tampers, Permissive Action Links, or Kremlin coercion doctrine, I wanted to ask a much harder, more concrete question: <strong>what can an independent analyst actually measure, reverse-engineer, and rule out about Sputnik-S and its known orbital precursor, Cosmos 2553 (NORAD 51511, international designator 2022-011A), using nothing but open-source data and physics?</strong></p>
+
+<p>This four-part monograph is that investigation. Part I begins with the raw orbital catalog as it exists on 16 December 2026—12,926 live active spacecraft downloaded directly from CelesTrak alongside NOAA’s observed Solar Cycle 25 radio-flux archive. Part II tests two ambitious inverse-physics detection streams: turning thousands of commercial Earth-observation cameras into a distributed Geiger counter via despiking-filter inversion, and weighing a classified bus from sunlight and its rigid-body tumble. Part III tests three more: eclipse thermal inertia, encrypted S-band oscillator drift versus GNSS radio-occultation wakes, and inverse rendezvous-and-proximity-operations (RPO) tomography—inferring what classified inspectors saw purely from how long they had to park. Only in Part IV, once the open-source evidence is exhausted, do we reverse-engineer the spacecraft architecture, map China’s dipole trap across 80 detonation regimes, and run a 24-ordering Shapley audit of Western counter-architecture.</p>
+
+<blockquote class="sp-thesis">Russia may be pursuing something more strategically consequential than an anti-satellite weapon: the ability to hold the commercial space environment itself at risk. Proliferation was supposed to make individual satellites expendable. It does not necessarily make their shared environment resilient.</blockquote>
+
+<div class="sp-ledger">
+  <div class="sp-k">Part I · What the live 16 December 2026 catalog establishes</div>
+  <ul>
+    <li><b>Cosmos 2553 is still in its anomalous 1,993 × 2,000 km orbit.</b> Live GP elements from 16 December 2026 (<code>12:41:39 UTC</code>) put NORAD 51511 at <code>11.32844912 rev/day</code> (period <code>127.11 min</code>), inclination <code>67.0927°</code>, eccentricity <code>0.0004161</code>, launched from Plesetsk (<code>PLMSC</code>) on 5 February 2022.</li>
+    <li><b>The 2,000 km shell is an orbital desert.</b> Across 12,926 live tracked satellites (<code>11,145</code> Starlink, <code>683</code> OneWeb, <code>275</code> Qianfan, <code>257</code> Hulianwang/Guowang, <code>133</code> PlanetScope, <code>166</code> Resource EO, <code>95</code> Military, <code>155</code> GNSS, <code>17</code> Stations), the <code>1,800–2,200 km</code> band holds almost nothing—because it sits squarely inside the inner Van Allen proton peak.</li>
+    <li><b>Its SGP4 ballistic drag term is negative (<code>BSTAR = −3.7158 × 10⁻⁴</code>).</b> At 2,000 km, thermospheric drag is near zero; SGP4’s drag slot is absorbing Solar Radiation Pressure (SRP) perturbations—the exact physical handle we exploit in Part II to weigh the spacecraft.</li>
+    <li><b>Three years at 2,000 km equals 146 years at Starlink altitude.</b> Natural AP-8 inner-belt proton dose jumps 49× (<code>73.2 krad/yr</code> vs <code>1.5 krad/yr</code> at 550 km), delivering <code>219.5 krad</code> behind 2 mm aluminium between Cosmos 2553’s February 2022 launch and its April 2025 loss of attitude control.</li>
+    <li><b>The real 12,926-satellite sky is brutally asymmetric.</b> Over 12,600 active LEO satellites sit inside the dipole trap while all 155 GNSS spacecraft (<code>GLONASS</code>, <code>GPS</code>, <code>BeiDou</code>, <code>Galileo</code>) sit outside at <code>0.0 krad</code>.</li>
+  </ul>
+</div>
+
+<h2 id="catalog" data-toc="01 · The 12,926-satellite sky"><span class="sec-no">Section I · <span class="sp-ep data">Real Catalog Data</span></span>Downloading the sky: why 2,000 kilometres is an empty wasteland</h2>
+
+<p>When U.S. officials publicly linked Cosmos 2553 to Russia’s nuclear anti-satellite development programme—stating that the spacecraft did not itself carry a nuclear weapon, yet was testing components in an unusually high-radiation orbit—the first question an engineer should ask is whether 2,000 kilometres is genuinely unusual, or merely crowded in a way the general press ignores. To check, I pulled nine live operational groups directly from CelesTrak on 16 December 2026: <code>starlink</code>, <code>oneweb</code>, <code>qianfan</code>, <code>hulianwang</code> (Guowang), <code>planet</code>, <code>resource</code>, <code>military</code>, <code>gnss</code>, and <code>stations</code>, alongside the individual GP and SATCAT records for NORAD <code>51511</code>.</p>
+
+<table class="sp-table">
+  <caption>Live CelesTrak operational inventory downloaded 16 December 2026 (12,926 active spacecraft).</caption>
+  <thead>
+    <tr>
+      <th>Constellation / Group</th>
+      <th class="n">Active Sats</th>
+      <th class="n">Median Alt (km)</th>
+      <th class="n">Altitude Span (km)</th>
+      <th>Primary Dipole Exposure</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><b>Starlink</b> (SpaceX, US)</td><td class="n">11,145</td><td class="n">472.6</td><td class="n">185 – 582</td><td>Core LEO target shell (<code>L ≈ 1.07–1.25</code>)</td></tr>
+    <tr><td><b>OneWeb</b> (UK / EU)</td><td class="n">683</td><td class="n">1,204.9</td><td class="n">530 – 1,229</td><td>Upper LEO (<code>L ≈ 1.19–1.55</code>, multi-year belt)</td></tr>
+    <tr><td><b>Qianfan / G60</b> (China)</td><td class="n">275</td><td class="n">1,075.6</td><td class="n">708 – 1,091</td><td>Direct dipole coupling from 400–550 km burst</td></tr>
+    <tr><td><b>Hulianwang / Guowang</b> (China)</td><td class="n">257</td><td class="n">1,156.4</td><td class="n">927 – 1,175</td><td>Direct dipole coupling (~10 yr belt lifetime)</td></tr>
+    <tr><td><b>PlanetScope / SkySat</b> (EO)</td><td class="n">133</td><td class="n">474.7</td><td class="n">364 – 610</td><td>Commercial CMOS fleet (tested in Part II)</td></tr>
+    <tr><td><b>Resource EO</b> (Sentinel-2, Landsat)</td><td class="n">166</td><td class="n">634.0</td><td class="n">364 – 35,794</td><td>Sun-synchronous optical / SAR backbone</td></tr>
+    <tr><td><b>Military</b> (Public Catalog)</td><td class="n">95</td><td class="n">959.8</td><td class="n">372 – 36,498</td><td>Mixed LEO ISR, MEO, and GEO relays</td></tr>
+    <tr><td><b>Stations</b> (ISS, Tiangong)</td><td class="n">17</td><td class="n">424.2</td><td class="n">251 – 424</td><td>Crewed LEO (<code>60–90 rad/hr</code> cabin abort clock)</td></tr>
+    <tr><td><b>GNSS</b> (GPS, GLONASS, BeiDou)</td><td class="n">155</td><td class="n">21,535.4</td><td class="n">19,137 – 36,558</td><td><b>0.0 krad sanctuary</b> (<code>L &gt; 4.0</code>)</td></tr>
+  </tbody>
+</table>
+
+<p>Convert every mean motion \(n\) (revolutions per day) in that 12,926-object catalog into semi-major axis \(a = (\mu / n_{\text{rad/s}}^2)^{1/3}\) and mean altitude \(h = a - R_E\) (\(R_E = 6{,}371\text{ km}\), \(\mu = 398{,}600.4418\text{ km}^3/\text{s}^2\)), and plot the result on a logarithmic scale. The architectural geography of low Earth orbit snaps into focus immediately:</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_01_altitude_histogram.webp" width="1600" height="820" loading="lazy" alt="Log-scale altitude histogram of 12,926 live CelesTrak satellites showing the massive Starlink spike near 473-550 km, a secondary band at 1,075-1,205 km, and Cosmos 2553 isolated at 1,997 km.">
+  <figcaption><b>Plate 1.1 — The Empty Wasteland at 2,000 km.</b> Almost the entire human orbital economy clusters in two shells: commercial mega-constellations and EO flocks between 450 and 650 km (dominated by 11,145 Starlinks), and a secondary broadband tier between 1,070 and 1,210 km (OneWeb, Qianfan, Guowang). Between 1,500 and 2,400 km, active spacecraft density collapses by three orders of magnitude—yet that is precisely where Russia parked Cosmos 2553.</figcaption>
+</figure>
+
+<p>Now add the second orbital coordinate—inclination—to see whether Cosmos 2553 shares a plane with any known imaging, communications, or navigation constellation. In Plate 1.2, every major orbital family carves a clean horizontal shelf: Starlink at <code>43°</code>, <code>53°</code>, <code>70°</code>, and <code>97.6°</code>; PlanetScope and Sentinel-2 along the <code>97.5°–98.5°</code> sun-synchronous spine; China’s Qianfan at <code>89°</code> and Guowang at <code>50°</code> and <code>86.5°</code>. Cosmos 2553 sits completely off-shelf at <code>67.0927°</code> and <code>1,997 km</code>—a classic Plesetsk Cosmodrome high-latitude military inclination (<code>67.1°</code> avoids overflying populated downrange zones from northern Russia while covering northern NATO theatres), lifted into an altitude nobody uses for optical reconnaissance.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_02_inc_alt_scatter.webp" width="1600" height="850" loading="lazy" alt="Inclination versus mean altitude scatter plot of all live LEO satellites from CelesTrak December 2026 highlighting Cosmos 2553 isolated at 1,997 km and 67.09 degrees.">
+  <figcaption><b>Plate 1.2 — Inclination vs. Altitude Architecture of Live LEO Space.</b> Optical and radar Earth-observation satellites fly below 700 km because ground resolution and radar SNR degrade sharply with slant range (<code>R⁻⁴</code> for active SAR). Parking a military spacecraft at 1,997 km ruins optical resolution by 3.5× and destroys active radar link budgets by 150×—ruling out routine tactical ISR before a single classified report is read.</figcaption>
+</figure>
+
+<p>Pause on that engineering deduction. At <code>1,997 km</code> instead of <code>550 km</code>, the two-way radar equation (\(P_r \propto R^{-4}\)) penalises an active synthetic-aperture radar by a factor of \((1997 / 550)^4 = \mathbf{173.8\times}\) (<code>−22.4 dB</code>), while an optical telescope loses <code>3.63×</code> linear ground resolution for the same aperture diameter. Nobody puts a tactical spy camera at <code>2,000 km</code> by accident. Something else is being optimised.</p>
+
+<h2 id="groundtrack" data-toc="02 · Ground track &amp; solar cycle"><span class="sec-no">Section II · <span class="sp-ep data">Real Ephemeris &amp; NOAA Space Weather</span></span>Ground track, command cones, and the 2022–2026 Solar Cycle 25 record</h2>
+
+<p>Propagating Cosmos 2553’s live 16 December 2026 state vector forward for 24 hours (<code>11.328 revolutions</code>, orbital period <code>127.11 minutes</code>) maps exactly which terrestrial footprints and geomagnetic zones the spacecraft sweeps every day. At <code>67.09°</code> inclination, the spacecraft reaches <code>67°N</code> and <code>67°S</code>, passing repeatedly through high-elevation visibility cones over Russia’s primary military spacecraft control centres—<code>NIP-14</code> at Shchyolkovo outside Moscow (<code>55.9°N, 38.0°E</code>) and <code>NIP-13</code> at Ulan-Ude (<code>51.8°N, 107.6°E</code>)—while also plunging repeatedly across the <strong>South Atlantic Anomaly (SAA)</strong>, the geomagnetic depression off Brazil where the inner Van Allen belt dips closest to Earth’s surface.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_03_cosmos2553_groundtrack.webp" width="1600" height="800" loading="lazy" alt="24-hour J2-propagated ground track of Cosmos 2553 overlaid with the South Atlantic Anomaly, Point Nemo, Plesetsk launch site, and Russian NIP command stations.">
+  <figcaption><b>Plate 1.3 — 24-Hour Ground Track of Cosmos 2553 (Live Epoch 16 Dec 2026).</b> At <code>1,997 km</code> altitude, the geometric horizon radius from the spacecraft exceeds <code>4,460 km</code>—giving Russian ground controllers at Shchyolkovo and Ulan-Ude long, <code>22–28 minute</code> command passes on multiple consecutive revolutions, while also sweeping directly over the South Pacific’s land-free Point Nemo circle (<code>48.9°S, 123.4°W</code>).</figcaption>
+</figure>
+
+<p>Equally important is <em>when</em> Cosmos 2553 flew. Using NOAA’s live observed monthly <code>F10.7</code> solar radio-flux archive (<code>noaa_solar_cycle.json</code>, <code>3,335</code> monthly records through late 2026), Plate 1.4 plots the exact space-weather environment from Cosmos 2553’s launch on 5 February 2022 through its reported loss of attitude control in April 2025 and forward toward the approaching <strong>2030–2031 Solar Minimum</strong>.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_04_solar_cycle_25_real.webp" width="1600" height="760" loading="lazy" alt="Observed NOAA Solar Cycle 25 F10.7 radio flux from 2020 through late 2026 with key Cosmos 2553 milestones and projected decline toward the 2030-2031 Solar Minimum.">
+  <figcaption><b>Plate 1.4 — Real NOAA Solar Cycle 25 Archive (2020–2026) &amp; The 2030 Contraction Window.</b> Solar Cycle 25 peaked far stronger than forecasters expected (<code>F10.7 &gt; 220 sfu</code> in 2024–2025), puffing up the upper thermosphere. As solar flux declines toward <code>~70 sfu</code> in 2030–2031, thermospheric density at 550 km drops roughly 16×—stretching both artificial radiation-belt residence times and post-strike Kessler cascade risk.</figcaption>
+</figure>
+
+<h2 id="windtunnel" data-toc="03 · The 49× proton wind tunnel"><span class="sec-no">Section III · <span class="sp-ep phys">Established Physics</span></span>Why 2,000 km is a 49× natural radiation wind tunnel—and what negative BSTAR confesses</h2>
+
+<p>Combine Plate 1.1 with the inner Van Allen belt’s trapped proton profile (NASA AP-8), and the mystery of Cosmos 2553’s altitude evaporates. Below 600 kilometres, atmospheric collisions scrub trapped inner-belt protons rapidly; behind <code>2 mm</code> of aluminium shielding, a commercial satellite at Starlink’s median <code>473 km</code> absorbs roughly <code>1.1–1.5 krad/yr</code>. Climb to <code>1,997 km</code>, however, and you enter the dense heart of the inner trapped proton belt: natural annual dose leaps <strong>49.0×</strong> to **<code>73.2 krad/yr</code>**.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_05_ap8_proton_profile.webp" width="1600" height="760" loading="lazy" alt="Log-scale natural AP-8 inner-belt proton dose rate behind 2 mm aluminium from 350 to 3,000 km showing the 49x jump at Cosmos 2553's 1,997 km orbit.">
+  <figcaption><b>Plate 1.5 — The 49× Natural Radiation Wind Tunnel.</b> Three years at <code>1,997 km</code> (February 2022 → April 2025) delivers **<code>219.5 krad</code>** behind <code>2 mm</code> aluminium—the exact failure band of radiation-tolerant spacecraft electronics—without ever violating the 1963 Partial Test Ban Treaty. To accumulate the same test dose at <code>550 km</code> would take 146 years.</figcaption>
+</figure>
+
+<p>Now look closely at one tiny field buried inside Cosmos 2553’s raw GP record from CelesTrak today: <strong><code>BSTAR = −0.00037158</code></strong>. In the SGP4 propagator, <code>BSTAR</code> is a pseudo-ballistic drag coefficient proportional to atmospheric density times area-to-mass ratio (\(\rho_0\, B / 2\)). For a satellite flying through real air—like the 11,145 Starlinks at <code>473 km</code> or the 133 PlanetScope Doves at <code>475 km</code>—drag always removes orbital energy, so <code>BSTAR</code> is overwhelmingly positive. A <em>negative</em> <code>BSTAR</code> does not mean air is pushing Cosmos 2553 forward; it means atmospheric drag at <code>2,000 km</code> (<code>~10⁻¹⁶ kg/m³</code>) has vanished, and the SGP4 orbit-fitter is dumping unmodelled <strong>Solar Radiation Pressure (SRP)</strong> accelerations into the drag slot. Plate 1.6 compares Cosmos 2553’s live <code>BSTAR</code> directly against the real Starlink and PlanetScope populations.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_06_bstar_anomaly.webp" width="1600" height="750" loading="lazy" alt="Histogram comparing positive BSTAR drag coefficients of Starlink and PlanetScope against Cosmos 2553's negative BSTAR of -3.72e-4.">
+  <figcaption><b>Plate 1.6 — The Negative BSTAR Signature.</b> Starlink and PlanetScope cluster cleanly in positive drag territory. Cosmos 2553 sits far to the left at <code>−3.72 × 10⁻⁴</code>—confirming directly from today’s raw TLE that non-gravitational perturbations at <code>2,000 km</code> are governed by sunlight, not air. That exact fact is what makes Stream 2 (weighing the spacecraft from SRP eccentricity drift) physically possible in Part II.</figcaption>
+</figure>
+
+<section id="sp-lab-shell" class="sp-lab bleed" aria-label="Interactive Orbital Shell and Proton Wind-Tunnel Instrument">
+  <div class="sp-lab-head">
+    <span class="t">Instrument 1.1 · Live Orbital Shell &amp; Proton Wind-Tunnel Explorer</span>
+    <span class="s">Anchored to 12,926 CelesTrak spacecraft &amp; AP-8 inner-belt profile</span>
+  </div>
+  <div class="sp-lab-body">
+    <canvas width="940" height="360" aria-label="Live orbital cross-section showing Earth, Starlink at 473 km, Guowang at 1,156 km, the inner Van Allen proton core, and a movable target orbit"></canvas>
+    <div class="sp-ctls">
+      <label class="sp-ctl"><span>Target orbital altitude <output data-for="alt">1997 km</output></span><input type="range" name="alt" min="350" max="2400" value="1997"></label>
+    </div>
+    <div class="sp-readout">
+      <div><small>Natural AP-8 proton dose</small><b data-read="dose">—</b></div>
+      <div><small>3-year cumulative dose</small><b data-read="d3yr">—</b></div>
+      <div><small>Commercial EO crossings</small><b data-read="conj">—</b></div>
+      <div><small>Perturbation regime</small><b data-read="regime">—</b></div>
+    </div>
+    <p class="sp-note">Drag the altitude slider down from Cosmos 2553’s <code>1,997 km</code> testbed into Starlink’s <code>473–550 km</code> core: natural proton aging collapses 49×, drag replaces SRP (<code>BSTAR &gt; 0</code>), and commercial EO conjunction rates surge by three orders of magnitude.</p>
+  </div>
+</section>
+
+<h2 id="asymmetry" data-toc="04 · Conjunctions &amp; real asymmetry"><span class="sec-no">Section IV · <span class="sp-ep data">Real Catalog Geometry</span> &amp; <span class="sp-ep inf">Strategic Inference</span></span>Conjunction isolation and the empirical asymmetry of the sky</h2>
+
+<p>Before leaving the raw catalog, two final measurements from our 12,926 real spacecraft set up everything that follows in Parts II, III, and IV. First, Plate 1.7 measures the vertical separation \(|h_{\text{sat}} - h_{\text{target}}|\) between every active LEO satellite today and (a) Cosmos 2553 at <code>1,997 km</code> versus (b) a hypothetical operational Sputnik-S deployed into the <code>550 km</code> shell. At <code>1,997 km</code>, Cosmos 2553 is physically isolated by more than <code>800 km</code> from almost the entire commercial sky—meaning commercial EO cameras (<code>PlanetScope</code>, <code>Sentinel-2</code>) never get close-range conjunctions with it. Drop an operational payload to <code>550 km</code> or <code>1,100 km</code>, however, and thousands of active spacecraft cross its altitude band every single day.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_07_conjunction_geometry.webp" width="1600" height="760" loading="lazy" alt="Histogram of vertical altitude separation between all active LEO satellites and Cosmos 2553 at 1,997 km versus an operational bus at 550 km.">
+  <figcaption><b>Plate 1.7 — Conjunction Isolation vs. Exposure.</b> At <code>1,997 km</code>, Cosmos 2553 sits over <code>1,400 km</code> above Starlink and PlanetScope—insulating it from opportunistic commercial-constellation sensing. An operational bus deployed into <code>550 km</code> or <code>1,100 km</code> loses that isolation immediately.</figcaption>
+</figure>
+
+<p>Second, Plate 1.8 tallies the actual empirical exposure ledger of the sky on 16 December 2026. Over <code>12,600</code> tracked LEO spacecraft—led by <code>11,145</code> American Starlinks, <code>683</code> European/UK OneWebs, and <code>532</code> rapidly growing Chinese Qianfan and Guowang broadband satellites—fly inside the inner dipole bottle (<code>L = 1.07–1.55</code>), while all <code>155</code> MEO navigation satellites (<code>GLONASS</code>, <code>GPS</code>, <code>BeiDou</code>, <code>Galileo</code>) sit completely outside it at <code>0.0 krad</code>. That empirical imbalance is the strategic backdrop for the entire Sputnik-S programme.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/p1_08_orbital_asymmetry_real.webp" width="1600" height="760" loading="lazy" alt="Log-scale bar chart of real active spacecraft counts tracked in December 2026 showing 11,145 Starlink, 683 OneWeb, 275 Qianfan, 257 Hulianwang, 299 EO flocks inside LEO versus 155 GNSS outside.">
+  <figcaption><b>Plate 1.8 — The Empirical Exposure Ledger (16 December 2026).</b> Russia’s strategic nuclear navigation (<code>GLONASS</code> at <code>19,137 km</code>) sits safely inside the <code>155</code>-satellite MEO sanctuary. Meanwhile, Washington’s <code>11,145</code>-satellite commercial-military LEO network—and Beijing’s expanding <code>532</code>-satellite Qianfan/Guowang fleet—sit directly inside the magnetic bottle. <a href="07-sputnik-s-geiger-and-sunlight.html">Continue to Part II: Salt Noise, Sunlight, and Tumble →</a></figcaption>
+</figure>
+
+      </article>
+      <div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="in">
+      <div>
+        <b>Rory Millard</b>
+        <span>Five-part orbital physics series on dual-use sensing, debris criticality, kinetic attribution and vacuum nuclear physics, by Rory Millard.</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../projects.html">Work</a>
+        <a href="../nozzle-optimisation/index.html">GPPS Paper</a>
+        <a href="../orbital/index.html">Orbital</a>
+        <a href="../abyssal/index.html">ABYSSAL</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:j7yma3egrrm9nxaa.16ls4@aleeas.com">Email</a>
+        <a href="https://www.linkedin.com/in/rorymillard1/" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

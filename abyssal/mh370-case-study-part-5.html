@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en" class="abyssal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MH370, Part 5 · How much does a model decide? | Rory Millard</title>
+  <meta name="description" content="Four open models, a missing 97 seconds and a test of how much ground survives a change of mind.">
+  <link rel="canonical" href="https://millardr.github.io/abyssal/mh370-case-study-part-5.html">
+  <meta name="author" content="Rory Millard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:site_name" content="Rory Millard">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://millardr.github.io/abyssal/mh370-case-study-part-5.html">
+  <meta property="og:title" content="MH370, Part 5 · How much does a model decide? | Rory Millard">
+  <meta property="og:description" content="Four open models, a missing 97 seconds and a test of how much ground survives a change of mind.">
+  <meta property="og:image" content="https://millardr.github.io/assets/cards/abyssal-mh370-case-study-part-5.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MH370, Part 5 · How much does a model decide? | Rory Millard: Rory Millard">
+  <meta property="article:published_time" content="2026-12-16">
+  <meta property="article:modified_time" content="2026-12-16">
+  <meta property="article:author" content="https://millardr.github.io/about.html">
+  <meta property="article:tag" content="ABYSSAL">
+  <meta property="article:tag" content="Bayesian search">
+  <meta property="article:tag" content="remote sensing">
+  <meta property="article:tag" content="signal processing">
+  <meta property="article:tag" content="validation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MH370, Part 5 · How much does a model decide? | Rory Millard">
+  <meta name="twitter:description" content="Four open models, a missing 97 seconds and a test of how much ground survives a change of mind.">
+  <meta name="twitter:image" content="https://millardr.github.io/assets/cards/abyssal-mh370-case-study-part-5.jpg">
+  <meta name="twitter:image:alt" content="MH370, Part 5 · How much does a model decide? | Rory Millard: Rory Millard">
+  <link rel="alternate" type="application/rss+xml" title="Rory Millard — writing" href="https://millardr.github.io/feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://millardr.github.io/abyssal/mh370-case-study-part-5.html#webpage","url":"https://millardr.github.io/abyssal/mh370-case-study-part-5.html","name":"MH370, Part 5 · How much does a model decide? | Rory Millard","isPartOf":{"@id":"https://millardr.github.io/#website"},"breadcrumb":{"@id":"https://millardr.github.io/abyssal/mh370-case-study-part-5.html#breadcrumb"},"inLanguage":"en-GB"},{"@type":"TechArticle","@id":"https://millardr.github.io/abyssal/mh370-case-study-part-5.html#article","headline":"MH370, Part 5 · How much does a model decide? | Rory Millard","name":"MH370, Part 5 · How much does a model decide? | Rory Millard","description":"Four open models, a missing 97 seconds and a test of how much ground survives a change of mind.","url":"https://millardr.github.io/abyssal/mh370-case-study-part-5.html","mainEntityOfPage":{"@id":"https://millardr.github.io/abyssal/mh370-case-study-part-5.html#webpage"},"image":["https://millardr.github.io/assets/cards/abyssal-mh370-case-study-part-5.jpg"],"datePublished":"2026-12-16","dateModified":"2026-12-16","author":[{"@type":"Person","@id":"https://millardr.github.io/#person","name":"Rory Millard","url":"https://millardr.github.io/about.html"}],"publisher":{"@id":"https://millardr.github.io/#person"},"inLanguage":"en-GB","isAccessibleForFree":true,"keywords":["ABYSSAL","Bayesian search","remote sensing","signal processing","validation"],"isPartOf":{"@type":"CreativeWorkSeries","@id":"https://millardr.github.io/abyssal/#mh370-series","name":"The MH370 investigation","url":"https://millardr.github.io/abyssal/#mh370-series"},"position":5},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Rory Millard","item":"https://millardr.github.io/"},{"@type":"ListItem","position":2,"name":"ABYSSAL","item":"https://millardr.github.io/abyssal/"},{"@type":"ListItem","position":3,"name":"MH370 · Part 5"}],"@id":"https://millardr.github.io/abyssal/mh370-case-study-part-5.html#breadcrumb"}]}</script>
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem('theme-abyssal')||'dark';if(t)document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='dark';}</script>
+  <link rel="preload" href="../assets/fonts/inter-normal-latin-6ab57b19.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/newsreader-normal-latin-f24c3215.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+
+  <link rel="stylesheet" href="../assets/series.css">
+  <link rel="stylesheet" href="../assets/research-map.css">
+  <link rel="stylesheet" href="../assets/touch.css">
+  <link rel="stylesheet" href="../assets/mh370-part-2.css">
+  <link rel="stylesheet" href="../assets/mh370-series.css">
+  <script defer src="../assets/series.js"></script>
+  <script defer src="../assets/research-map.js"></script>
+  <script defer src="../assets/mh370-cell.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span></span></div>
+  <div class="sitebar">
+    <div class="in">
+      <a class="home" href="../index.html"><span aria-hidden="true">&larr;</span> Rory Millard</a>
+      <nav aria-label="Rory Millard's site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></nav>
+    </div>
+  </div>
+  <header class="topbar productbar">
+    <div class="in">
+      <a class="product" href="../abyssal/index.html" aria-label="ABYSSAL, overview"><span class="pmark" aria-hidden="true"></span>ABYSSAL</a>
+      <span class="crumb">MH370 · Part 5</span>
+      <nav aria-label="ABYSSAL sections" id="site-nav"><span class="nav-k" aria-hidden="true">ABYSSAL</span><a href="../abyssal/index.html">Overview</a><a href="../abyssal/mh370-case-study.html" aria-current="page">MH370</a><a href="../abyssal/engines.html">The machine</a><a href="../abyssal/evidence.html">Real data</a><a href="../abyssal/01-a-tour.html">Series</a><a href="../abyssal/index.html#labs">Labs</a><span class="nav-k site" aria-hidden="true">Rory Millard</span><span class="nav-site"><a href="../projects.html">Work</a><a href="../writing.html">Writing</a><a href="../methodology.html">Methodology</a><a href="../about.html">About</a><a href="../contact.html">Contact</a></span></nav>
+      <button class="map-btn" type="button" data-open-map aria-label="Open interactive research map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="18" cy="18" r="2.2"/><circle cx="7" cy="7" r="2.2"/><path d="M8 16.5 16 7.5M9 7.5 16 16.5M8.2 18h7.6"/></svg>Map<span class="kbd">⌘K</span></button>
+      <button class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <section class="hero short">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="in">
+      <div class="kicker"><span class="dot"></span><span>ABYSSAL · MH370</span><span class="lv">Investigation · Part 5</span></div>
+      <h1>How much does a model decide?</h1>
+      <p class="dek">Four open models, a missing 97 seconds and a test of how much ground survives a change of mind.</p>
+      <div class="meta"><span><b>16 December 2026</b></span><span>Testing the models · Research case</span></div>
+
+
+    </div>
+  </section>
+  <main class="page" id="main">
+    <div class="article-grid">
+      <aside class="toc" aria-label="On this page"></aside>
+      <article class="prose">
+<nav data-mh-series class="ms-parts" aria-label="MH370 series"><a class="ms-brand" href="index.html#mh370-series">THE MH370 INVESTIGATION</a><a href="mh370-case-study.html">01 · First map</a><a href="mh370-case-study-part-2.html">02 · Sonar and probability</a><a href="mh370-case-study-part-3.html">03 · Ocean Infinity</a><a href="mh370-case-study-part-4.html">04 · Following the ship</a><a href="mh370-case-study-part-5.html" aria-current="page">05 · Testing the models</a></nav>
+
+<p class="lede">I gave a family of flights a second vote. I changed no routes, burnt no extra fuel in the calculation and added no satellite messages. The search area changed.</p>
+
+<p>It was the mathematical equivalent of copying a row in a spreadsheet. There are four families of steady flight in my reconstruction of MH370. I had given them equal shares for this test. I changed the weights in my code as though I had copied one of the rows and extended the formula down by one cell. Equal shares for five seemed every bit as fair as equal shares for four.</p>
+
+<p>The family I counted twice went from 20% to 32% of the initial weight over the grid. By the time the calculation had worked its way through the searches, I had moved 1.053% of all the probability from one set of places to another. All the information about the flight was the same.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/copies.webp" width="1800" height="980" alt="Three strips show the same 80% budget for steady flights. When two copies of B have separate equal votes they receive 32% together." loading="lazy" decoding="async"><figcaption>I keep 15% for flights allowed to change course and speed and 5% for a broader possibility in this experiment. The middle row splits one allocation between identical copies. In the bottom row I count the copies twice.</figcaption></figure>
+
+<p>That is a fairly silly way to choose where to send a ship. It is also uncomfortably close to a decision every person who builds a probability map has to make. If one way to fly south has been coded up three ways, and another way just once, what do you do with the four answers?</p>
+
+<p>I wanted to see where other people had drawn those lines. I picked four publicly readable MH370 projects, saved the particular versions I was reading, and tried to reproduce one calculation from each. Each made me go back and check something in ABYSSAL. One of the biggest changes to my own map came from going back to the beginning and asking whether the aircraft could get from one line of my spreadsheet to the next.</p>
+
+<div class="ms-note"><p>For a practical result, skip to <a href="#one-patch">one search area for nine maps</a>. A single set of squares holding at least half of the probability in every one of those maps needs <strong>209,302 km²</strong>. A single rectangle the size of a 1,000 km² search holds at most <strong>0.630%</strong> in its weakest case among the four shapes I tried.</p></div>
+
+<h2 id="two-clocks"><span class="num">01</span>Two clocks on the same beach</h2>
+
+<p>The first project has an unusual advantage. Its ocean fits on a postcard. East of a line in the Indian Ocean, put a floating object in a slow current going west and a little north. Nearer Africa, in the southern part of the domain, use a faster current. Take a step every six hours. The <a href="https://github.com/pgrinste/mh370-search/blob/fb6940d7b24cc97d563d506a4419841cb78780ea/src/mh370/drift.py#L1-L33">description of the currents</a> says expressly what the field has been adjusted to do. An object from the southern part of the seventh arc should come near Réunion in the time available to the flaperon.</p>
+
+<p>My favourite thing in this repository is a <a href="https://github.com/pgrinste/mh370-search/blob/fb6940d7b24cc97d563d506a4419841cb78780ea/tests/test_drift.py">short test of the prediction for a second find</a>. It tries to get near a point in Mozambique. Someone has stopped to consider what the date on a beach discovery means. The object might have washed up weeks or months before anybody recorded it. Over the full 1,102 days the closest daily approach must fall within 1,000 nautical miles of the point. That closest approach must occur before day 1,000.</p>
+
+<p>I followed the same example for 1,102 days. The best approach was 653.5 nautical miles, on day 738. The test passes. On the last day the object was about 1,376 nautical miles away.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/closest-day.webp" width="1800" height="970" alt="The modelled distance drops to about 654 nautical miles on day 738 and climbs again to 1,376 on day 1,102." loading="lazy" decoding="async"><figcaption>The lowest point of the blue line is below the threshold and occurs before day 1,000. It passes the public check. The end of the blue line is the distance used for scoring this object at that start point. Both distances are large.</figcaption></figure>
+
+<p>Now follow the numbers into the <a href="https://github.com/pgrinste/mh370-search/blob/fb6940d7b24cc97d563d506a4419841cb78780ea/src/mh370/scoring.py#L32-L56">map calculation</a>. For each start, each object drifts to its recorded discovery date. A Gaussian curve gives full marks for ending at the find point and progressively less as the distance increases. The scale is 450 nautical miles. With my 1,376 nautical miles, the score for this object at this start is about 0.0093 out of one.</p>
+
+<p>Both calculations make sense for specific questions. A test of whether the current goes roughly the right way can be very generous. A calculation of where the piece should be on a particular morning is a much harder test. The trouble comes if I read the first success as evidence that the second calculation works. I can have a passing test and an almost negligible endorsement on the map for the very same trajectory.</p>
+
+<p>I tried two changes on the project’s grid. There are 775 starting points, spaced a degree apart from 16° to 40° south and 78° to 108° east. I kept the debris calculation by itself. Some points on that rectangle would be absurd places to start an aircraft search. What I wanted from the grid was a repeatable list I could sort twice.</p>
+
+<h3>The date was the easy bit</h3>
+
+<p>The <a href="https://github.com/pgrinste/mh370-search/blob/fb6940d7b24cc97d563d506a4419841cb78780ea/src/mh370/run_analysis.py#L35-L60">loader</a> counts from 9 March 2014. I counted from the 8th, adding a day’s travel to every piece. I kept the same convention of using the 15th where only a month was given. All 78 places in the best tenth of the list, rounding up, survived. First place stayed first.</p>
+
+<p>Then I put the dates back and removed the flaperon from the scoring. I left the currents exactly as they were, so its influence was still there in the tuning. The <a href="https://github.com/pgrinste/mh370-search/blob/fb6940d7b24cc97d563d506a4419841cb78780ea/data/curated/mh370_debris.csv">five rows in the input file</a> have weights attached to their status labels. I used the project’s own classifications and weights. The flaperon has 31.25% of the weight in that average.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/drift-score.webp" width="1800" height="1100" alt="Two one-degree grids. The best 78 debris scores sit near the centre of the first grid and at the eastern edge of the second. The two selections have no square in common." loading="lazy" decoding="async"><figcaption>Colour marks the top 78 in each panel. Lighter grey means a better score among the rest. The white square follows the original leader from first to 568th. Neither panel includes the aircraft calculation.</figcaption></figure>
+
+<p><strong>None of the original 78 survived.</strong> Across all 775 points the Spearman rank correlation was 0.046. The best scores in the second panel are pressed against the edge of the experiment. I would be especially careful about giving the new leader any geographical significance.</p>
+
+<p>This is the reason I wanted to show the working. I could write that I had found an error in the date and leave a reader with the impression that correcting it would change the search. In this test it barely matters. There is a much more interesting judgement in whether I want to use an object to pick a current and then give it a vote on each starting position under that same current. To use both pieces of information coherently I would need to carry the uncertainty in the tuning through the calculation. Taking the object out of the average is a useful diagnostic. It cannot unfit the current.</p>
+
+<h2 id="same-water"><span class="num">02</span>Two shots at the same half</h2>
+
+<p>Imagine a patch of seabed. A pass on Monday covers the western half. A second pass on Tuesday also covers half. Inside a strip, give a working instrument a 90% chance of detecting an object on a single pass. Before the surveys, every part of the patch is equally likely.</p>
+
+<p>Take the report of Monday’s search by itself. There is a 50% chance we were in the right half. If so, there is a 10% chance we missed. In the other half a miss was certain. The chance of a miss over the whole patch is 0.55. Tuesday’s report gives the same figure if you read it on its own. Multiplying them gives 0.3025.</p>
+
+<p>We have managed to do all that arithmetic without asking where the ship went on Tuesday.</p>
+
+<section id="cell-lab" class="ms-lab" aria-labelledby="cell-title">
+<h3 id="cell-title">Drag the second pass across the square</h3>
+<div data-inputs hidden>
+<label>First strip covered again <output>100%</output><input type="range" min="0" max="100" step="5" value="100" aria-label="Percentage of first strip covered again"></label>
+<label>Detection on one pass <output>90%</output><input type="range" min="0" max="100" step="5" value="90" aria-label="Probability of detection on one pass in percent"></label>
+<label>Shared failure assumption <output>50%</output><input type="range" min="0" max="100" step="5" value="50" aria-label="Shared fraction in percent"></label>
+</div>
+<div class="ms-strips" hidden aria-hidden="true"><span>First</span><div><i></i></div><span>Second</span><div><b></b></div><span>Overlap</span><div><em></em></div></div>
+<div class="ms-body">
+<div><small>Average first</small><strong data-cell="0">0.3025</strong></div>
+<div><small>Match locations</small><strong data-cell="1">0.5050</strong></div>
+<div><small>Also share failures</small><strong data-cell="2">0.5275</strong></div>
+</div>
+<p data-status aria-live="polite" aria-atomic="true">Both passes cover the same half. Half the square receives no coverage.</p>
+<p class="ms-scope">Each number is the chance of two misses given that the object is somewhere in this square. The last calculation mixes independent attempts with a perfectly shared outcome wherever the passes overlap. Each pass covers half the area.</p>
+<button hidden type="button">Reset example</button>
+</section>
+
+<p>With both passes over the west, the east is untouched. Given an object in the west, two independent attempts miss it one time in a hundred. So the answer is 0.5 plus half of 0.01, or <strong>0.505</strong>. Move Tuesday to the east and every spot gets one pass. A miss now has probability <strong>0.10</strong>. The product of the two averages sits comfortably between the two and has no way to tell them apart.</p>
+
+<p>Then there is the boulder. If the thing that hid the object on Monday is still there on Tuesday, the two chances on the same strip may be quite similar. In the extreme, they succeed together or fail together. Back over the west the chance of two misses rises to 0.55. In the little experiment above I let you choose how far along that road to go. The setting halfway along is an assumption in my own reference calculation. I have no measured basis for preferring exactly halfway.</p>
+
+<h3>Does this actually happen on a search map?</h3>
+
+<p>Here are two places to inspect. The <a href="https://github.com/lilani-dk/mh370-open-search-map/blob/c163c8debde7c0b9cf95d65f916c3b8d5d37a9da/src/residual.js#L51-L77">open search map</a> makes a finer grid inside a coarser one. It even sorts terrain to assign a lower detection rate to some of the harder ground. It then computes an average effective detection for each survey within a coarse cell and multiplies what survives. That last step has the property demonstrated above. Its importance depends on how fine the final cells are and what the survey edges actually look like.</p>
+
+<p>A <a href="https://github.com/arniXIII/mh370/blob/56af9a46c34eb6349385c6e5fbec6ea43a856124/scripts/05_posterior.py#L20-L65">different reconstruction</a> takes care over the geometry of the seventh arc. It averages alternatives along the arc, mixes widths across it and accounts for the change of coordinates and the area of the cells. I particularly like being able to see those factors sitting next to one another. In the survey calculation, a cell can carry several instrument flags. Each one contributes a factor for a missed detection.</p>
+
+<p>I decoded the <a href="https://github.com/arniXIII/mh370/blob/56af9a46c34eb6349385c6e5fbec6ea43a856124/data/derived/atsb_phase2_mask_rle.txt">published mask</a> and followed the <a href="https://github.com/arniXIII/mh370/blob/56af9a46c34eb6349385c6e5fbec6ea43a856124/scripts/03_atsb_coverage.py">outline corrections</a>. Of 31,740 cells with a flag still set, 6,177 carried more than one. There were 221 with three and three with all four. A second instrument can be excellent news. It might have looked from a more useful direction. What the flags alone cannot tell me is how much of the reason for the first miss went away.</p>
+
+<p>Those are distinct issues. Even with independent instruments I need to keep the two locations lined up. Even with perfect locations I need to ask what makes the instruments fail together.</p>
+
+<h3>The effect I had expected to be big</h3>
+
+<p>I took my own two earlier underwater search layers, kept the flight, surface search, terminal descent and everything else fixed, and changed the calculation. There are 16 subdivisions along each side of a kilometre square here. I kept the same terrain adjustments and the same uncertainty in the outline of the 2018 search. I have not attempted to reproduce either project’s complete map.</p>
+
+<table class="m2-data">
+<caption>Minimum area in km² containing half the probability. The right column first conditions on water entry inside the grid.</caption>
+<thead><tr><th>How I combined the two searches</th><th>Whole</th><th>On grid</th></tr></thead>
+<tbody>
+<tr><th scope="row">Multiply the two averages</th><td>84,046</td><td>48,331</td></tr>
+<tr><th scope="row">Align locations, independent misses</th><td>84,038</td><td>48,323</td></tr>
+<tr><th scope="row">Align locations, halfway shared</th><td>84,132</td><td>48,392</td></tr>
+<tr><th scope="row">Align locations, fully shared</th><td>84,215</td><td>48,457</td></tr>
+</tbody></table>
+
+<p>The first change moves about 0.00525% of the probability in total variation. That is half the sum of the absolute changes, including the possibility outside the grid. The little square was a good way to find a problem and a dreadful way to guess how important it would be over this ocean. I still want the geometry right, particularly if I zoom in on the edge of a swath. For the present comparison, the large uncertainty is what detection rate I assign in the first place.</p>
+
+<h2 id="copies"><span class="num">03</span>How much is a line on a map worth?</h2>
+
+<p>The fourth project lets you inspect the flight paths behind a heat map. I wanted to know what happened to a poor path that had managed to get into the display. The <a href="https://github.com/mkmyhre/mh370-analysis-tool/blob/d6c3b8255354820b9a901616354a437d1bde7cb9/src-tauri/src/mh370/probability.rs#L64-L139">symmetric option in the map code</a> loops over the paths twice. The first loop puts a curve around the endpoint on the seventh arc and scales it by the score, with a floor at 0.1. In the second loop the same curve comes back, scaled by 0.5. The two contributions are added.</p>
+
+<p>You can do the experiment in your head. At equal distance, a path scored 0.01 gets a coefficient of 0.6. So does one scored 0.1. A path scored 1 gets 1.5. A hundredfold difference in the original scores has become a factor of two and a half.</p>
+
+<p>That may be exactly what I want if I am trying to see a whole bundle of candidate paths. It would be a mistake for me to look at the brightness and infer odds of a hundred to one. It would also be unfair to assume that the raw path score was ever calibrated as odds. The question I would ask of the next version is what happens when you sample the same family twice as densely.</p>
+
+<p>Which brings me back to my extra row. The ABYSSAL reference gives the steady families A to D 20%, 20%, 15% and 25% of the in-grid starting weight. Flights allowed to change course and speed get 15%, with a broad residual option getting the last 5%. Those are my judgements. The satellite measurements help me compare paths <em>within</em> the fitted families. The numbers I just gave you are choices about how much space to give each family in the first place.</p>
+
+<p>There are two useful checks. Split an existing family’s share between two identical copies, pass everything through the same calculation, and you should get the old answer back. I tried it with A, B, C and D in turn. The largest change in total variation was 3.04 × 10<sup>−16</sup>. That is the scale of rounding in this calculation.</p>
+
+<p>Now switch to four equal 20% shares and copy B with a full new vote, as I did at the start. The whole-distribution half-area goes from 83,830 to 83,585 km². There is quite a small change in how much ground there is, and substantially more movement in <em>which ground</em> has weight. Two maps with the same area could of course be on opposite sides of the ocean.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/ui-turns.webp" width="1550" height="1040" alt="The ABYSSAL reader showing the mainly changing flight alternative with the evidence list on the left and the model choices to the right." loading="lazy" decoding="async"><figcaption>A much bigger intervention. Here I have given the changing flights 95% of the initial in-grid weight. This is a screenshot of the local research reader. The recent search assumptions have their own switches.</figcaption></figure>
+
+<h2 id="ninety-seven"><span class="num">04</span>The missing 97 seconds</h2>
+
+<p>There was another way for four votes to be closer to one vote than I would like. I had inherited the same shortcut in every one of the steady-flight families.</p>
+
+<p>At 18:25:27 UTC a satellite timing measurement comes in. At 18:27:04 there are two more. In one branch of the calculation I had the aircraft on the airway N571 for the first measurement and twelve nautical miles to its right by the next two. It had also made the full amount of progress down the airway. The timing data do not say that. I had told the model where to put the aircraft when it calculated what the satellite should have heard.</p>
+
+<p>Those 97 seconds are short enough for a sanity check. At 480 knots, advancing down the airway for 97 seconds takes you about 12.9 nautical miles. Add another twelve sideways. Even a perfectly straight diagonal would have to cover about 17.6 nautical miles. I measured the distance between the actual positions used in the calculation. The minimum ground speed was <strong>654.79 knots</strong>. Start with an along-track speed of 500 knots and the requirement goes up to 669.59.</p>
+
+<p>You can give it more time. The upstream reference in this reconstruction is at 18:22:12. Start the move there and the shortest connection to the second position comes down to about 502 or 521 knots. But now you have to go back and redo the first satellite calculation. The aircraft will probably already be part of the way across.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/offsets.webp" width="1800" height="1060" alt="Four smooth lateral movements have started well before the first timed measurement. A dashed line joins zero offset to twelve nautical miles over the following 97 seconds." loading="lazy" decoding="async"><figcaption>Along-track motion continues throughout. The four solid curves pass a specific set of speed, bank and thrust screens. The vertical axis shows sideways distance from the airway. No measured aircraft position appears in this figure.</figcaption></figure>
+
+<h3>Building the missing piece of flight</h3>
+
+<p>I wrote down seven possible times to start moving, four times to finish, and three ways of dividing the movement between speeding up sideways, holding that speed and easing off. That gave me 84 connections at each starting speed. The ramp at each end is half a cosine so the aircraft can start and finish with no sideways velocity. I kept the unshifted option too.</p>
+
+<p>I put the curves on the Earth at 35,000 feet. Differencing successive positions gives ground velocity. With the wind field I can estimate airspeed, and with the temperature I can check Mach number. The sideways acceleration indicates how much bank a level turn would call for. The acceleration along the flight path is a demand on the engines. Keeping the speed up in a turn costs fuel even if the turn only lasts a minute.</p>
+
+<p>At 480 knots, 33 of the 84 shifted histories passed my first screen for Mach 0.89, bank up to 25° and the performance model’s buffet limit. At 500 knots, five passed. I then tightened the Mach limit to 0.87 and required the calculated thrust to stay between zero and one and a half times the instantaneous drag. That left four at 480 and none at 500. The four are in the figure. At the first measurement they were already 4.86 to 5.65 nautical miles across. At the second they were 9.09 to 9.87 miles across.</p>
+
+<p>These counts depend on the particular set of curves I wrote down. I could make more pass by filling the menu with small variations of the four successful ones. That would be the extra row problem all over again. In the main experiment each shifted branch divides its allocation among all 84 attempts. I repeated it giving the allocation only to the successful attempts in the first screen. I kept the answers separate.</p>
+
+<p>There are six early timing readings at five distinct seconds in the test. I recalculated all six. I also ran the fuel calculation forward again from the new starting masses, with an unchanged case beside it to check that I could get back to the archived fuel results. There were 5,600 existing fits and 56,000 linked records. The first comparison of step sizes failed my fuel tolerance. Halving the step again brought the biggest change down to about 30 grams. That is a check on integration. The uncertainty in the amount of fuel actually on the aircraft is of an entirely different order.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/ui-strict.webp" width="1550" height="1040" alt="The strict offset screen is selected in the model inspector. The probability surface and the area readout change together." loading="lazy" decoding="async"><figcaption>The stricter screen replayed against the earlier searches. In this view 83,146 km² carry half of the whole distribution. The grid can hold only about 85% of the total in this run.</figcaption></figure>
+
+<table class="m2-data">
+<caption>Changes confined to the four steady families. Both area columns condition on an in-grid entry. Movement is total variation on the whole distribution, measured against the first row.</caption>
+<thead><tr><th>Early flight rule</th><th>50% km²</th><th>90% km²</th><th>Moved</th></tr></thead>
+<tbody>
+<tr><th scope="row">Original</th><td>48,392</td><td>365,157</td><td>0%</td></tr>
+<tr><th scope="row">Smooth connections</th><td>47,705</td><td>363,533</td><td>0.55%</td></tr>
+<tr><th scope="row">Stricter screen</th><td>47,752</td><td>363,716</td><td>0.46%</td></tr>
+<tr><th scope="row">Wait for first reading</th><td>56,329</td><td>385,257</td><td>10.48%</td></tr>
+<tr><th scope="row">No lateral offset</th><td>56,333</td><td>385,272</td><td>10.50%</td></tr>
+<tr><th scope="row">Omit six readings</th><td>55,234</td><td>381,248</td><td>5.72%</td></tr>
+</tbody></table>
+
+<p>The two rows beginning with a delay and with no sideways movement give almost the same answer. Give the aircraft an earlier start and a continuous way to turn, and much of the old map comes back. That is worth knowing about the geography of this particular fit.</p>
+
+<p>There is a catch I cannot make go away by plotting the four pretty curves. They join onto existing fits at a prescribed place and time. Between 90% and 97% of the weight inside each of the four steady families in the strict version still goes to a history with an instantaneous altitude change at the join. There can also be a sudden change in track or Mach. A single level and a rough multiple of drag are limited checks on a real aeroplane. The next fit needs to fly through the join, with the time and fuel for any climb or descent paid for all the way along.</p>
+
+<h2 id="one-patch"><span class="num">05</span>One search area for nine maps</h2>
+
+<p>Suppose I have to mark up a chart tonight. Tomorrow someone is going to tell me what they think of my flight weights and how much faith they have in the earlier sonar. I want to be able to use the same chart after that conversation.</p>
+
+<p>I could average the maps. I would then need to say how often I expect to be persuaded by each argument. There is another question I can answer without making that decision. What is the smallest collection of squares I can put on the chart tonight that will still contain at least half the probability whichever answer I get tomorrow?</p>
+
+<p>I went back to the <a href="mh370-case-study-part-2.html#experimental-map">Part 2 calculation</a>. I used its reference, mainly steady and mainly changing flight mixtures. For each I ran the lower, reference and higher detection assumptions. That makes nine maps. I kept the five earlier evidence switches on, the initial outside allocation at 2%, the flaperon experiment off and the <a href="mh370-case-study-part-4.html#voyage-lab">recent voyage experiments</a> off. The three choices of flight mixture use the original connections. The smooth flight exercise remains a separate test.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/half.webp" width="1800" height="1230" alt="Basin view and southern detail compare the reference half-area with a set that contains half in each of nine settings. Cream marks the overlap." loading="lazy" decoding="async"><figcaption>The blue and cream squares together make up the reference selection. Orange and cream make up the common solution. Its northern reach is easy to miss in the close view. Shaded relief from <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO</a>.</figcaption></figure>
+
+<p>With the reference alone I needed 84,132 km². Allow three assessments of sonar effectiveness and I needed 144,815. Allow all nine combinations and the answer was 209,302. Perhaps the more interesting number in that picture is <strong>31,452</strong>. That many squares from the original selection have been left out. Even with so much more room, the common solution finds other places where those squares would do more for the weakest case.</p>
+
+<h3>How to know when to stop looking for a smaller answer</h3>
+
+<p>I can prove a lower limit by making a wager. You pick any set of 209,301 squares. If it contains half the probability on every map, it also contains at least half on <em>any weighted average</em> of those maps, provided the weights are nonnegative and sum to one.</p>
+
+<p>That lets me choose an inconvenient average for you. For any average I can sort all 2,920,494 squares from largest to smallest and add up the first 209,301. That is the very best you could do on that average, even with the freedom to pick single squares thousands of kilometres apart. Find one average where that sum falls short, and no set of that size works on all nine maps.</p>
+
+<p>I let a numerical optimiser propose nonnegative weights by relaxing the problem to allow fractions of squares. I divided the weights by their sum, then checked the bound by sorting the resulting map and adding whole squares. The weights in this calculation are tools for proving a limit. I would never feed them back as the probabilities of different flights.</p>
+
+<p>On the saved distributions the best 209,301 squares for one such average hold <strong>49.9999864%</strong>. I then checked a particular set of 209,302 distinct squares directly against all nine maps. The lowest of those nine answers is <strong>50.0000746%</strong>. The two calculations meet. I have printed the silly number of decimals here because rounding them to 50% would hide the proof. There is no corresponding precision in our knowledge of the accident.</p>
+
+<p>The proof concerns the stored grids, whole squares and this particular menu. There could be other sets of the same size. Even counting squares that touch only at a corner as connected, my solution has 220 pieces. One hundred of them consist of a single square.</p>
+
+<h3>A bargain with a catch</h3>
+
+<p>I added three more maps, one for each detection assumption, using a broad distribution along the arc instead of any of the fitted flight mixtures. The new minimum is 209,392 km². Ninety extra square kilometres sounds like a bargain for insuring against a much wider range of flights.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/trade.webp" width="1800" height="955" alt="The area increases by 3,051 square kilometres if the original region is kept. With a redraw it increases by 90 after 3,124 squares leave and 3,214 join." loading="lazy" decoding="async"><figcaption>A commitment to specific ground has a cost. On the right I compare two saved solutions. On the left I keep every square in the first one and ask how many more I need.</figcaption></figure>
+
+<p>The difference becomes clear if a ship has already covered some of the ground. In my two solutions I get the small increase by dropping 3,124 squares and adding 3,214 others. If the old chart is pinned down and I can only add to it, one of the three broad maps gives it about 48.86%. Even the best 3,050 remaining squares for that map leave it short. Add one more and all twelve make it.</p>
+
+<h2 id="rectangle"><span class="num">06</span>A thousand square kilometres to spend</h2>
+
+<p>Now give me a much smaller budget. I can take one rectangle measuring either 20 by 50 kilometres or 25 by 40 on the projected grid, with the long side along either axis. Equal area preserves the square kilometres. Side lengths on the ocean can differ from their lengths on the grid. I moved those four shapes over every possible position in the rectangular raster, one square at a time. That is 73,365,870 placements. At each one I looked at the least probability it contained across the models in question and kept the best result. I checked that the winners lie on supported cells.</p>
+
+<figure class="shot bleed"><img src="../assets/abyssal/mh370-5/rectangles.webp" width="1800" height="1100" alt="The best protected probability for a rectangle falls from 3.5381% under one model to 0.0577% under twelve. Allowing scattered squares increases every figure." loading="lazy" decoding="async"><figcaption>The best rectangle and the scattered selection can be in different places. The orange bars show what I achieved with actual sets of 1,000 squares. For the nine and twelve map problems I can bound the remaining room for improvement very tightly.</figcaption></figure>
+
+<p>Under the reference, the best rectangle encloses 3.538% of the total probability. Insist on doing well for all three views of detection and the best minimum is 3.364%. With the nine versions of the flight and search it falls to 0.630%. Bring in the broad alternatives and it falls to <strong>0.0577%</strong>.</p>
+
+<p>How much am I paying for the rectangle? Take away the shape constraint. With nine maps I found a selection whose weakest map gives it 2.468297%. Using the same averaging argument, no selection can get above 2.468865%. For twelve, the corresponding figures are 0.507089% and 0.507606%. Here I used a linear programme to propose weights and added a new constraint each time I found a better response to those weights. There is a small gap between what I achieved and the upper limit, so I cannot call either selection optimal.</p>
+
+<p>The nine-map selection comes in 42 pieces. The largest is 350 km². The twelve-map selection comes in 298 pieces. Its largest is 57 km². Only 162 squares are common to the two selections. There is a lot of sailing hidden in that orange bar.</p>
+
+<p>For any of these figures to become a chance of finding wreckage, I would need to model what happens between water entry and the seabed, how much of the chosen area an actual vehicle can see, and how often a recognisable target is missed. I would also have to be right enough about the possibilities I left out. I do not have a small area that survives those questions with high probability.</p>
+
+<h2 id="reading"><span class="num">07</span>What I would take from the other maps</h2>
+
+<p>From the debris example I would keep the insistence on asking whether a piece reached a coast <em>before</em> the recorded date. From the two survey reconstructions I would keep the detail on the instrument types and the care over how much of a coarse square a fine survey covers. From the flight viewer I would keep the ability to see which individual paths made a place bright. I also want the rather unglamorous ability to copy a row and verify that nothing happens.</p>
+
+<p>There is a limit to what this sort of comparison can establish. I have read and reimplemented particular calculations at the linked versions. I have not run four complete investigations on a known wreck and scored the answers blind. The useful difference I can demonstrate here is the ability to keep the evidence fixed while changing one decision, and to save the before and after maps. That exposed a shortcut in my own flight model I would have been happy to miss.</p>
+
+<p>The <a href="mh370-case-study-part-3.html#distance-lab">distance experiment</a> and the <a href="mh370-case-study-part-4.html#voyage-lab">ship experiment</a> let you do that in the browser for the recent search. The local ABYSSAL study also contains the flight alternatives, whole probability arrays, the selection masks and the checks on the last square. <a href="../contact.html">Enquire about the research files</a> if you would like to audit them or try a different set of weights. The full-resolution case stays off this page.</p>
+
+<p>That brings me back to the piece of wing found on Réunion. If I am going to let it change the map, I want to know how often the sea can take two objects that start within sight of each other and put them hundreds of kilometres apart. For that I went looking for pairs of objects we actually watched drift.</p>
+
+<nav data-mh-series class="ms-parts ms-bottom" aria-label="MH370 series at end"><a class="ms-brand" href="index.html#mh370-series">THE MH370 INVESTIGATION</a><a href="mh370-case-study.html">01 · First map</a><a href="mh370-case-study-part-2.html">02 · Sonar and probability</a><a href="mh370-case-study-part-3.html">03 · Ocean Infinity</a><a href="mh370-case-study-part-4.html">04 · Following the ship</a><a href="mh370-case-study-part-5.html" aria-current="page">05 · Testing the models</a></nav>
+
+      </article>
+      <div></div>
+    </div>
+  </main>
+  <footer class="foot">
+    <div class="in">
+      <div>
+        <b>Rory Millard</b>
+        <span>ABYSSAL is a research workbench by Rory Millard: Bayesian search and physical signal extraction.</span>
+      </div>
+      <nav aria-label="Footer">
+        <a href="../projects.html">Work</a>
+        <a href="../nozzle-optimisation/index.html">GPPS Paper</a>
+        <a href="../orbital/index.html">Orbital</a>
+        <a href="../abyssal/index.html">ABYSSAL</a>
+        <a href="../writing.html">Writing</a>
+        <a href="../methodology.html">Methodology</a>
+        <a href="../about.html">About</a>
+        <a href="mailto:j7yma3egrrm9nxaa.16ls4@aleeas.com">Email</a>
+        <a href="https://www.linkedin.com/in/rorymillard1/" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

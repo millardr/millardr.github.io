@@ -119,6 +119,13 @@
   "theme": "abyssal"
  },
  {
+  "slug": "abyssal-mh370-case-study-part-5",
+  "title": "MH370, Part 5 · How much does a model decide? | Rory Millard",
+  "desc": "Four open models, a missing 97 seconds and a test of how much ground survives a change of mind.",
+  "kicker": "ABYSSAL · MH370 · Part 5",
+  "theme": "abyssal"
+ },
+ {
   "slug": "abyssal-mh370-case-study",
   "title": "MH370 inside ABYSSAL: from an empty map to a 2,600 km² target",
   "desc": "A complete, progressive reconstruction of the search for Malaysia Airlines flight 370 inside ABYSSAL's ordinary workbench: every public dataset with receipts, every engine including the ones that failed, satellite rings, a calibrated Boeing 777 fuel model, 155,000 manoeuvring flights, debris drift, barnacle temperatures, hydrophones, seismometers, sonar mosaics, satellites and altimeters, fused into one auditable probability map.",
@@ -203,17 +210,31 @@
   "theme": "orbital-ice"
  },
  {
-  "slug": "orbital-06-holding-the-sky-hostage",
-  "title": "Holding the Sky Hostage · The Magnetic Bottle, Part II · Rory Millard",
-  "desc": "Part II of The Magnetic Bottle: five new quantitative models testing inspection ambiguity, graded-Z spacecraft survivability, an 80-cell dipole search for a China-safe regime, a 24-ordering Shapley decomposition of Western space resilience, and a Bayesian OSINT discriminator.",
-  "kicker": "Orbital Atlas · Chapter V, Part II",
+  "slug": "orbital-06-sputnik-s-catalog",
+  "title": "Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard",
+  "desc": "An open-source orbital forensics investigation into Sputnik-S and its precursor Cosmos 2553 (NORAD 51511), built directly on 12,926 live CelesTrak active satellites and NOAA Solar Cycle 25 measurements.",
+  "kicker": "Project Sputnik-S · Part I",
   "theme": "orbital-ice"
  },
  {
-  "slug": "orbital-07-osint-forensics",
-  "title": "Five Ways to Read a Satellite From the Ground · The Magnetic Bottle, Part III · Rory Millard",
-  "desc": "Testing five counter-intuitive open-source physics streams for inferring what an anomalous high-LEO spacecraft is, what it does, how it works, and why it is there: commercial EO salt-noise stacking, SRP and polhode mass tomography, eclipse thermal inertia, SatNOGS oscillator drift vs GNSS-RO wakes, and inverse RPO dwell-time tomography.",
-  "kicker": "Orbital Atlas · Chapter V, Part III",
+  "slug": "orbital-07-sputnik-s-geiger-and-sunlight",
+  "title": "Project Sputnik-S, Part II · Salt Noise, Sunlight, and Tumble · Rory Millard",
+  "desc": "OSINT Streams 1 and 2: testing whether commercial EO satellites can be stacked as a distributed Geiger counter via despiking-filter inversion, and weighing Cosmos 2553 / Sputnik-S from zero-drag SRP eccentricity drift and rigid-body polhode light curves.",
+  "kicker": "Project Sputnik-S · Part II",
+  "theme": "orbital-ice"
+ },
+ {
+  "slug": "orbital-08-sputnik-s-shadow-and-watchers",
+  "title": "Project Sputnik-S, Part III · Shadow, Carrier, and Watchers · Rory Millard",
+  "desc": "OSINT Streams 3, 4, and 5: 35-minute eclipse cooling ODEs and polymer heat-capacity tells, SatNOGS 2.2 GHz eclipse oscillator drift vs GNSS-RO plasma wakes, and inverse RPO R^4 dwell-time tomography.",
+  "kicker": "Project Sputnik-S · Part III",
+  "theme": "orbital-ice"
+ },
+ {
+  "slug": "orbital-09-sputnik-s-architecture-and-coercion",
+  "title": "Project Sputnik-S, Part IV · Architecture, Dipole Trap, and Coercion · Rory Millard",
+  "desc": "Reverse-engineering what is technologically possible for Sputnik-S: graded-Z shielding, Soyuz-2.1b mass closure, China's 0/55 dipole trap, a 24-ordering Shapley audit of Western resilience, Schelling's breakeven p*, Bayesian OSINT posteriors, and six falsifiable 2026-2031 predictions.",
+  "kicker": "Project Sputnik-S · Part IV",
   "theme": "orbital-ice"
  },
  {
