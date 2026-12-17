@@ -49,9 +49,9 @@ def fonts(theme: str, depth: str = "") -> str:
     """Self-hosted fonts (assets/fonts, Latin subsets): no request leaves the site, so readers are not
     tracked by a font CDN and nothing waits on a third-party connection. The main text face is preloaded."""
     pre = ["inter-normal-latin-6ab57b19.woff2", "newsreader-normal-latin-f24c3215.woff2"]
-    if theme in ("site", "mdo") or theme.startswith("orbital-"):
+    if theme in ("site", "mdo", "sputnik") or theme.startswith("orbital-"):
         pre.append("newsreader-italic-latin-97c9a2c1.woff2")
-    if theme == "mdo" or theme.startswith("orbital-"):
+    if theme in ("mdo", "sputnik") or theme.startswith("orbital-"):
         pre.append("jetbrains-mono-normal-latin-0a7197f9.woff2")
     links = "".join(f'<link rel="preload" href="{depth}assets/fonts/{f}" as="font" type="font/woff2" crossorigin>\n  ' for f in pre)
     return links + f'<link rel="stylesheet" href="{depth}assets/fonts/fonts.css">'
@@ -76,6 +76,7 @@ THEME_KEY = {
     "orbital-rf": "theme-orbital-rf",
     "orbital-kessler": "theme-orbital-kessler",
     "orbital-ice": "theme-orbital-ice",
+    "sputnik": "theme-sputnik",
 }
 THEME_DEFAULT = {
     "site": "",
@@ -84,6 +85,7 @@ THEME_DEFAULT = {
     "orbital-rf": "dark",
     "orbital-kessler": "dark",
     "orbital-ice": "light",
+    "sputnik": "light",
 }
 
 
@@ -104,10 +106,12 @@ def theme_of(out: str) -> str:
         return "orbital-rf"
     if out == "orbital/02-where-space-breaks.html":
         return "orbital-kessler"
-    if out in ("orbital/03-bullets-of-steel-and-ice.html", "orbital/04-ice-bullets.html", "orbital/05-the-magnetic-bottle.html",
-               "orbital/06-sputnik-s-catalog.html", "orbital/07-sputnik-s-geiger-and-sunlight.html",
-               "orbital/08-sputnik-s-shadow-and-watchers.html", "orbital/09-sputnik-s-architecture-and-coercion.html"):
+    if out in ("orbital/03-bullets-of-steel-and-ice.html", "orbital/04-ice-bullets.html"):
         return "orbital-ice"
+    if out in ("orbital/05-the-magnetic-bottle.html", "orbital/06-sputnik-s-catalog.html",
+               "orbital/07-sputnik-s-geiger-and-sunlight.html", "orbital/08-sputnik-s-shadow-and-watchers.html",
+               "orbital/09-sputnik-s-architecture-and-coercion.html"):
+        return "sputnik"
     return "site"
 
 
@@ -391,6 +395,31 @@ def head(title: str, desc: str, image: str, depth: str, maths: bool = True, them
         color = ('<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">\n'
                  '  <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)">')
     icon = "favicon.svg" if theme == "abyssal" else "rm.svg"
+    if theme == "sputnik":
+        css = f'<link rel="stylesheet" href="{depth}assets/sputnik-s.css">'
+        extra_js = ""
+        for item in extras or []:
+            if item.endswith(".css") and item != "sputnik-s.css":
+                css += f'\n  <link rel="stylesheet" href="{depth}assets/{item}">'
+            elif item.endswith(".js"):
+                extra_js += f'\n  <script defer src="{depth}assets/{item}"></script>'
+        color = ('<meta name="theme-color" content="#F5F2EA" media="(prefers-color-scheme: light)">\n'
+                 '  <meta name="theme-color" content="#141619" media="(prefers-color-scheme: dark)">')
+        return f"""<!doctype html>
+<html lang="en" class="sputnik">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  {seo_block(seo) if seo else f'<meta property="og:image" content="{SITE}/assets/abyssal/{image}">'}
+  {color}
+  <link rel="icon" href="{depth}assets/rm.svg" type="image/svg+xml">
+  {theme_boot(theme)}
+  {fonts(theme, depth)}
+  {katex(depth) if maths else ''}
+  {css}{extra_js}
+</head>"""
     css = f'<link rel="stylesheet" href="{depth}assets/series.css">'
     if theme == "site":
         css += f'\n  <link rel="stylesheet" href="{depth}assets/site.css">'
@@ -814,6 +843,111 @@ def render_page(meta: dict, body: str, parts: list[dict]) -> str:
     layout = meta.get("layout", "page")
     crumb = meta.get("crumb", "")
     theme = theme_of(out)
+    if theme == "sputnik":
+        sp_chapters = [
+            ("orbital/05-the-magnetic-bottle.html", "I · The Magnetic Bottle"),
+            ("orbital/06-sputnik-s-catalog.html", "II · The 2,000 km Orbit"),
+            ("orbital/07-sputnik-s-geiger-and-sunlight.html", "III · Incidental Sensors"),
+            ("orbital/08-sputnik-s-shadow-and-watchers.html", "IV · Shadow & Signal"),
+            ("orbital/09-sputnik-s-architecture-and-coercion.html", "V · Archives & Limits"),
+        ]
+        ch_links = "".join(
+            f'<a href="{depth}{href}"{" aria-current=\"page\"" if href == out else ""}>{lbl}</a>'
+            for href, lbl in sp_chapters
+        )
+        words = len(re.sub(r"<[^>]+>", " ", body).split())
+        read_min = max(4, round(words / 220))
+        chapter_label = meta.get("chapter_label", "Project Sputnik-S")
+        lead_html = ""
+        if meta.get("lead_img"):
+            lead_html = (
+                f'<figure class="sp-lead-fig">'
+                f'<img src="{depth}{meta["lead_img"]}" alt="{html.escape(meta.get("lead_alt", ""))}" fetchpriority="high">'
+                f'<figcaption>{meta.get("lead_cap", "")}</figcaption>'
+                f'</figure>'
+            )
+        sp_html = f"""
+<body>
+  <a class="sp-skip" href="#main">Skip to article</a>
+  <div class="sp-progress" aria-hidden="true"><span></span></div>
+  <header class="sp-topbar">
+    <div class="sp-topbar-in">
+      <div class="sp-topbar-left">
+        <a class="sp-home" href="{depth}index.html">&larr; Rory Millard</a>
+        <span class="sp-sep" aria-hidden="true">/</span>
+        <a class="sp-parent" href="{depth}orbital/index.html">Orbital Atlas</a>
+      </div>
+      <div class="sp-topbar-right">
+        <a href="{depth}writing.html">Writing</a>
+        <button class="sp-theme-btn" id="spThemeBtn" type="button" aria-label="Toggle light and dark theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <header class="sp-opening">
+    <div class="sp-opening-in">
+      <p class="sp-eyebrow">{chapter_label}</p>
+      <h1 class="sp-title">{meta.get("h1", meta["title"])}</h1>
+      <p class="sp-intro">{fill(meta.get("dek", ""), parts, depth)}</p>
+      <div class="sp-byline">
+        <span>Rory Millard</span>
+        <span aria-hidden="true">&middot;</span>
+        <time datetime="2026-12-17">December 2026</time>
+        <span aria-hidden="true">&middot;</span>
+        <span>{read_min} min read</span>
+      </div>
+      {lead_html}
+    </div>
+  </header>
+
+  <nav class="sp-chap-strip" aria-label="Project Sputnik-S chapters">
+    <div class="sp-chap-in">{ch_links}</div>
+  </nav>
+
+  <main id="main" class="sp-article">
+{fill(body, parts, depth)}
+  </main>
+
+  <footer class="sp-footer">
+    <div class="sp-footer-in">
+      <div><strong>Project Sputnik-S</strong> &middot; Independent scientific investigation by Rory Millard</div>
+      <nav aria-label="Footer">
+        <a href="{depth}orbital/index.html">Orbital Atlas</a>
+        <a href="{depth}writing.html">Writing</a>
+        <a href="{depth}methodology.html">Methodology</a>
+        <a href="{depth}about.html">About</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (function(){{
+      var btn = document.getElementById('spThemeBtn');
+      var root = document.documentElement;
+      function sync(){{ btn.textContent = root.dataset.theme === 'dark' ? 'Paper' : 'Dark'; }}
+      sync();
+      btn.addEventListener('click', function(){{
+        var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try {{ localStorage.setItem('theme-sputnik', next); }} catch(e){{}}
+        sync();
+      }});
+      var bar = document.querySelector('.sp-progress span');
+      window.addEventListener('scroll', function(){{
+        var h = document.documentElement;
+        bar.style.width = ((h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100).toFixed(2) + '%';
+      }}, {{passive: true}});
+      document.addEventListener('DOMContentLoaded', function(){{
+        if (window.renderMathInElement) {{
+          renderMathInElement(document.body, {{delimiters:[{{left:'\\\\[',right:'\\\\]',display:true}},{{left:'\\\\(',right:'\\\\)',display:false}}]}});
+        }}
+      }});
+    }})();
+  </script>
+</body>
+</html>"""
+        return responsive(head(meta["title"], meta["desc"], meta.get("image", "demo-live.webp"), depth,
+                               maths=meta.get("maths", True), theme="sputnik", home=False,
+                               seo=page_seo(meta, parts), extras=meta.get("assets")) + sp_html)
     if layout == "home":
         main = f'\n  <main id="main">{fill(body, parts, depth)}\n  </main>'
         hero = ""

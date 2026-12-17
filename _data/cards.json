@@ -204,38 +204,38 @@
  },
  {
   "slug": "orbital-05-the-magnetic-bottle",
-  "title": "The Magnetic Bottle · Orbital Atlas, Chapter V · Rory Millard",
-  "desc": "Seven sequential physics simulations and six decades of Cold War space history testing what a Russian orbital nuclear weapon can and cannot do: prompt flash Monte Carlo, orbital ABM, nuclear-reactor jamming, fission-beta trapping, Cosmos 2553, Kessler ODE coupling, and VLF remediation.",
-  "kicker": "Orbital Atlas · Chapter V",
-  "theme": "orbital-ice"
+  "title": "The Magnetic Bottle · Project Sputnik-S, Chapter I · Rory Millard",
+  "desc": "Starting from the 1958–1962 archival record and vacuum physics, testing which physical mechanisms could credibly explain a space-based nuclear anti-satellite programme.",
+  "kicker": "Project Sputnik-S · Chapter I",
+  "theme": "sputnik"
  },
  {
   "slug": "orbital-06-sputnik-s-catalog",
-  "title": "Project Sputnik-S, Part I · The Ghost at 2,000 Kilometres · Rory Millard",
-  "desc": "An open-source orbital forensics investigation into Sputnik-S and its precursor Cosmos 2553 (NORAD 51511), built directly on 12,926 live CelesTrak active satellites and NOAA Solar Cycle 25 measurements.",
-  "kicker": "Project Sputnik-S · Part I",
-  "theme": "orbital-ice"
+  "title": "The Satellite Nobody Can Explain · Project Sputnik-S, Chapter II · Rory Millard",
+  "desc": "Examining the publicly tracked Cosmos 2553 spacecraft (NORAD 51511) against 13,006 live CelesTrak spacecraft, civilian BSTAR controls, and NOAA Solar Cycle 25 records.",
+  "kicker": "Project Sputnik-S · Chapter II",
+  "theme": "sputnik"
  },
  {
   "slug": "orbital-07-sputnik-s-geiger-and-sunlight",
-  "title": "Project Sputnik-S, Part II · Salt Noise, Sunlight, and Tumble · Rory Millard",
-  "desc": "OSINT Streams 1 and 2: testing whether commercial EO satellites can be stacked as a distributed Geiger counter via despiking-filter inversion, and weighing Cosmos 2553 / Sputnik-S from zero-drag SRP eccentricity drift and rigid-body polhode light curves.",
-  "kicker": "Project Sputnik-S · Part II",
-  "theme": "orbital-ice"
+  "title": "Incidental Sensors and Sunlight · Project Sputnik-S, Chapter III · Rory Millard",
+  "desc": "Testing whether commercial Earth-observation cameras or multi-year solar radiation pressure perturbations can reveal what Cosmos 2553 carries—and where both methods hit hard physical limits.",
+  "kicker": "Project Sputnik-S · Chapter III",
+  "theme": "sputnik"
  },
  {
   "slug": "orbital-08-sputnik-s-shadow-and-watchers",
-  "title": "Project Sputnik-S, Part III · Shadow, Carrier, and Watchers · Rory Millard",
-  "desc": "OSINT Streams 3, 4, and 5: 35-minute eclipse cooling ODEs and polymer heat-capacity tells, SatNOGS 2.2 GHz eclipse oscillator drift vs GNSS-RO plasma wakes, and inverse RPO R^4 dwell-time tomography.",
-  "kicker": "Project Sputnik-S · Part III",
-  "theme": "orbital-ice"
+  "title": "Shadow, Signal, and Silence · Project Sputnik-S, Chapter IV · Rory Millard",
+  "desc": "Testing eclipse thermal balance, S-band oscillator drift, GNSS radio-occultation plasma wakes, and public proximity tracking—and showing strictly where indirect observation stops.",
+  "kicker": "Project Sputnik-S · Chapter IV",
+  "theme": "sputnik"
  },
  {
   "slug": "orbital-09-sputnik-s-architecture-and-coercion",
-  "title": "Project Sputnik-S, Part IV · 1962 Archives, Dipole Traps, and the Information Ceiling · Rory Millard",
-  "desc": "Comparing 1962-1963 Starfish Prime archival flux measurements against modern LEO shells, testing China's 0-of-55 dipole coupling trap, running a 24-order Shapley audit of Western resilience, and exposing 'The Dishonest Ensemble' in intelligence reporting.",
-  "kicker": "Project Sputnik-S · Part IV",
-  "theme": "orbital-ice"
+  "title": "Archives, Resilience, and the Information Ceiling · Project Sputnik-S, Chapter V · Rory Millard",
+  "desc": "Comparing published 1962 Starfish Prime measurements against simplified belt models, testing dipole coupling across 2026 constellations, running a 24-ordering Shapley resilience audit, and auditing correlated intelligence reporting.",
+  "kicker": "Project Sputnik-S · Chapter V",
+  "theme": "sputnik"
  },
  {
   "slug": "orbital-index",
