@@ -105,14 +105,14 @@
         <span aria-hidden="true">&middot;</span>
         <time datetime="2026-12-17">December 2026</time>
         <span aria-hidden="true">&middot;</span>
-        <span>9 min read</span>
+        <span>14 min read</span>
       </div>
     </div>
     <div class="sp-lead-wrap"><figure class="sp-lead-fig"><img src="../assets/sputnik-s/ch2_01_catalog_orbit_map.webp" alt="Inclination versus mean altitude scatter plot of more than 12,800 active LEO spacecraft downloaded from CelesTrak on 16 December 2026, showing Cosmos 2553 isolated at 1,997 km and 67.1 degrees." fetchpriority="high"><figcaption>Mean orbital altitude and inclination for over 12,800 active low-Earth-orbit spacecraft downloaded from eleven CelesTrak operational groups on 16 December 2026. Commercial broadband and Earth-observation fleets cluster below 1,250 km; between 1,600 and 2,300 km, only two civilian science spacecraft are tracked alongside Cosmos 2553. Observation: CelesTrak GP catalogue.</figcaption></figure></div>
   </header>
 
   <main id="main" class="sp-article">
-<p class="lead">On 5 February 2022, a Soyuz-2.1v rocket lifted off from Plesetsk Cosmodrome in northern Russia and placed a spacecraft designated <strong>Cosmos 2553</strong> (NORAD <code>51511</code>, international designator <code>2022-011A</code>) into a nearly circular orbit at 1,993 by 2,000 kilometres, inclined at 67.09 degrees.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<p class="lead">On 5 February 2022 at 07:00 UTC, a <strong>Soyuz-2.1a</strong> rocket with a <strong>Fregat</strong> upper stage lifted off from Site 43/4 at Plesetsk Cosmodrome in northern Russia and placed a spacecraft designated <strong>Cosmos 2553</strong> (NORAD <code>51511</code>, international designator <code>2022-011A</code>, catalogued in open launch logs as <em>Neitron No. 1</em>) into a nearly circular orbit at 1,992 by 1,999 kilometres, inclined at 67.09 degrees.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup> Immediately after spacecraft separation, the Fregat upper stage fired a same-day disposal burn and re-entered the atmosphere within roughly one and a half orbits—leaving Cosmos 2553 alone at 2,000 kilometres with no derelict rocket body beside it.</p>
 
 <p>For two years the launch attracted little attention outside specialist tracking circles. Then, in February 2024, U.S. officials publicly disclosed intelligence concerns regarding a Russian space-based anti-satellite capability under development.<sup class="cite"><a href="#ref-2">[2]</a></sup> Over the following two years, a tangle of official statements, anonymous briefings, commercial radar observations, and European broadcast reports turned Cosmos 2553 into the focal point of an international nuclear-space controversy.</p>
 
@@ -136,9 +136,9 @@
     <tbody>
       <tr>
         <td>5 Feb 2022</td>
-        <td>Public launch &amp; CelesTrak GP/SATCAT<sup class="cite"><a href="#ref-1">[1]</a></sup></td>
+        <td>Public launch, CelesTrak GP/SATCAT &amp; GCAT<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup></td>
         <td>Direct observation</td>
-        <td>Soyuz-2.1v launches NORAD <code>51511</code> (<code>2022-011A</code>) from Plesetsk into 1,993 × 2,000 km at 67.09°.</td>
+        <td>Soyuz-2.1a/Fregat launches NORAD <code>51511</code> (<code>2022-011A</code>, <em>Neitron No. 1</em>, mfg. ISS Reshetnev, est. ~2,000 kg) from Plesetsk Site 43/4 into 1,992 × 1,999 km at 67.09°. Fregat deorbits same day.</td>
       </tr>
       <tr>
         <td>15 Feb 2024</td>
@@ -153,10 +153,10 @@
         <td>Links Cosmos 2553 to component R&amp;D for Russia’s nuclear ASAT programme while explicitly stating Cosmos 2553 does <em>not</em> carry a nuclear weapon. Syndicated repeats across outlets trace back to this same U.S. assessment.</td>
       </tr>
       <tr>
-        <td>25 Apr 2025</td>
-        <td>LeoLabs &amp; Slingshot Aerospace (via <em>Reuters</em>)<sup class="cite"><a href="#ref-4">[4]</a></sup></td>
+        <td>May &amp; Nov 2024 (pub. Apr 2025)</td>
+        <td>Slingshot Aerospace &amp; LeoLabs (via <em>Reuters</em>)<sup class="cite"><a href="#ref-4">[4]</a></sup></td>
         <td>Independent commercial SDA observation</td>
-        <td>Doppler radar and optical photometry indicate Cosmos 2553 appears to have lost attitude control and begun tumbling—a genuinely independent physical observation, though unable to identify the cause of failure.</td>
+        <td>Slingshot detected initial optical brightness irregularities in <strong>May 2024</strong>; LeoLabs Doppler radar detected errant motion in <strong>November 2024</strong> and assessed high-confidence tumbling by December 2024.</td>
       </tr>
       <tr>
         <td>23 Nov 2026</td>
@@ -209,7 +209,53 @@
   </div>
 </details>
 
-<h2 id="bstar"><span class="ch-num">03</span>The negative BSTAR clue—and why a control test overturned it</h2>
+<p>To check whether that emptiness is merely an artefact of sampling eleven CelesTrak groups, I downloaded Jonathan McDowell’s complete <strong>General Catalog of Artificial Space Objects (GCAT)</strong>—all <code>70,000</code> space objects ever launched since Sputnik 1 in 1957.<sup class="cite"><a href="#ref-8">[8]</a></sup> Across the entire history of spaceflight, 420 catalogued objects remain in orbit between 1,600 and 2,400 km (almost all derelict rocket bodies and dead Cold War payloads), of which 30 are listed as active payloads and <strong>only 11 occupy near-circular orbits</strong> (apogee–perigee &lt; 300 km). Ten of those eleven are 28-to-48-year-old Soviet/Russian amateur radio transponders launched between 1978 and 1994 (<code>Kosmos-1045</code>, <code>Radio RS-1</code> through <code>RS-8</code>, and <code>Radio-ROSTO / RS-15</code>). <strong>Cosmos 2553 is the only active near-circular spacecraft launched into the 1,600–2,400 km band by any nation in 32 years.</strong></p>
+
+<p>The complete GCAT catalogue also exposes an overlooked orbital lineage. Filtering every Russian launch from Plesetsk between 2016 and 2025 in the 64°–69° inclination corridor splits cleanly into two families: GLONASS navigation satellites at 64.8° (19,100 km, built by ISS Reshetnev) and Russia’s <strong>Liana electronic-intelligence fleet</strong> (<code>Lotos-S1 No. 805</code> and <code>806</code> plus subsatellites) at <strong>67.15°</strong> (~900 km). Cosmos 2553 flies at <strong>67.09°</strong>—the exact same Plesetsk launch azimuth as the Liana reconnaissance architecture, boosted more than twice as high by its Fregat upper stage. Meanwhile, in our 13,006-satellite live CelesTrak download, the nearest operational neighbour in altitude is <code>GLOBALSTAR M077</code> (NORAD <code>37191</code>, in a 1,836.6 km disposal orbit, 159.9 km below Cosmos 2553—and also carrying negative <code>BSTAR = −0.0003975</code>).</p>
+
+<figure class="sp-fig wide">
+  <img src="../assets/sputnik-s/ch2_real_01_gcat_70k_uniqueness.webp" width="1767" height="903" loading="lazy" alt="Two-panel GCAT audit showing the 27-year gap before Cosmos 2553 among all 11 active near-circular payloads in 1,600-2,400 km on the left, and Russian 64-68 degree Plesetsk launches from 2016 to 2025 on the right.">
+  <figcaption>Left: all 11 near-circular payloads still listed as active in 1,600–2,400 km across all 70,000 objects ever launched since 1957; Cosmos 2553 ended a 27-year gap since Radio-ROSTO (1994). Right: Russian 64°–68° Plesetsk launches (2016–2025), showing Cosmos 2553 sharing the exact 67.1° inclination corridor of Russia’s Lotos-S1 ELINT fleet at twice the altitude. Observation: Jonathan McDowell GCAT (70,000 rows), retrieved 17 December 2026.</figcaption>
+</figure>
+
+<h2 id="frozen"><span class="ch-num">03</span>Three years of real TLEs: a frozen orbit and a +145-metre climb</h2>
+
+<p>A single orbital snapshot cannot tell you how a satellite behaves. To test Cosmos 2553’s actual multi-year dynamics, I retrieved four real NORAD <code>51511</code> Two-Line Element epochs spanning <strong>1,085 days</strong>—from 27 December 2023 (five months <em>before</em> Slingshot’s first anomaly) to 16 December 2026.<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup> Comparing those four real epochs exposes two concrete physical facts that were invisible in a single TLE:</p>
+
+<div class="sp-table-wrap">
+  <table class="sp-table">
+    <caption>Four real NORAD 51511 (Cosmos 2553) TLE epochs spanning 1,085 days (Dec 2023 – Dec 2026).</caption>
+    <thead>
+      <tr>
+        <th>Epoch (UTC)</th>
+        <th class="n">Inc (°)</th>
+        <th class="n">RAAN (°)</th>
+        <th class="n">Ecc (e)</th>
+        <th class="n">ArgP ω (°)</th>
+        <th class="n">Mean Motion n</th>
+        <th class="n">Δa (m)</th>
+        <th class="n">BSTAR</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>2023-12-27 21:18</td><td class="n">67.0933</td><td class="n">276.4071</td><td class="n">0.0004255</td><td class="n">270.9104</td><td class="n">11.32874358</td><td class="n">0.0</td><td class="n">+3.84e-4</td></tr>
+      <tr><td>2026-12-02 11:48</td><td class="n">67.0900</td><td class="n">116.0791</td><td class="n">0.0004108</td><td class="n">269.7436</td><td class="n">11.32845232</td><td class="n">+143.5</td><td class="n">+3.46e-4</td></tr>
+      <tr><td>2026-12-16 12:41</td><td class="n">67.0927</td><td class="n">95.0981</td><td class="n">0.0004161</td><td class="n">269.5840</td><td class="n">11.32844912</td><td class="n">+145.1</td><td class="n">−3.72e-4</td></tr>
+      <tr><td>2026-12-16 21:10</td><td class="n">67.0928</td><td class="n">94.5703</td><td class="n">0.0004162</td><td class="n">269.5932</td><td class="n">11.32844902</td><td class="n">+145.2</td><td class="n">−3.88e-4</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>First, Cosmos 2553 is locked in a deliberate frozen orbit.</strong> Under Earth’s equatorial bulge (\(J_2\)), an unconstrained satellite at \(a = 8,368\text{ km}\) and \(i = 67.09^\circ\) experiences apsidal precession at \(\dot{\omega} = -0.466^\circ/\text{day}\). Over 1,085 days, its argument of perigee \(\omega\) ought to have rotated by <strong>−505.4 degrees</strong>—nearly one and a half full turns. Instead, Cosmos 2553’s observed \(\omega\) shifted by just <strong>−1.32 degrees</strong> (from <code>270.91°</code> to <code>269.59°</code>), while its eccentricity stayed pinned near <code>0.00042</code>. Because \(i = 67.09^\circ\) lies above the critical inclination (\(63.435^\circ\)), Earth’s pear-shaped \(J_3\) harmonic balances \(J_2\) specifically at \(\omega = 270^\circ\) (perigee fixed over the southern hemisphere). Mission designers inject satellites into \(J_2/J_3\) frozen orbits when they want constant altitude over every latitude without burning station-keeping propellant—a standard geometry for radar, altimetry, and long-duration unattended testbeds.</p>
+
+<p><strong>Second, its mean altitude rose by +145.2 metres over those three years.</strong> Between December 2023 and December 2026, mean motion \(n\) decreased from <code>11.32874358</code> to <code>11.32844902 rev/day</code>, corresponding to a semi-major axis increase of <strong>+145.2 metres</strong> (equivalent to \(\Delta v \approx +0.060\text{ m/s}\)). Atmospheric drag can only remove energy and lower an orbit (\(\Delta a &lt; 0\)). A +145-metre gain is far too small for an orbital transfer or rendezvous manoeuvre, yet rules out pure drag decay—pointing either to small momentum-dump / attitude-control thruster pulses before its 2024 failure, propellant venting during the failure, or long-period solar-lunar perturbations. Meanwhile, between 2 December and 16 December 2026 (14.39 days), its ascending node precessed at <strong>−1.49468°/day</strong>—matching pure \(J_2\) theory (<code>−1.49533°/day</code>) to <strong>0.04%</strong>—while its SGP4 <code>BSTAR</code> flipped sign completely from <code>+3.46e-4</code> to <code>−3.88e-4</code>.</p>
+
+<figure class="sp-fig wide">
+  <img src="../assets/sputnik-s/ch2_real_02_tle_frozen_orbit.webp" width="1717" height="888" loading="lazy" alt="Two-panel real TLE audit showing Cosmos 2553's argument of perigee locked near 270 degrees over 1,085 days versus -505.4 degrees unfrozen J2 drift on the left, and its +145.2 m semi-major axis increase and 14-day BSTAR flip on the right.">
+  <figcaption>Left: Cosmos 2553’s observed argument of perigee \(\omega\) across 1,085 days (shift −1.32° near 270°) versus unconstrained \(J_2\) precession (−505.4°), confirming a deliberate \(J_2/J_3\) frozen orbit. Right: observed +145.2 m mean semi-major axis increase (\(\Delta v \approx +0.06\text{ m/s}\)) and 14-day SGP4 <code>BSTAR</code> sign reversal. Observations: NORAD 51511 TLEs (Dec 2023 – Dec 2026).</figcaption>
+</figure>
+
+<h2 id="bstar"><span class="ch-num">04</span>The negative BSTAR clue—and why a control test overturned it</h2>
 
 <p>Cosmos 2553’s live GP record from 16 December 2026 contains an eye-catching number: <code>BSTAR = −0.00037158</code>.<sup class="cite"><a href="#ref-1">[1]</a></sup> In the SGP4 propagator, <code>BSTAR</code> is a pseudo-ballistic drag parameter. Because atmospheric drag always removes orbital energy, satellites flying through real air at 450–550 km almost always carry positive <code>BSTAR</code> values. In an earlier draft of this investigation, I treated Cosmos 2553’s negative value as a distinctive signature worth highlighting on its own.</p>
 
@@ -235,9 +281,18 @@
   <p class="sp-lab-limit"><b>What this interaction does not establish:</b> Single-epoch <code>BSTAR</code> values cannot measure spacecraft mass or area-to-mass ratio directly; doing so requires multi-month historical ephemeris fitting, which is examined in Chapter III.</p>
 </section>
 
-<h2 id="proton"><span class="ch-num">04</span>The inner proton belt and Solar Cycle 25</h2>
+<h2 id="proton"><span class="ch-num">05</span>The inner proton belt, Solar Cycle 25, and the May 2024 G5 storm</h2>
 
-<p>Why would any operator deliberately place a spacecraft into a nearly empty 2,000 km band? One widely discussed physical factor is the natural inner Van Allen proton belt. In the steady-state NASA AP-8 trapped-proton model behind 2 mm of aluminium shielding, annual ionising dose rises from roughly 1.1–1.5 krad/yr at Starlink’s 473–550 km shells to approximately <strong>73 krad/yr</strong> at 2,000 km.<sup class="cite"><a href="#ref-6">[6]</a></sup> Over the roughly three years between Cosmos 2553’s launch in February 2022 and its reported loss of attitude control in April 2025, that steady-state model implies an accumulated dose near <strong>220 krad</strong>—a total dose that would take more than a century at 550 km.</p>
+<p>Why would any operator deliberately place a frozen-orbit spacecraft into an empty 2,000 km band? One widely discussed physical factor is the natural inner Van Allen proton belt. In the steady-state NASA AP-8 trapped-proton model behind 2 mm of aluminium shielding, annual ionising dose rises from roughly 1.1–1.5 krad/yr at Starlink’s 473–550 km shells to approximately <strong>73 krad/yr</strong> at 2,000 km.<sup class="cite"><a href="#ref-6">[6]</a></sup> Over the roughly two and a half years between launch in February 2022 and its 2024 loss of attitude control, that steady-state model implies an accumulated proton dose near <strong>170–200 krad</strong>—more than a century’s worth of exposure at 550 km.</p>
+
+<p>Steady-state protons, however, are only half the story. To test what space weather Cosmos 2553 actually flew through, I downloaded the complete <strong>GFZ Potsdam daily planetary \(K_p\), \(A_p\), and \(F_{10.7}\) archive</strong> covering every single day of Cosmos 2553’s <strong>1,776-day flight</strong> (5 February 2022 to 16 December 2026) and paired it with Cosmos 2553’s exact \(J_2\)-precessing eclipse calendar.<sup class="cite"><a href="#ref-10">[10]</a></sup></p>
+
+<p>The alignment with commercial space-tracking dates is striking. Across all 1,776 days of Cosmos 2553’s mission, there was <strong>exactly one G5 (\(K_p = 9.0\), \(A_p = 271\)) geomagnetic superstorm</strong>: the <strong>10–11 May 2024 Gannon superstorm</strong>—the strongest geomagnetic storm in 21 years, which injected a temporary multi-MeV radiation belt into the Van Allen slot region. May 2024 is the <strong>exact month Slingshot Aerospace first detected anomalous optical brightness and tumbling on Cosmos 2553</strong> (while the satellite was cycling through 29.5-minute eclipses every 127 minutes). Five months later, the <strong>10–11 October 2024 G4 severe storm</strong> (\(K_p = 8.67\), \(A_p = 116\), the fifth-strongest storm day of the entire mission) struck just weeks before <strong>LeoLabs confirmed high-confidence tumbling in November 2024</strong>. Temporal coincidence cannot prove causation without onboard telemetry—an independent reaction-wheel or power-bus fault remains possible—but as Chapter IV’s tilted-dipole calculation shows, Cosmos 2553’s 67.09° inclination carries it directly through the outer electron belt on every single orbit, exposing it squarely to both storms.</p>
+
+<figure class="sp-fig wide">
+  <img src="../assets/sputnik-s/ch2_real_03_gfz_storm_timeline.webp" width="1701" height="1008" loading="lazy" alt="Two-panel 1,776-day timeline from Feb 2022 to Dec 2026 showing daily GFZ Potsdam planetary Ap geomagnetic index on top and Cosmos 2553's exact J2-precessing eclipse duration on bottom, marking the May 2024 G5 storm and Oct 2024 G4 storm.">
+  <figcaption>Top: daily planetary \(A_p\) index across all 1,776 days of Cosmos 2553’s flight (5 Feb 2022 – 16 Dec 2026), highlighting the sole G5 superstorm (10–11 May 2024, \(A_p = 271\), exact month of Slingshot’s initial anomaly) and the 10–11 Oct 2024 G4 storm (\(A_p = 116\), weeks before LeoLabs’ Nov 2024 tumbling confirmation). Bottom: exact \(J_2\)-precessing umbra duration per orbit (543 full-sunlight days, 30.6% of mission). Observations: GFZ Potsdam; eclipse geometry anchored to NORAD 51511 TLEs.</figcaption>
+</figure>
 
 <figure class="sp-fig wide">
   <img src="../assets/sputnik-s/ch2_03_proton_belt_model.webp" width="1600" height="720" loading="lazy" alt="Modelled AP-8 steady-state annual proton dose behind 2 mm aluminium from 350 to 2,800 km with an illustrative uncertainty band.">
@@ -266,6 +321,9 @@
     <li id="ref-5">WDR, NDR &amp; <em>Süddeutsche Zeitung</em> broadcast reporting on an alleged Russian nuclear satellite programme referred to as “Sputnik-S” (23 November 2026; denied by Moscow; unverified by public orbital telemetry).</li>
     <li id="ref-6">Sawyer, D. M. &amp; Vette, J. I., <em>AP-8 Trapped Proton Environment for Solar Maximum and Solar Minimum</em>, NASA-TM-X-72605 (1976).</li>
     <li id="ref-7">NOAA Space Weather Prediction Center, <em>Observed Solar Cycle Indices</em> (1749–2026, 3,335 monthly records), retrieved 16 December 2026 from <a href="https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json">services.swpc.noaa.gov</a> (public domain).</li>
+    <li id="ref-8">McDowell, J. C., <em>General Catalog of Artificial Space Objects (GCAT)</em>, <code>satcat.tsv</code> (70,000 rows) and <code>launchlog.tsv</code>, retrieved 17 December 2026 from <a href="https://planet4589.org/space/gcat/">planet4589.org/space/gcat/</a> (CC BY 4.0).</li>
+    <li id="ref-9">Historical NORAD 51511 TLE epoch <code>2023-12-27T21:18:18Z</code> retrieved via TLE API (<a href="https://tle.ivanstanojevic.me/api/tle/51511">tle.ivanstanojevic.me/api/tle/51511</a>) and public <code>2026-12-02</code> / <code>2026-12-16</code> CelesTrak GP epochs.</li>
+    <li id="ref-10">Matzka, J. et al., GFZ German Research Centre for Geosciences, <em>Definitive Planetary Kp, Ap, and F10.7 Indices (1932–2026)</em>, retrieved 17 December 2026 from <a href="https://kp.gfz-potsdam.de/app/files/Kp_ap_Ap_SN_F107_since_1932.txt">kp.gfz-potsdam.de</a> (CC BY 4.0).</li>
   </ol>
 </section>
 
@@ -283,7 +341,7 @@
           <a href="../orbital/sputnik-s.html">Overview &amp; evidence summary &rarr;</a>
         </div>
         <ol class="sp-toc-list">
-          <li><a href="../orbital/05-the-magnetic-bottle.html"><span class="sp-toc-rm">I</span><span class="sp-toc-title">The Magnetic Bottle</span><span class="sp-toc-time">28 min</span></a></li><li><a href="../orbital/06-sputnik-s-catalog.html" aria-current="page"><span class="sp-toc-rm">II</span><span class="sp-toc-title">The Satellite Nobody Can Explain</span><span class="sp-toc-time">9 min</span></a></li><li><a href="../orbital/07-sputnik-s-geiger-and-sunlight.html"><span class="sp-toc-rm">III</span><span class="sp-toc-title">Incidental Sensors and Sunlight</span><span class="sp-toc-time">6 min</span></a></li><li><a href="../orbital/08-sputnik-s-shadow-and-watchers.html"><span class="sp-toc-rm">IV</span><span class="sp-toc-title">Shadow, Signal, and Silence</span><span class="sp-toc-time">4 min</span></a></li><li><a href="../orbital/09-sputnik-s-architecture-and-coercion.html"><span class="sp-toc-rm">V</span><span class="sp-toc-title">Archives, Resilience, and the Information Ceiling</span><span class="sp-toc-time">7 min</span></a></li>
+          <li><a href="../orbital/05-the-magnetic-bottle.html"><span class="sp-toc-rm">I</span><span class="sp-toc-title">The Magnetic Bottle</span><span class="sp-toc-time">28 min</span></a></li><li><a href="../orbital/06-sputnik-s-catalog.html" aria-current="page"><span class="sp-toc-rm">II</span><span class="sp-toc-title">The Satellite Nobody Can Explain</span><span class="sp-toc-time">14 min</span></a></li><li><a href="../orbital/07-sputnik-s-geiger-and-sunlight.html"><span class="sp-toc-rm">III</span><span class="sp-toc-title">Incidental Sensors and Sunlight</span><span class="sp-toc-time">6 min</span></a></li><li><a href="../orbital/08-sputnik-s-shadow-and-watchers.html"><span class="sp-toc-rm">IV</span><span class="sp-toc-title">Shadow, Signal, and Silence</span><span class="sp-toc-time">5 min</span></a></li><li><a href="../orbital/09-sputnik-s-architecture-and-coercion.html"><span class="sp-toc-rm">V</span><span class="sp-toc-title">Archives, Resilience, and the Information Ceiling</span><span class="sp-toc-time">7 min</span></a></li>
         </ol>
       </div>
     </div>
