@@ -105,7 +105,7 @@
         <span aria-hidden="true">&middot;</span>
         <time datetime="2026-12-17">December 2026</time>
         <span aria-hidden="true">&middot;</span>
-        <span>10 min read</span>
+        <span>12 min read</span>
       </div>
     </div>
     <div class="sp-lead-wrap"><figure class="sp-lead-fig sp-lead-photo"><img src="../assets/orbital/archival-telstar-1-nasa-1962.jpg" alt="Archival 1962 NASA photograph of Bell Labs&#x27; Telstar 1 communications satellite undergoing inspection prior to launch." fetchpriority="high"><figcaption>Bell Labs’ Telstar 1 spacecraft prior to its 10 July 1962 launch—one day after Starfish Prime. NASA, public domain. Telstar 1’s onboard silicon p-n junction detectors recorded the artificial radiation belt directly before command-decoder radiation damage silenced the satellite in November 1962.</figcaption></figure></div>
@@ -204,25 +204,68 @@
 
 <h2 id="workbench"><span class="ch-num">07</span>Sputnik-S Evidence Workbench: what survived all five real-data engines</h2>
 
-<p>Connecting our five real-data inference engines (<code>sputnik_evidence.py</code>) back to the investigation’s core claims separates what was tested on <em>civilian detectors and the natural environment</em> from what we actually know about Cosmos 2553:</p>
+<p>Connecting our five upgraded (v2) real-data inference engines (<code>sputnik_evidence_v2.py</code>) back to the investigation’s core claims separates what was tested on <em>civilian detectors and the natural environment</em> from what we actually know about Cosmos 2553—including an explicit retraction where a v1 calibration-pipeline artefact was uncovered:</p>
 
 <div class="sp-table-wrap">
   <table class="sp-table">
-    <caption>Integrated Sputnik-S Evidence Workbench (five real-data engines, retrieved 17 December 2026).</caption>
+    <caption>Integrated Sputnik-S Evidence Workbench — version 1 versus version 2 audit across all five real-data engines (retrieved 17 December 2026).</caption>
     <thead>
       <tr>
         <th>Engine</th>
-        <th>Claim Tested</th>
-        <th>Real Data Processed</th>
-        <th>Verdict &amp; What Changed</th>
+        <th>Original result (v1)</th>
+        <th>Expanded dataset (v2)</th>
+        <th>Revised result (v2)</th>
+        <th>Uncertainty</th>
+        <th>Survived?</th>
+        <th>Consequences for Sputnik-S</th>
       </tr>
     </thead>
     <tbody>
-      <tr><td><code>SALT</code></td><td>3% camera survival after 3×3 median filter (Ch. III)</td><td>4 HST WFC3/UVIS2 dark FITS (4.2M px)</td><td><strong>Revised:</strong> 39.0% of real events survive (multi-px tracks), yet quiet 1 Apr flux (1.75) exceeded post-G5 14 May (1.01 hits/cm²/s); cold-payload dead end survives.</td></tr>
-      <tr><td><code>FLIP</code></td><td>Storm-to-failure attribution via electronics (Ch. II)</td><td>1.59M ESA EDAC samples + GOES-15</td><td><strong>Weakened:</strong> Gaia’s largest burst (14 flips/d, 1 bank) occurred on quiet 16 Sep (0.51 pfu); held-out daily TPR = 12.5%.</td></tr>
-      <tr><td><code>SCARS</code></td><td>Cumulative dose alone explains degradation (Ch. II)</td><td>15 yr HST WFC3/UVIS2 darks (2010–2025)</td><td><strong>Qualified:</strong> Dark current rose 23.1×, yet 97.4% of Apr–May 2024 hot pixels disappeared by Jan 2025 via thermal anneals &amp; calibration.</td></tr>
-      <tr><td><code>BELT</code></td><td>Steady-state &amp; dipole \(L\)-shell accuracy (Ch. II, IV)</td><td>104k POES/MetOp + 34k GOES-13/15</td><td><strong>Qualified:</strong> Quiet model misses held-out storm by 103–153× at \(L=2.98\); SAA p95 flux is 75–125× higher than non-SAA at equal \(L\).</td></tr>
-      <tr><td><code>CRATER</code></td><td>Aggregate counts recover dose (Ch. III)</td><td>2.1M LRO PRI events + 518k 1-s singles</td><td><strong>Confirmed:</strong> Out-of-distribution error jumps 1.86% → 14.8% (\(R^2 = -11.27\)); identical ~16k counts differ 1.37× in true dose.</td></tr>
+      <tr>
+        <td><code>SALT</code></td>
+        <td>39.0% events &amp; 16.5% charge survived 3×3 median filter (vs. 3% synthetic); 4 <code>_flt</code> files (1 truncated).</td>
+        <td>299 byte-verified HST WFC3/UVIS2 <code>_raw.fits</code> (2009–2025, 15–18/yr) + 23 matched <code>_flt</code> pairs.</td>
+        <td>Multi-px (&ge;2 px) survival: <strong>44.4%</strong> (all &ge;10σ: 27.6%; charge: <strong>17.1%</strong>). Matched pairs: <code>_flt</code> 36.4% vs. <code>_raw</code> 43.6%. Median flux 1.18 hits/cm²/s.</td>
+        <td>95% CI across 299 frames: [43.5%, 45.4%] (P10–P90 40.6–46.1%); flux P10–P90 1.00–1.65 hits/cm²/s.</td>
+        <td><strong>Generalised</strong></td>
+        <td>3% synthetic filter assumption ruled out; yet frame-to-frame orbital cutoff variance keeps Ch. III’s cold-payload dead end intact.</td>
+      </tr>
+      <tr>
+        <td><code>SCARS</code></td>
+        <td>Dark current rose 23.1×; <strong>97.4%</strong> (442/454) of Apr–May 2024 hot pixels disappeared by Jan 2025 in <code>_flt</code>.</td>
+        <td>299 un-dark-subtracted <code>_raw.fits</code> + head-to-head <code>_raw</code> vs. <code>_flt</code> vs. CRDS <code>_drk.fits</code> audit.</td>
+        <td>On identical pixels, <code>_flt</code> (3 different superdarks) loses <strong>98.6%</strong> (487/494), whereas <code>_raw</code> loses only <strong>27.3%</strong> (1,342/4,913; 72.7% persisted). CRDS 2024 dark current = 15.8 e⁻/hr (vs. ~6 in 2009).</td>
+        <td>Paired 1.05M-px crop + 17-yr medians; <code>FLASHLVL</code> post-flash (12→20 e⁻) inflates raw medians &amp; adaptive 5σ thresholds.</td>
+        <td><strong>Retracted</strong> (97.4% claim)</td>
+        <td>v1’s 97.4% figure was a <code>calwf3 DARKCORR</code> artefact. Real CCD damage is largely cumulative with partial thermal annealing.</td>
+      </tr>
+      <tr>
+        <td><code>FLIP</code></td>
+        <td>1.59M samples (3 missions) + GOES-15; Gaia 16 Sep burst (14/d); daily TPR 12.5%; MEX \(\rho = 0.56\).</td>
+        <td>All 22 files, 7 ESA missions (<strong>1,846,201 samples</strong>) + SOHIS SRAM log + full Jun–Jul 2015 &amp; Sep 2017 GOES-15 (Gaia-only).</td>
+        <td>16 Sep was <strong>1 sample</strong> (\(\Delta v = 13\) in 11.4 s, 1 bank). SolO jumps reach 7,647 (incl. exact 4,096 = \(2^{12}\)); 49.9% of SOHIS msgs repeat hex addresses. Gaia LOEO (\(\Delta v = 1\)): recall <strong>9.1%</strong> (1/11), prec 20–33%. MEX–TGO 24h \(\rho = 0.56\).</td>
+        <td>Bootstrap 95% CI (M2): recall [0.00, 0.30], prec [0.00, 0.67], AUC [0.38, 0.80], Brier 0.190.</td>
+        <td><strong>Strengthened</strong></td>
+        <td>Raw EDAC bursts are dominated by non-Poisson jumps &amp; stuck bits; external storm indices cannot diagnose Cosmos 2553’s 2024 tumbling.</td>
+      </tr>
+      <tr>
+        <td><code>BELT</code></td>
+        <td>104k POES/MetOp pts (2 d) + GOES; storm error 3.4× med / 103–153× max; SAA 75× (e⁻) / 125× (p⁺).</td>
+        <td>60 POES-19/MetOp-02 files (<strong>2,055,847 pts</strong>, 30 d) + <strong>1,801,041</strong> valid RBSP+Arase PSD pts (999 d, Zenodo <code>19686971</code>).</td>
+        <td>MetOp-02 <code>E3</code> (&gt;287 keV): 3.11× med / 156.7× max on \(K_p \ge 5\) days, peaking at <strong>499.1×</strong> on 11 Sep (post-storm, \(K_p = 3.3\)). RBSP P95/P05 up to <strong>2,060×</strong>. <strong>98.4%</strong> of SAA <code>E3 &gt; 10³</code> coincides with <code>P6</code> protons.</td>
+        <td>Dipole vs. <code>L_IGRF</code>: 5.95% med (P90 23.1%); inner belt 4.0% med (P90 13.5%). GSFC CDAWeb SSL timed out (rc=28).</td>
+        <td><strong>Survived</strong> (SAA qualified)</td>
+        <td>Steady-state breakdown worsens (499× after \(K_p\) dropped); v1’s SAA “electron” excess is proton-contaminated; inner-belt rarity survives.</td>
+      </tr>
+      <tr>
+        <td><code>CRATER</code></td>
+        <td>2.1M LRO PRI events (2 d, truncated) + 518k 1-s singles; OOD error 14.8%; 1 pair differed 1.37×.</td>
+        <td><strong>94.4M</strong> LRO PRI lines (7 full days, 2,016 five-min bins, 3 events: 2012/2017/2024) + 22 SEC files (1.90M 1-s rows).</td>
+        <td>Strict LOEO error: 4-bin PHA <strong>2.1%</strong> (P90 6.0%), 6-det pattern 9.7%, count-only linear <strong>22.3%</strong> (P90 58.0%), power law 21.3% (max 7.88×). Across 8,280 &plusmn;2%-count pairs, median dose ratio <strong>1.35×</strong> (max <strong>5.27×</strong>).</td>
+        <td>73.4% of &plusmn;2%-count pairs exceed 1.2×; 24.1% exceed 1.5×. Count-only \(R^2_{\log} = 0.848\) vs. 0.999 (4-bin PHA).</td>
+        <td><strong>Confirmed</strong></td>
+        <td>v1’s 1.37× pair was typical, not an outlier. Aggregate-count detectors cannot uniquely reconstruct dose or identify particle species.</td>
+      </tr>
     </tbody>
   </table>
 </div>
@@ -257,7 +300,7 @@
           <a href="../orbital/sputnik-s.html">Overview &amp; evidence summary &rarr;</a>
         </div>
         <ol class="sp-toc-list">
-          <li><a href="../orbital/05-the-magnetic-bottle.html"><span class="sp-toc-rm">I</span><span class="sp-toc-title">The Magnetic Bottle</span><span class="sp-toc-time">28 min</span></a></li><li><a href="../orbital/06-sputnik-s-catalog.html"><span class="sp-toc-rm">II</span><span class="sp-toc-title">The Satellite Nobody Can Explain</span><span class="sp-toc-time">19 min</span></a></li><li><a href="../orbital/07-sputnik-s-geiger-and-sunlight.html"><span class="sp-toc-rm">III</span><span class="sp-toc-title">Incidental Sensors and Sunlight</span><span class="sp-toc-time">10 min</span></a></li><li><a href="../orbital/08-sputnik-s-shadow-and-watchers.html"><span class="sp-toc-rm">IV</span><span class="sp-toc-title">Shadow, Signal, and Silence</span><span class="sp-toc-time">5 min</span></a></li><li><a href="../orbital/09-sputnik-s-architecture-and-coercion.html" aria-current="page"><span class="sp-toc-rm">V</span><span class="sp-toc-title">Archives, Resilience, and the Information Ceiling</span><span class="sp-toc-time">10 min</span></a></li>
+          <li><a href="../orbital/05-the-magnetic-bottle.html"><span class="sp-toc-rm">I</span><span class="sp-toc-title">The Magnetic Bottle</span><span class="sp-toc-time">28 min</span></a></li><li><a href="../orbital/06-sputnik-s-catalog.html"><span class="sp-toc-rm">II</span><span class="sp-toc-title">The Satellite Nobody Can Explain</span><span class="sp-toc-time">21 min</span></a></li><li><a href="../orbital/07-sputnik-s-geiger-and-sunlight.html"><span class="sp-toc-rm">III</span><span class="sp-toc-title">Incidental Sensors and Sunlight</span><span class="sp-toc-time">11 min</span></a></li><li><a href="../orbital/08-sputnik-s-shadow-and-watchers.html"><span class="sp-toc-rm">IV</span><span class="sp-toc-title">Shadow, Signal, and Silence</span><span class="sp-toc-time">5 min</span></a></li><li><a href="../orbital/09-sputnik-s-architecture-and-coercion.html" aria-current="page"><span class="sp-toc-rm">V</span><span class="sp-toc-title">Archives, Resilience, and the Information Ceiling</span><span class="sp-toc-time">12 min</span></a></li>
         </ol>
       </div>
     </div>
