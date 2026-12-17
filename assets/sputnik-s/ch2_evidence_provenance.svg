@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="Evidence provenance and chronology map from February 2022 to November 2026 separating independent physical observations, named official statements, single-origin anonymous intelligence briefings, and unverified reporting across Cosmos 2553 and the alleged Sputnik-S programme.">
+  <rect width="1120" height="560" fill="#F5F2EA"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#202226" font-family="Newsreader, Georgia, serif" font-size="22" font-weight="500">How the Public Record Built Up — and Which Reports Are Actually Independent</text>
+  <text x="36" y="64" fill="#62666B" font-family="Inter, sans-serif" font-size="12.5">Solid arrows trace verified provenance; dashed lines mark unverified or contested links. Cosmos 2553 and the alleged Sputnik-S programme remain separate entities.</text>
+  <line x1="36" y1="78" x2="1084" y2="78" stroke="#D7D4CC" stroke-width="1"/>
+
+  <!-- Swimlane labels -->
+  <rect x="36" y="92" width="1048" height="128" fill="#FAF8F3" stroke="#D7D4CC" stroke-width="1"/>
+  <text x="50" y="114" fill="#315B78" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1">TRACK A · DIRECTLY OBSERVED SPACECRAFT (COSMOS 2553 / NORAD 51511)</text>
+
+  <rect x="36" y="232" width="1048" height="142" fill="#FAF8F3" stroke="#D7D4CC" stroke-width="1"/>
+  <text x="50" y="254" fill="#202226" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1">TRACK B · NAMED OFFICIAL STATEMENTS &amp; DIPLOMATIC RECORD</text>
+
+  <rect x="36" y="386" width="1048" height="132" fill="#FAF8F3" stroke="#D7D4CC" stroke-width="1"/>
+  <text x="50" y="408" fill="#A33D32" font-family="Inter, sans-serif" font-size="11" font-weight="700" letter-spacing="1.1">TRACK C · ANONYMOUS BRIEFINGS, SYNDICATION &amp; UNVERIFIED ALLEGATIONS (ALLEGED "SPUTNIK-S")</text>
+
+  <!-- Timeline axis at bottom -->
+  <line x1="56" y1="538" x2="1064" y2="538" stroke="#9E9B92" stroke-width="1.2"/>
+  <g font-family="Inter, sans-serif" font-size="11" fill="#62666B" text-anchor="middle">
+    <text x="135" y="553">Feb 2022</text>
+    <text x="330" y="553">Feb 2024</text>
+    <text x="515" y="553">Apr–May 2024</text>
+    <text x="720" y="553">May–Dec 2024</text>
+    <text x="865" y="553">Apr 2025</text>
+    <text x="1000" y="553">Nov 2026</text>
+  </g>
+
+  <!-- Connectors -->
+  <!-- Feb 2022 launch -> May-Dec 2024 tumbling -->
+  <line x1="230" y1="162" x2="625" y2="162" stroke="#315B78" stroke-width="1.4"/>
+  <polygon points="625,158 633,162 625,166" fill="#315B78"/>
+  <!-- May-Dec 2024 tumbling -> Apr 2025 Reuters pub -->
+  <line x1="808" y1="162" x2="836" y2="162" stroke="#315B78" stroke-width="1.4"/>
+  <polygon points="836,158 844,162 836,166" fill="#315B78"/>
+
+  <!-- Feb 2024 Kirby -> Apr/May 2024 Plumb/Stewart -->
+  <line x1="425" y1="305" x2="462" y2="305" stroke="#62666B" stroke-width="1.3"/>
+  <polygon points="462,301 470,305 462,309" fill="#62666B"/>
+
+  <!-- May 2024 U.S. official -> Anonymous WSJ/NYT (single origin) -->
+  <line x1="555" y1="358" x2="555" y2="424" stroke="#A33D32" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <polygon points="551,424 555,432 559,424" fill="#A33D32"/>
+
+  <!-- Single origin -> syndicated repeats -->
+  <line x1="658" y1="464" x2="700" y2="464" stroke="#A33D32" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <polygon points="700,460 708,464 700,468" fill="#A33D32"/>
+
+  <!-- TRACK A BOXES -->
+  <!-- Box A1: Launch -->
+  <rect x="52" y="128" width="178" height="76" fill="#F5F2EA" stroke="#315B78" stroke-width="1.5"/>
+  <text x="62" y="146" fill="#315B78" font-family="Inter, sans-serif" font-size="11" font-weight="700">5 Feb 2022 · Launch</text>
+  <text x="62" y="163" fill="#202226" font-family="Inter, sans-serif" font-size="11">Soyuz-2.1a / Fregat, Plesetsk</text>
+  <text x="62" y="178" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">1,992×1,999 km, 67.09°</text>
+  <text x="62" y="193" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">Fregat deorbited same day</text>
+
+  <!-- Box A2: Commercial SDA observation -->
+  <rect x="633" y="128" width="175" height="76" fill="#F5F2EA" stroke="#315B78" stroke-width="1.5"/>
+  <text x="643" y="146" fill="#315B78" font-family="Inter, sans-serif" font-size="11" font-weight="700">May–Dec 2024 · Observed</text>
+  <text x="643" y="163" fill="#202226" font-family="Inter, sans-serif" font-size="11">Slingshot (May) &amp; LeoLabs</text>
+  <text x="643" y="178" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">(Nov–Dec) detect tumbling</text>
+  <text x="643" y="193" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">Cause of failure unobserved</text>
+
+  <!-- Box A3: Public release -->
+  <rect x="844" y="128" width="152" height="76" fill="#F5F2EA" stroke="#315B78" stroke-width="1.2"/>
+  <text x="854" y="146" fill="#315B78" font-family="Inter, sans-serif" font-size="11" font-weight="700">25 Apr 2025 · Published</text>
+  <text x="854" y="163" fill="#202226" font-family="Inter, sans-serif" font-size="11">Reuters makes 2024</text>
+  <text x="854" y="178" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">SDA findings public</text>
+  <text x="854" y="193" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">(not the failure date)</text>
+
+  <!-- TRACK B BOXES -->
+  <!-- Box B1: Russian MoD -->
+  <rect x="52" y="270" width="178" height="88" fill="#F5F2EA" stroke="#62666B" stroke-width="1.2"/>
+  <text x="62" y="288" fill="#202226" font-family="Inter, sans-serif" font-size="11" font-weight="700">5 Feb 2022 · Russian MoD</text>
+  <text x="62" y="305" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">Calls it a tech testbed for</text>
+  <text x="62" y="320" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">"radiation and heavy</text>
+  <text x="62" y="335" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">charged particles."</text>
+  <text x="62" y="350" fill="#62666B" font-family="Inter, sans-serif" font-size="10">Analysts: Neitron radar?</text>
+
+  <!-- Box B2: Feb 2024 Kirby + Putin/Shoigu -->
+  <rect x="255" y="270" width="170" height="88" fill="#F5F2EA" stroke="#202226" stroke-width="1.2"/>
+  <text x="265" y="288" fill="#202226" font-family="Inter, sans-serif" font-size="11" font-weight="700">15–20 Feb 2024 · Officials</text>
+  <text x="265" y="305" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">Kirby confirms ASAT R&amp;D</text>
+  <text x="265" y="320" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">("not deployed"; no C2553).</text>
+  <text x="265" y="335" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">Putin &amp; Shoigu deny space</text>
+  <text x="265" y="350" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">nuclear weapon plans.</text>
+
+  <!-- Box B3: Apr-May 2024 UNSC + Plumb/Stewart -->
+  <rect x="470" y="270" width="188" height="88" fill="#F5F2EA" stroke="#202226" stroke-width="1.2"/>
+  <text x="480" y="288" fill="#202226" font-family="Inter, sans-serif" font-size="11" font-weight="700">Apr–May 2024 · UNSC &amp; US</text>
+  <text x="480" y="305" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">24 Apr: RU vetoes S/2024/302</text>
+  <text x="480" y="320" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">(China abstains).</text>
+  <text x="480" y="335" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">1–3 May: Plumb &amp; Stewart</text>
+  <text x="480" y="350" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">warn of indiscriminate ASAT.</text>
+
+  <!-- TRACK C BOXES -->
+  <!-- Box C1: WSJ/NYT Single Origin -->
+  <rect x="470" y="432" width="188" height="72" fill="#FAF0EE" stroke="#A33D32" stroke-width="1.4"/>
+  <text x="480" y="450" fill="#A33D32" font-family="Inter, sans-serif" font-size="11" font-weight="700">16 May 2024 · Single Origin</text>
+  <text x="480" y="466" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">WSJ / NYT unnamed U.S. officials</text>
+  <text x="480" y="481" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">link Cosmos 2553 as non-nuclear</text>
+  <text x="480" y="495" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">component testbed (no weapon).</text>
+
+  <!-- Box C2: Syndication warning -->
+  <rect x="708" y="432" width="188" height="72" fill="#F5F2EA" stroke="#9E9B92" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="718" y="450" fill="#62666B" font-family="Inter, sans-serif" font-size="11" font-weight="700">2024–2025 · Recycled Coverage</text>
+  <text x="718" y="466" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">Dozens of follow-on articles</text>
+  <text x="718" y="481" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">restate the same U.S. briefing</text>
+  <text x="718" y="495" fill="#A33D32" font-family="Inter, sans-serif" font-size="10.5">(counts as 1 source, not N).</text>
+
+  <!-- Box C3: Nov 2026 German broadcast -->
+  <rect x="920" y="432" width="148" height="72" fill="#FAF0EE" stroke="#A33D32" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="930" y="450" fill="#A33D32" font-family="Inter, sans-serif" font-size="11" font-weight="700">23 Nov 2026 · Alleged</text>
+  <text x="930" y="466" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">WDR/NDR/SZ cite EU</text>
+  <text x="930" y="481" fill="#202226" font-family="Inter, sans-serif" font-size="10.5">intel on "Sputnik-S".</text>
+  <text x="930" y="495" fill="#62666B" font-family="Inter, sans-serif" font-size="10.5">Denied; unverified.</text>
+</svg>
