@@ -108,11 +108,68 @@ def theme_of(out: str) -> str:
         return "orbital-kessler"
     if out in ("orbital/03-bullets-of-steel-and-ice.html", "orbital/04-ice-bullets.html"):
         return "orbital-ice"
-    if out in ("orbital/05-the-magnetic-bottle.html", "orbital/06-sputnik-s-catalog.html",
+    if out in ("orbital/sputnik-s.html", "orbital/05-the-magnetic-bottle.html", "orbital/06-sputnik-s-catalog.html",
                "orbital/07-sputnik-s-geiger-and-sunlight.html", "orbital/08-sputnik-s-shadow-and-watchers.html",
                "orbital/09-sputnik-s-architecture-and-coercion.html"):
         return "sputnik"
     return "site"
+
+
+# Authoritative Project Sputnik-S manifest — single source of truth for all navigation,
+# the landing page, chapter prev/next links, homepage, and writing archive.
+SPUTNIK_OVERVIEW = "orbital/sputnik-s.html"
+SPUTNIK_CHAPTERS = [
+    {
+        "n": 1,
+        "roman": "I",
+        "title": "The Magnetic Bottle",
+        "url": "orbital/05-the-magnetic-bottle.html",
+        "thumb": "assets/orbital/archival-starfish-prime-honolulu-1962.jpg",
+        "thumb_alt": "Archival 1962 photograph of the Starfish Prime artificial aurora over Honolulu.",
+        "desc": "Before turning to modern orbital catalogues, we go back to 1958 and 1962 to test what nuclear detonations actually do without air. Archival physics separates vacuum blast myths from the trapped radiation belts that disabled a third of early satellites.",
+        "minutes": 30,
+    },
+    {
+        "n": 2,
+        "roman": "II",
+        "title": "The Satellite Nobody Can Explain",
+        "url": "orbital/06-sputnik-s-catalog.html",
+        "thumb": "assets/sputnik-s/ch2_01_catalog_orbit_map.webp",
+        "thumb_alt": "Altitude and inclination map of over 12,800 active LEO spacecraft showing Cosmos 2553 at 1,997 km.",
+        "desc": "Auditing Cosmos 2553 (NORAD 51511) against 13,006 live CelesTrak spacecraft, NOAA Solar Cycle 25 indices, and the public reporting chain. A control test of 12,137 civilian satellites overturns an intuitive drag-parameter clue while confirming the isolation of the 2,000 km band.",
+        "minutes": 10,
+    },
+    {
+        "n": 3,
+        "roman": "III",
+        "title": "Incidental Sensors and Sunlight",
+        "url": "orbital/07-sputnik-s-geiger-and-sunlight.html",
+        "thumb": "assets/orbital/archival-explorer-1-1958.jpg",
+        "thumb_alt": "Archival 1958 NASA photograph of Explorer 1, whose Geiger counter discovered the Van Allen belts.",
+        "desc": "Testing whether commercial Earth-observation cameras or multi-year solar radiation pressure can reveal what Cosmos 2553 carries. Live GOES-18 telemetry and counting statistics show why cold payloads vanish below the camera noise floor and why bulk mass cannot identify internal materials.",
+        "minutes": 10,
+    },
+    {
+        "n": 4,
+        "roman": "IV",
+        "title": "Shadow, Signal, and Silence",
+        "url": "orbital/08-sputnik-s-shadow-and-watchers.html",
+        "thumb": "assets/sputnik-s/ch4_hero_shadow_geometry.svg",
+        "thumb_alt": "Geometric diagram of sunlight and Earth's shadow cone at 1,997 km altitude.",
+        "desc": "Evaluating three remaining public channels: radiative cooling in Earth’s shadow, S-band carrier stability, and ionospheric radio occultation. Seasonal eclipse blind spots, zero catalogued SatNOGS transmitters, and the COSMIC-2 noise floor mark where remote sensing stops.",
+        "minutes": 9,
+    },
+    {
+        "n": 5,
+        "roman": "V",
+        "title": "Archives, Resilience, and the Information Ceiling",
+        "url": "orbital/09-sputnik-s-architecture-and-coercion.html",
+        "thumb": "assets/orbital/archival-telstar-1-nasa-1962.jpg",
+        "thumb_alt": "Archival 1962 NASA photograph of Telstar 1, which measured the Starfish Prime artificial radiation belt.",
+        "desc": "Comparing digitised 1962 Telstar 1 and Explorer 15 measurements against simplified decay models, dipole coupling across modern constellations, and 24-ordering resilience tradeoffs. Closes with an audit of correlated intelligence reporting and six falsifiable predictions through 2031.",
+        "minutes": 12,
+    },
+]
 
 
 # ---------------------------------------------------------------- helpers
@@ -822,7 +879,18 @@ def page_seo(meta: dict, parts: list[dict]) -> dict:
         return build_seo(out, src, title, desc, image, "collection",
                          [home, ("Writing", f"{SITE}/writing.html"), ("Orbital Warfare", None)],
                          {"card_kicker": "Orbital Warfare · Research Series", "priority": 0.9})
+    if out == "orbital/sputnik-s.html":
+        return build_seo(out, src, title, desc, image, "collection",
+                         [home, ("Writing", f"{SITE}/writing.html"), ("Project Sputnik-S", None)],
+                         {"card_kicker": "Project Sputnik-S · Five-Chapter Investigation", "priority": 0.95})
     if out.startswith("orbital/"):
+        if theme_of(out) == "sputnik":
+            return build_seo(out, src, title, desc, image, "article",
+                             [home, ("Project Sputnik-S", f"{SITE}/orbital/sputnik-s.html"), (meta.get("crumb") or name, None)],
+                             {"card_kicker": meta.get("card_kicker", "Project Sputnik-S"),
+                              "priority": 0.9,
+                              "keywords": ["Cosmos 2553", "Project Sputnik-S", "Van Allen radiation belts", "Starfish Prime",
+                                           "space resilience", "orbital mechanics", "open-source intelligence"]})
         return build_seo(out, src, title, desc, image, "article",
                          [home, ("Writing", f"{SITE}/writing.html"), ("Orbital Warfare", f"{SITE}/orbital/"), (meta.get("crumb") or name, None)],
                          {"card_kicker": meta.get("card_kicker", "Orbital Warfare · Technical Investigation"),
@@ -844,48 +912,172 @@ def render_page(meta: dict, body: str, parts: list[dict]) -> str:
     crumb = meta.get("crumb", "")
     theme = theme_of(out)
     if theme == "sputnik":
-        sp_chapters = [
-            ("orbital/05-the-magnetic-bottle.html", "I · The Magnetic Bottle"),
-            ("orbital/06-sputnik-s-catalog.html", "II · The 2,000 km Orbit"),
-            ("orbital/07-sputnik-s-geiger-and-sunlight.html", "III · Incidental Sensors"),
-            ("orbital/08-sputnik-s-shadow-and-watchers.html", "IV · Shadow & Signal"),
-            ("orbital/09-sputnik-s-architecture-and-coercion.html", "V · Archives & Limits"),
-        ]
-        ch_links = "".join(
-            f'<a href="{depth}{href}"{" aria-current=\"page\"" if href == out else ""}>{lbl}</a>'
-            for href, lbl in sp_chapters
+        cur_ch = next((c for c in SPUTNIK_CHAPTERS if c["url"] == out), None)
+        is_landing = (out == SPUTNIK_OVERVIEW)
+
+        # Desktop sticky project nav: PROJECT SPUTNIK-S | I | II | III | IV | V | All chapters
+        roman_items = "".join(
+            f'<li><a href="{depth}{c["url"]}"'
+            f' title="Chapter {c["roman"]}: {html.escape(c["title"])}"'
+            f' aria-label="Chapter {c["roman"]}: {html.escape(c["title"])}"'
+            f'{" aria-current=\"page\"" if c["url"] == out else ""}>{c["roman"]}</a></li>'
+            for c in SPUTNIK_CHAPTERS
         )
-        words = len(re.sub(r"<[^>]+>", " ", body).split())
+
+        # Mobile sticky project nav (native <details>, 100% functional without JS)
+        mob_status = f'Chapter {cur_ch["n"]} of {len(SPUTNIK_CHAPTERS)}' if cur_ch else "Investigation overview"
+        mob_items = (
+            f'<li><a href="{depth}{SPUTNIK_OVERVIEW}"{" aria-current=\"page\"" if is_landing else ""}>'
+            f'<span class="rm">&sect;</span><span>Overview &amp; Evidence Summary</span></a></li>'
+            + "".join(
+                f'<li><a href="{depth}{c["url"]}"{" aria-current=\"page\"" if c["url"] == out else ""}>'
+                f'<span class="rm">{c["roman"]}</span><span>{html.escape(c["title"])}</span></a></li>'
+                for c in SPUTNIK_CHAPTERS
+            )
+        )
+
+        words = count_words(body)
         read_min = max(4, round(words / 220))
-        chapter_label = meta.get("chapter_label", "Project Sputnik-S")
+        if cur_ch:
+            cur_ch["minutes"] = read_min
+
+        chapter_label = meta.get("chapter_label", f'Project Sputnik-S · Chapter {cur_ch["roman"]}' if cur_ch else "Project Sputnik-S")
+        byline_tail = f"{read_min} min read" if cur_ch else "Five-chapter investigation"
+
         lead_html = ""
         if meta.get("lead_img"):
+            lead_cls = "sp-lead-fig sp-lead-photo" if meta.get("lead_photo") else "sp-lead-fig"
             lead_html = (
-                f'<figure class="sp-lead-fig">'
+                f'<div class="sp-lead-wrap"><figure class="{lead_cls}">'
                 f'<img src="{depth}{meta["lead_img"]}" alt="{html.escape(meta.get("lead_alt", ""))}" fetchpriority="high">'
                 f'<figcaption>{meta.get("lead_cap", "")}</figcaption>'
-                f'</figure>'
+                f'</figure></div>'
             )
+
+        # Render full vertical editorial chapter list for the landing page
+        landing_list_html = '<ol class="sp-chapter-list">' + "".join(
+            f'<li class="sp-chapter-row"><a href="{depth}{c["url"]}">'
+            f'<span class="sp-ch-num">{c["roman"]}</span>'
+            f'<div class="sp-ch-body">'
+            f'<h3 class="sp-ch-h">{html.escape(c["title"])}</h3>'
+            f'<p class="sp-ch-desc">{html.escape(c["desc"])}</p>'
+            f'<div class="sp-ch-meta">Chapter {c["roman"]} &middot; {c["minutes"]} min read</div>'
+            f'</div>'
+            f'<div class="sp-ch-thumb"><img src="{depth}{c["thumb"]}" alt="{html.escape(c["thumb_alt"])}" loading="lazy"></div>'
+            f'</a></li>'
+            for c in SPUTNIK_CHAPTERS
+        ) + "</ol>"
+
+        # Bottom H (Prev/Next) + I (Project Contents) for article pages
+        after_html = ""
+        if cur_ch:
+            idx = cur_ch["n"] - 1
+            prev_ch = SPUTNIK_CHAPTERS[idx - 1] if idx > 0 else None
+            next_ch = SPUTNIK_CHAPTERS[idx + 1] if idx + 1 < len(SPUTNIK_CHAPTERS) else None
+            if prev_ch:
+                prev_a = (
+                    f'<a class="prev" href="{depth}{prev_ch["url"]}">'
+                    f'<small>&larr; Chapter {prev_ch["roman"]}</small>'
+                    f'<strong>{html.escape(prev_ch["title"])}</strong></a>'
+                )
+            else:
+                prev_a = (
+                    f'<a class="prev" href="{depth}{SPUTNIK_OVERVIEW}">'
+                    f'<small>&larr; Overview</small>'
+                    f'<strong>Project Sputnik-S: Evidence &amp; Chapters</strong></a>'
+                )
+            if next_ch:
+                next_a = (
+                    f'<a class="next" href="{depth}{next_ch["url"]}">'
+                    f'<small>Chapter {next_ch["roman"]} &rarr;</small>'
+                    f'<strong>{html.escape(next_ch["title"])}</strong></a>'
+                )
+            else:
+                next_a = (
+                    f'<a class="next" href="{depth}{SPUTNIK_OVERVIEW}">'
+                    f'<small>Back to overview &rarr;</small>'
+                    f'<strong>Project Sputnik-S: All Five Chapters</strong></a>'
+                )
+
+            toc_rows = "".join(
+                f'<li><a href="{depth}{c["url"]}"{" aria-current=\"page\"" if c["url"] == out else ""}>'
+                f'<span class="sp-toc-rm">{c["roman"]}</span>'
+                f'<span class="sp-toc-title">{html.escape(c["title"])}</span>'
+                f'<span class="sp-toc-time">{c["minutes"]} min</span></a></li>'
+                for c in SPUTNIK_CHAPTERS
+            )
+            after_html = f"""
+  <section class="sp-after" aria-label="Chapter navigation and project contents">
+    <div class="sp-after-in">
+      <nav class="sp-prevnext" aria-label="Previous and next chapter">
+        {prev_a}
+        {next_a}
+      </nav>
+      <div class="sp-contents-block">
+        <div class="sp-contents-head">
+          <h2>Project Sputnik-S &middot; Contents</h2>
+          <a href="{depth}{SPUTNIK_OVERVIEW}">Overview &amp; evidence summary &rarr;</a>
+        </div>
+        <ol class="sp-toc-list">
+          {toc_rows}
+        </ol>
+      </div>
+    </div>
+  </section>"""
+
+        filled_body = fill(body, parts, depth).replace("{{SPUTNIK_CHAPTER_LIST}}", landing_list_html)
+        main_cls = "sp-landing-main" if is_landing else "sp-article"
+
         sp_html = f"""
 <body>
-  <a class="sp-skip" href="#main">Skip to article</a>
+  <a class="sp-skip" href="#main">Skip to content</a>
   <div class="sp-progress" aria-hidden="true"><span></span></div>
+
   <header class="sp-topbar">
     <div class="sp-topbar-in">
-      <div class="sp-topbar-left">
-        <a class="sp-home" href="{depth}index.html">&larr; Rory Millard</a>
-        <span class="sp-sep" aria-hidden="true">/</span>
-        <a class="sp-parent" href="{depth}orbital/index.html">Orbital Atlas</a>
-      </div>
-      <div class="sp-topbar-right">
+      <a class="sp-home" href="{depth}index.html">Rory Millard</a>
+      <nav class="sp-topbar-nav" aria-label="Site navigation">
         <a href="{depth}writing.html">Writing</a>
+        <a class="sp-topbar-link-desk" href="{depth}projects.html">Work</a>
+        <a class="sp-topbar-link-desk" href="{depth}about.html">About</a>
         <button class="sp-theme-btn" id="spThemeBtn" type="button" aria-label="Toggle light and dark theme">Dark</button>
-      </div>
+        <details class="sp-site-more">
+          <summary aria-label="More site links">Menu</summary>
+          <div class="sp-site-more-menu">
+            <a href="{depth}projects.html">Work</a>
+            <a href="{depth}about.html">About</a>
+            <a href="{depth}methodology.html">Methodology</a>
+          </div>
+        </details>
+      </nav>
     </div>
   </header>
 
+  <nav class="sp-projnav" aria-label="Project Sputnik-S navigation">
+    <div class="sp-projnav-in">
+      <div class="sp-projnav-desktop">
+        <a class="sp-proj-brand" href="{depth}{SPUTNIK_OVERVIEW}">PROJECT SPUTNIK-S</a>
+        <span class="sp-proj-sep" aria-hidden="true">|</span>
+        <ol class="sp-proj-romans">{roman_items}</ol>
+        <a class="sp-proj-all" href="{depth}{SPUTNIK_OVERVIEW}"{" aria-current=\"page\"" if is_landing else ""}>All chapters</a>
+      </div>
+      <div class="sp-projnav-mobile">
+        <details class="sp-mob-details">
+          <summary class="sp-mob-summary">
+            <span class="sp-mob-left">
+              <span class="sp-mob-kicker">PROJECT SPUTNIK-S</span>
+              <span class="sp-mob-status">{mob_status}</span>
+            </span>
+            <span class="sp-mob-trigger">All chapters</span>
+          </summary>
+          <ol class="sp-mob-list">{mob_items}</ol>
+        </details>
+      </div>
+    </div>
+  </nav>
+
   <header class="sp-opening">
-    <div class="sp-opening-in">
+    <div class="sp-opening-col">
       <p class="sp-eyebrow">{chapter_label}</p>
       <h1 class="sp-title">{meta.get("h1", meta["title"])}</h1>
       <p class="sp-intro">{fill(meta.get("dek", ""), parts, depth)}</p>
@@ -894,24 +1086,21 @@ def render_page(meta: dict, body: str, parts: list[dict]) -> str:
         <span aria-hidden="true">&middot;</span>
         <time datetime="2026-12-17">December 2026</time>
         <span aria-hidden="true">&middot;</span>
-        <span>{read_min} min read</span>
+        <span>{byline_tail}</span>
       </div>
-      {lead_html}
     </div>
+    {lead_html}
   </header>
 
-  <nav class="sp-chap-strip" aria-label="Project Sputnik-S chapters">
-    <div class="sp-chap-in">{ch_links}</div>
-  </nav>
-
-  <main id="main" class="sp-article">
-{fill(body, parts, depth)}
+  <main id="main" class="{main_cls}">
+{filled_body}
   </main>
-
+{after_html}
   <footer class="sp-footer">
     <div class="sp-footer-in">
       <div><strong>Project Sputnik-S</strong> &middot; Independent scientific investigation by Rory Millard</div>
       <nav aria-label="Footer">
+        <a href="{depth}{SPUTNIK_OVERVIEW}">Sputnik-S Overview</a>
         <a href="{depth}orbital/index.html">Orbital Atlas</a>
         <a href="{depth}writing.html">Writing</a>
         <a href="{depth}methodology.html">Methodology</a>
@@ -1032,6 +1221,12 @@ def write_discovery_files() -> None:
 
 
 def main() -> None:
+    # Pre-compute exact Sputnik-S chapter reading times so every chapter's TOC and landing page agree.
+    for ch in SPUTNIK_CHAPTERS:
+        p_src = PAGES / ch["url"]
+        if p_src.exists():
+            _, b = read_fragment(p_src)
+            ch["minutes"] = max(4, round(count_words(b) / 220))
     parts = load_parts()
     (ROOT / "abyssal").mkdir(exist_ok=True)
     for p in parts:

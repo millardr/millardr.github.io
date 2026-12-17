@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 460" width="1120" height="460" role="img" aria-label="Geometric diagram showing Earth's umbra shadow cone and Cosmos 2553's 1,997 km orbit in low-beta eclipse season versus high-beta continuous sunlight.">
+  <defs>
+    <linearGradient id="sunWash" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E7CFA1" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#E7CFA1" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#141619" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="earthLit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5B89A8"/>
+      <stop offset="48%" stop-color="#315B78"/>
+      <stop offset="53%" stop-color="#1A222C"/>
+      <stop offset="100%" stop-color="#0E1217"/>
+    </linearGradient>
+    <linearGradient id="shadowCone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0A0C10" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0A0C10" stop-opacity="0.58"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Deep archival astronomical background -->
+  <rect width="1120" height="460" fill="#141619"/>
+  <rect width="540" height="460" fill="url(#sunWash)"/>
+
+  <!-- Parallel solar rays from left -->
+  <g stroke="#E5CE9E" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6">
+    <line x1="40" y1="112" x2="540" y2="112"/>
+    <line x1="40" y1="170" x2="430" y2="170"/>
+    <line x1="40" y1="230" x2="412" y2="230"/>
+    <line x1="40" y1="290" x2="430" y2="290"/>
+    <line x1="40" y1="348" x2="540" y2="348"/>
+  </g>
+  <text x="54" y="88" fill="#E5CE9E" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.2">SOLAR FLUX · 1,361 W/m²</text>
+  <line x1="54" y1="98" x2="180" y2="98" stroke="#E5CE9E" stroke-width="1.2"/>
+  <polygon points="180,94 188,98 180,102" fill="#E5CE9E"/>
+
+  <!-- Umbra shadow cylinder behind Earth -->
+  <rect x="540" y="112" width="540" height="236" fill="url(#shadowCone)"/>
+  <line x1="540" y1="112" x2="1080" y2="112" stroke="#62666B" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="540" y1="348" x2="1080" y2="348" stroke="#62666B" stroke-width="1" stroke-dasharray="5 4"/>
+  <text x="865" y="138" fill="#9FA3A9" font-family="Inter, sans-serif" font-size="12" font-weight="600" letter-spacing="1.1">EARTH UMBRA (0 W/m²)</text>
+
+  <!-- Cosmos 2553 circular orbit at 1,997 km (R_E = 118px -> 6,371 km; R_orb = 155px -> 8,368 km) -->
+  <!-- Full sunlit orbit circle -->
+  <circle cx="540" cy="230" r="155" fill="none" stroke="#E5CE9E" stroke-width="2" stroke-opacity="0.85"/>
+
+  <!-- Eclipse arc segment inside umbra: x > 540, |y - 230| <= 118 -> half-angle = arcsin(118/155) = 49.6 deg -->
+  <!-- Endpoints: x = 540 + 155*cos(49.6) = 640.5, y = 230 +- 118 -->
+  <path d="M 640.5 112 A 155 155 0 0 1 640.5 348" fill="none" stroke="#A33D32" stroke-width="3.2"/>
+
+  <!-- High-beta continuous sunlight inclined ellipse illustration -->
+  <ellipse cx="540" cy="230" rx="46" ry="155" fill="none" stroke="#7BA8C7" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+  <!-- Earth (R = 118px = 6,371 km to scale) -->
+  <circle cx="540" cy="230" r="118" fill="url(#earthLit)" stroke="#9FA3A9" stroke-width="1"/>
+  <!-- Terminator line -->
+  <line x1="540" y1="112" x2="540" y2="348" stroke="#E6E3DA" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="484" y="234" fill="#E6E3DA" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">DAY</text>
+  <text x="596" y="234" fill="#9FA3A9" font-family="Inter, sans-serif" font-size="12" font-weight="600" text-anchor="middle">NIGHT</text>
+
+  <!-- Critical beta angle radius lines -->
+  <line x1="540" y1="230" x2="640.5" y2="112" stroke="#D9766C" stroke-width="1" stroke-dasharray="3 3"/>
+  <circle cx="640.5" cy="112" r="4" fill="#D9766C"/>
+  <circle cx="640.5" cy="348" r="4" fill="#D9766C"/>
+  <circle cx="695" cy="230" r="4.5" fill="#F5F2EA" stroke="#A33D32" stroke-width="2"/>
+
+  <!-- Direct annotations -->
+  <g font-family="Inter, sans-serif">
+    <!-- Left annotation: sunlit arc -->
+    <text x="366" y="218" fill="#E5CE9E" font-size="13" font-weight="600" text-anchor="end">Sunlit arc</text>
+    <text x="366" y="236" fill="#9FA3A9" font-size="12" text-anchor="end">1,997 km altitude</text>
+    <text x="366" y="252" fill="#9FA3A9" font-size="12" text-anchor="end">127.1 min period</text>
+
+    <!-- Top annotation: high-beta continuous sun -->
+    <line x1="540" y1="75" x2="540" y2="48" stroke="#7BA8C7" stroke-width="1"/>
+    <text x="552" y="46" fill="#7BA8C7" font-size="12.5" font-weight="600">|β| &gt; 49.6° · Continuous sunlight</text>
+    <text x="552" y="62" fill="#9FA3A9" font-size="11.5">Orbit misses Earth’s shadow completely for weeks</text>
+
+    <!-- Right annotation: umbra transit -->
+    <line x1="704" y1="230" x2="764" y2="230" stroke="#D9766C" stroke-width="1.2"/>
+    <text x="774" y="220" fill="#F5F2EA" font-size="13.5" font-weight="600">Maximum umbra transit (β = 0°)</text>
+    <text x="774" y="240" fill="#D9766C" font-size="12.5" font-weight="500">35.4 minutes of darkness per orbit</text>
+    <text x="774" y="258" fill="#9FA3A9" font-size="12">Radiative cooling window for infrared photometry</text>
+    <text x="774" y="274" fill="#9FA3A9" font-size="12">and carrier oscillator drift tests</text>
+
+    <!-- Footer scale note -->
+    <text x="54" y="432" fill="#9FA3A9" font-size="11.5">True-to-scale cross-section (R_E = 6,371 km; orbital radius = 8,368 km). Critical shadow half-angle arcsin(R_E / (R_E + h)) = 49.6°.</text>
+  </g>
+</svg>

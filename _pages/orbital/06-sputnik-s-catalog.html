@@ -2,31 +2,83 @@
 {
   "out": "orbital/06-sputnik-s-catalog.html",
   "title": "The Satellite Nobody Can Explain · Project Sputnik-S, Chapter II · Rory Millard",
-  "desc": "Examining the publicly tracked Cosmos 2553 spacecraft (NORAD 51511) against 13,006 live CelesTrak spacecraft, civilian BSTAR controls, and NOAA Solar Cycle 25 records.",
+  "desc": "Auditing Cosmos 2553 (NORAD 51511) against 13,006 live CelesTrak spacecraft, a 12,137-satellite civilian BSTAR control test, NOAA Solar Cycle 25 indices, and the public reporting chain.",
   "active": "part6",
   "layout": "sputnik",
   "maths": true,
-  "crumb": "Chapter II · The 2,000 km Orbit",
+  "crumb": "Chapter II · The Satellite Nobody Can Explain",
   "chapter_label": "Project Sputnik-S · Chapter II",
   "card_kicker": "Project Sputnik-S · Chapter II",
   "h1": "The Satellite Nobody Can Explain",
   "dek": "In February 2022, Russia placed a spacecraft into an unusually empty band of low Earth orbit. Two years later, American officials linked it to a nuclear anti-satellite programme while stating it carried no weapon. I wanted to see how much of that mystery the public record can actually resolve.",
   "lead_img": "assets/sputnik-s/ch2_01_catalog_orbit_map.webp",
-  "lead_alt": "Inclination versus mean altitude scatter plot of 12,800+ live LEO spacecraft from CelesTrak (16 December 2026) showing Cosmos 2553 isolated at 1,997 km and 67.1 degrees.",
-  "lead_cap": "<b>What am I looking at?</b> Mean orbital altitude and inclination for over 12,800 active LEO spacecraft downloaded from CelesTrak on 16 December 2026. <b>What should I notice?</b> Almost the entire human orbital economy sits below 1,250 km; between 1,600 and 2,300 km, only two civilian science spacecraft are tracked alongside Cosmos 2553.",
+  "lead_alt": "Inclination versus mean altitude scatter plot of more than 12,800 active LEO spacecraft downloaded from CelesTrak on 16 December 2026, showing Cosmos 2553 isolated at 1,997 km and 67.1 degrees.",
+  "lead_cap": "Mean orbital altitude and inclination for over 12,800 active low-Earth-orbit spacecraft downloaded from eleven CelesTrak operational groups on 16 December 2026. Commercial broadband and Earth-observation fleets cluster below 1,250 km; between 1,600 and 2,300 km, only two civilian science spacecraft are tracked alongside Cosmos 2553. Observation: CelesTrak GP catalogue.",
   "assets": ["sputnik-s.css", "sputnik-s-labs.js"]
 }
 -->
 
 <p class="lead">On 5 February 2022, a Soyuz-2.1v rocket lifted off from Plesetsk Cosmodrome in northern Russia and placed a spacecraft designated <strong>Cosmos 2553</strong> (NORAD <code>51511</code>, international designator <code>2022-011A</code>) into a nearly circular orbit at 1,993 by 2,000 kilometres, inclined at 67.09 degrees.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
 
-<p>Two years later, in February 2024, U.S. officials publicly disclosed concerns that Russia was developing a space-based nuclear anti-satellite capability.<sup class="cite"><a href="#ref-2">[2]</a></sup> Subsequent reporting quoting U.S. officials linked Cosmos 2553 to that development effort as a component-testing platform while explicitly stating that the spacecraft did not carry a nuclear weapon.<sup class="cite"><a href="#ref-3">[3]</a></sup> In April 2025, commercial space-tracking firms reported that Cosmos 2553 appeared to have lost attitude control and begun tumbling.<sup class="cite"><a href="#ref-4">[4]</a></sup> In November 2026, German investigative broadcasters reported that Moscow could be preparing an operational nuclear satellite referred to as <em>Sputnik-S</em>, an allegation Russia denies.<sup class="cite"><a href="#ref-5">[5]</a></sup></p>
+<p>For two years the launch attracted little attention outside specialist tracking circles. Then, in February 2024, U.S. officials publicly disclosed intelligence concerns regarding a Russian space-based anti-satellite capability under development.<sup class="cite"><a href="#ref-2">[2]</a></sup> Over the following two years, a tangle of official statements, anonymous briefings, commercial radar observations, and European broadcast reports turned Cosmos 2553 into the focal point of an international nuclear-space controversy.</p>
 
-<p>Those two entities—the publicly tracked Cosmos 2553 spacecraft and the alleged Sputnik-S programme—must be kept strictly distinct. Public orbital tracking observes the first; it does not confirm the existence, hardware, or deployment status of the second. What we can do, starting from open-source ephemerides and space-weather archives, is ask what Cosmos 2553’s own orbital record establishes—and where a civilian control check forces us to revise an intuitive claim.</p>
+<p>Before running a single calculation, an honest investigation has to untangle that reporting chain. Public orbital tracking observes Cosmos 2553; it does not confirm the existence, hardware, or deployment status of an alleged operational weapon referred to as <em>Sputnik-S</em>. Keeping those two entities separate is the first rule of this inquiry.</p>
 
-<h2 id="orbit"><span class="ch-num">01</span>Why 2,000 kilometres stands out in the live catalogue</h2>
+<h2 id="sources"><span class="ch-num">01</span>Auditing the public reporting chain</h2>
 
-<p>Before concluding that an orbit is unusual, one ought to check the rest of the sky. On 16 December 2026, I downloaded eleven operational groups from CelesTrak’s public GP catalogue (<code>13,006</code> active spacecraft in total) alongside the individual GP and SATCAT records for NORAD <code>51511</code>.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<p>When a classified military programme leaks into the press, dozens of outlets quickly repeat the same details, creating an illusion of independent corroboration. Tracing the Cosmos 2553 record back to its originating sources leaves only four distinct evidentiary nodes between 2022 and late 2026:</p>
+
+<div class="sp-table-wrap">
+  <table class="sp-table">
+    <caption>Primary evidentiary nodes in the public Cosmos 2553 and Sputnik-S record (2022–2026).</caption>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Originating Source</th>
+        <th>Evidentiary Type</th>
+        <th>What It Actually States</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>5 Feb 2022</td>
+        <td>Public launch &amp; CelesTrak GP/SATCAT<sup class="cite"><a href="#ref-1">[1]</a></sup></td>
+        <td>Direct observation</td>
+        <td>Soyuz-2.1v launches NORAD <code>51511</code> (<code>2022-011A</code>) from Plesetsk into 1,993 × 2,000 km at 67.09°.</td>
+      </tr>
+      <tr>
+        <td>15 Feb 2024</td>
+        <td>White House NSC public briefing<sup class="cite"><a href="#ref-2">[2]</a></sup></td>
+        <td>Named official statement</td>
+        <td>Confirms U.S. intelligence on a Russian space-based ASAT capability in development; states it is not yet operational and poses no immediate threat to people on Earth. Does <em>not</em> name Cosmos 2553.</td>
+      </tr>
+      <tr>
+        <td>May 2024 &amp; Apr 2025</td>
+        <td><em>Wall Street Journal</em> &amp; <em>Reuters</em> citing unnamed U.S. officials<sup class="cite"><a href="#ref-3">[3]</a></sup></td>
+        <td>Single-origin government assessment (anonymous)</td>
+        <td>Links Cosmos 2553 to component R&amp;D for Russia’s nuclear ASAT programme while explicitly stating Cosmos 2553 does <em>not</em> carry a nuclear weapon. Syndicated repeats across outlets trace back to this same U.S. assessment.</td>
+      </tr>
+      <tr>
+        <td>25 Apr 2025</td>
+        <td>LeoLabs &amp; Slingshot Aerospace (via <em>Reuters</em>)<sup class="cite"><a href="#ref-4">[4]</a></sup></td>
+        <td>Independent commercial SDA observation</td>
+        <td>Doppler radar and optical photometry indicate Cosmos 2553 appears to have lost attitude control and begun tumbling—a genuinely independent physical observation, though unable to identify the cause of failure.</td>
+      </tr>
+      <tr>
+        <td>23 Nov 2026</td>
+        <td>WDR / NDR / <em>Süddeutsche Zeitung</em><sup class="cite"><a href="#ref-5">[5]</a></sup></td>
+        <td>Unverified intelligence reporting</td>
+        <td>Cites European intelligence warnings of an alleged operational Russian nuclear satellite programme named <em>Sputnik-S</em>. Denied by Moscow; uncorroborated by public orbital telemetry.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>That audit immediately clarifies what we are investigating. Official U.S. statements confirmed a <em>capability under development</em>; anonymous briefings linked Cosmos 2553 as a <em>non-nuclear component testbed</em>; independent commercial trackers observed a <em>tumbling satellite</em> in April 2025; and European reporting introduced the name <em>Sputnik-S</em> for an alleged operational follow-on. None of those public sources establish what is welded inside Cosmos 2553’s bus.</p>
+
+<h2 id="orbit"><span class="ch-num">02</span>Why 2,000 kilometres stands out in the live catalogue</h2>
+
+<p>To check whether Cosmos 2553’s orbit is genuinely unusual—rather than merely unfamiliar—I downloaded eleven operational groups from CelesTrak’s public GP catalogue on 16 December 2026 (<code>13,006</code> active spacecraft in total) alongside the individual GP and SATCAT records for NORAD <code>51511</code>.<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
 
 <div class="sp-table-wrap">
   <table class="sp-table">
@@ -53,17 +105,25 @@
   </table>
 </div>
 
-<p>The catalogue confirms that Cosmos 2553 occupies an unusually empty region of low Earth orbit. Commercial broadband constellations cluster below 600 km (Starlink) and between 1,070 and 1,210 km (OneWeb, Qianfan, Guowang); optical and radar imaging spacecraft hug the 450–800 km sun-synchronous spine because active radar power falls off as \(R^{-4}\) and optical ground resolution degrades linearly with altitude. Raising a radar from 550 km to 1,997 km penalises its two-way link budget by \((1997/550)^4 \approx 174\times\) (−22.4 dB). That makes routine tactical Earth observation an unlikely primary mission, though it does not by itself tell us what the spacecraft was built to test.</p>
+<p>The live download confirms that Cosmos 2553 sits in a remarkably empty neighbourhood. Commercial broadband constellations cluster below 600 km (Starlink) and between 1,070 and 1,210 km (OneWeb, Qianfan, Guowang); optical and radar imaging spacecraft hug the 450–800 km sun-synchronous spine because active radar power falls off as \(R^{-4}\) and optical ground resolution degrades linearly with altitude. Raising an active radar from 550 km to 1,997 km penalises its two-way link budget by \((1997/550)^4 \approx 174\times\) (−22.4 dB). That makes routine tactical Earth observation an unlikely primary mission, though it does not by itself tell us what the spacecraft was built to test.</p>
 
-<h2 id="bstar"><span class="ch-num">02</span>The negative BSTAR clue—and why a control test overturned it</h2>
+<details class="sp-tech">
+  <summary>Technical note: catalogue sampling scope and what is omitted</summary>
+  <div>
+    <p>CelesTrak’s bulk <code>GROUP=active</code> endpoint rate-limited repeated queries during retrieval, so this dataset aggregates eleven named operational groups (<code>starlink</code>, <code>oneweb</code>, <code>qianfan</code>, <code>hulianwang</code>, <code>planet</code>, <code>resource</code>, <code>military</code>, <code>gnss</code>, <code>stations</code>, <code>science</code>, <code>globalstar</code>) plus <code>CATNR=51511</code>, totalling 13,006 active payloads (12,926 before adding the 80 science/Globalstar controls).</p>
+    <p>It does <em>not</em> include retired rocket bodies, fragmentation debris, geostationary communications fleets, or minor classified/amateur payloads outside those eleven groups. Even in the complete Space-Track catalogue, however, active payloads between 1,600 and 2,400 km remain sparse because the altitude lies squarely inside the inner Van Allen proton belt—above civilian altimetry satellites such as Jason-3 (1,336 km) and Globalstar (1,414 km), yet far below geodetic spheres such as LAGEOS (5,860 km) and navigation constellations (19,100–23,200 km).</p>
+  </div>
+</details>
 
-<p>Cosmos 2553’s live GP record from 16 December 2026 contains an eye-catching number: <code>BSTAR = −0.00037158</code>.<sup class="cite"><a href="#ref-1">[1]</a></sup> In the SGP4 propagator, <code>BSTAR</code> is a pseudo-ballistic drag parameter. Because atmospheric drag always removes orbital energy, satellites flying through real air at 450–550 km almost always carry positive <code>BSTAR</code> values. In an earlier draft of this investigation, I treated Cosmos 2553’s negative value as a distinctive signature of a zero-drag orbit worth highlighting on its own.</p>
+<h2 id="bstar"><span class="ch-num">03</span>The negative BSTAR clue—and why a control test overturned it</h2>
 
-<p>Before letting that stand, I checked <strong>12,137 real civilian spacecraft</strong> in the same CelesTrak download as a control group (Experiment E1). The control test immediately corrected the overstatement: <strong>23.7%</strong> of civilian spacecraft between 1,000 and 1,250 km, <strong>22.2%</strong> between 1,250 and 1,600 km, and <strong>1 of the only 2</strong> civilian science spacecraft between 1,600 and 2,400 km also carry negative <code>BSTAR</code> values. Above 1,000 km, neutral air density falls so low that the SGP4 orbit-fitter routinely absorbs solar radiation pressure and fitting residuals into the drag slot with either sign. Negative <code>BSTAR</code> tells us nothing unusual about Cosmos 2553’s construction; what survives the control test is simply the scarcity of spacecraft at 2,000 km.</p>
+<p>Cosmos 2553’s live GP record from 16 December 2026 contains an eye-catching number: <code>BSTAR = −0.00037158</code>.<sup class="cite"><a href="#ref-1">[1]</a></sup> In the SGP4 propagator, <code>BSTAR</code> is a pseudo-ballistic drag parameter. Because atmospheric drag always removes orbital energy, satellites flying through real air at 450–550 km almost always carry positive <code>BSTAR</code> values. In an earlier draft of this investigation, I treated Cosmos 2553’s negative value as a distinctive signature worth highlighting on its own.</p>
+
+<p>Before letting that stand, I tested <strong>12,137 real civilian spacecraft</strong> in the same CelesTrak download as a control group (Experiment E1). The control test immediately overturned the earlier interpretation: <strong>23.7%</strong> of civilian spacecraft between 1,000 and 1,250 km, <strong>22.2%</strong> between 1,250 and 1,600 km, and <strong>1 of the only 2</strong> civilian science spacecraft between 1,600 and 2,400 km also carry negative <code>BSTAR</code> values. Above 1,000 km, neutral air density falls so low that the SGP4 orbit-fitter routinely absorbs solar radiation pressure and fitting residuals into the drag slot with either sign. Negative <code>BSTAR</code> tells us nothing unusual about Cosmos 2553’s construction; what survives the control test is simply the scarcity of active spacecraft at 2,000 km.</p>
 
 <figure class="sp-fig wide">
   <img src="../assets/sputnik-s/ch2_02_bstar_control_audit.webp" width="1600" height="720" loading="lazy" alt="Bar chart of the percentage of 12,137 real civilian spacecraft carrying negative SGP4 BSTAR values across four altitude bands from 400 to 2,400 km.">
-  <figcaption><b>What am I looking at?</b> The fraction of 12,137 real civilian CelesTrak spacecraft (16 December 2026) carrying negative SGP4 <code>BSTAR</code> values, binned by mean altitude. <b>What should I notice?</b> Negative <code>BSTAR</code> rises from 11.7% in the 400–600 km drag band to 23.7% above 1,000 km and 50% (1 of 2) above 1,600 km—showing that Cosmos 2553’s negative value is a routine orbit-fitting artefact rather than a spacecraft-specific anomaly.</figcaption>
+  <figcaption>Negative <code>BSTAR</code> values are common among higher-altitude civilian spacecraft in this catalogue, rising from 11.7% in the 400–600 km drag band to 23.7% above 1,000 km and 50% (1 of 2) above 1,600 km. Cosmos 2553 is not exceptional on this measure. Observation: 12,137 civilian spacecraft from CelesTrak, 16 December 2026.</figcaption>
 </figure>
 
 <section id="sp-lab-bstar" class="sp-lab wide" aria-label="Interactive civilian BSTAR control audit">
@@ -81,20 +141,20 @@
   <p class="sp-lab-limit"><b>What this interaction does not establish:</b> Single-epoch <code>BSTAR</code> values cannot measure spacecraft mass or area-to-mass ratio directly; doing so requires multi-month historical ephemeris fitting, which is examined in Chapter III.</p>
 </section>
 
-<h2 id="proton"><span class="ch-num">03</span>The inner proton belt and Solar Cycle 25</h2>
+<h2 id="proton"><span class="ch-num">04</span>The inner proton belt and Solar Cycle 25</h2>
 
-<p>Why would any operator deliberately place a spacecraft into a nearly empty 2,000 km band? One widely discussed physical factor is the natural inner Van Allen proton belt. In the steady-state NASA AP-8 trapped-proton model behind 2 mm of aluminium shielding, annual ionising dose rises from roughly 1.1–1.5 krad/yr at Starlink’s 473–550 km shells to approximately <strong>73 krad/yr</strong> at 2,000 km.<sup class="cite"><a href="#ref-6">[6]</a></sup> Over the roughly three years between Cosmos 2553’s launch in February 2022 and its reported loss of attitude control in April 2025, that steady-state model implies an accumulated dose near <strong>220 krad</strong>—the same dose that would take more than a century at 550 km.</p>
+<p>Why would any operator deliberately place a spacecraft into a nearly empty 2,000 km band? One widely discussed physical factor is the natural inner Van Allen proton belt. In the steady-state NASA AP-8 trapped-proton model behind 2 mm of aluminium shielding, annual ionising dose rises from roughly 1.1–1.5 krad/yr at Starlink’s 473–550 km shells to approximately <strong>73 krad/yr</strong> at 2,000 km.<sup class="cite"><a href="#ref-6">[6]</a></sup> Over the roughly three years between Cosmos 2553’s launch in February 2022 and its reported loss of attitude control in April 2025, that steady-state model implies an accumulated dose near <strong>220 krad</strong>—a total dose that would take more than a century at 550 km.</p>
 
 <figure class="sp-fig wide">
   <img src="../assets/sputnik-s/ch2_03_proton_belt_model.webp" width="1600" height="720" loading="lazy" alt="Modelled AP-8 steady-state annual proton dose behind 2 mm aluminium from 350 to 2,800 km with an illustrative uncertainty band.">
-  <figcaption><b>What am I looking at?</b> Steady-state NASA AP-8 scaling of annual inner-belt proton dose behind 2 mm aluminium (dashed blue line, with ±40% model/shielding band). <b>What should I notice?</b> Cosmos 2553’s 1,997 km altitude sits near the peak of the inner proton belt—consistent with accelerated radiation-testing hypotheses, though the April 2025 attitude loss could equally reflect mechanical or power-system failure.</figcaption>
+  <figcaption>Steady-state NASA AP-8 scaling of annual inner-belt proton dose behind 2 mm aluminium (dashed curve, with ±40% model and shielding uncertainty band). Cosmos 2553’s 1,997 km orbit sits near the inner proton belt peak, consistent with accelerated radiation-testing hypotheses, though the April 2025 attitude loss could equally reflect a mechanical or power fault. Model: NASA AP-8 scaling.</figcaption>
 </figure>
 
-<p>Comparing NOAA’s observed Solar Cycle 25 sunspot record (2019–2026) against Solar Cycle 19 (1954–1964, when the United States conducted Operation Argus and Starfish Prime) adds a second environmental detail.<sup class="cite"><a href="#ref-7">[7]</a></sup> Both cycles reached strong maxima that heated and expanded Earth’s upper thermosphere. As Solar Cycle 25 declines toward its expected 2030–2031 minimum, neutral atmospheric density at 550 km drops by roughly an order of magnitude—extending both trapped-electron lifetimes and uncontrolled derelict decay times.</p>
+<p>Comparing NOAA’s observed Solar Cycle 25 sunspot record (2019–2026) against Solar Cycle 19 (1954–1964, when the United States conducted Operation Argus and Starfish Prime) adds a second environmental variable.<sup class="cite"><a href="#ref-7">[7]</a></sup> Both cycles reached strong maxima that heated and expanded Earth’s upper thermosphere. As Solar Cycle 25 declines toward its expected 2030–2031 minimum, neutral atmospheric density at 550 km drops by roughly an order of magnitude—extending both trapped-electron lifetimes and uncontrolled derelict decay times across every low-Earth-orbit constellation.</p>
 
 <figure class="sp-fig wide">
   <img src="../assets/sputnik-s/ch2_04_solar_cycle_comparison.webp" width="1600" height="700" loading="lazy" alt="Observed monthly NOAA sunspot numbers comparing Solar Cycle 19 (1954-1964) and Solar Cycle 25 (2019-2026).">
-  <figcaption><b>What am I looking at?</b> Observed monthly sunspot numbers from NOAA SWPC comparing Solar Cycle 19 (dashed grey) and Solar Cycle 25 (solid blue). <b>What should I notice?</b> Cosmos 2553 operated through the peak of Solar Cycle 25; the thermospheric contraction ahead in 2030–2031 is a geophysical variable that affects every low-Earth-orbit constellation.</figcaption>
+  <figcaption>Observed monthly sunspot numbers comparing Solar Cycle 19 (1954–1964, dashed grey) and Solar Cycle 25 (2019–2026, solid blue). Cosmos 2553 operated through the peak of Solar Cycle 25; the approaching 2030–2031 solar minimum reduces thermospheric drag and slows natural clearing of both debris and trapped particles. Observation: NOAA SWPC, 3,335 monthly records, 16 December 2026.</figcaption>
 </figure>
 
 <div class="sp-note-box">
@@ -105,11 +165,11 @@
 <section class="sp-refs" aria-label="References">
   <h2>References</h2>
   <ol>
-    <li id="ref-1">CelesTrak GP &amp; SATCAT records for NORAD 51511 (<code>COSMOS 2553</code>, <code>2022-011A</code>) and 11 operational groups (<code>13,006</code> spacecraft), retrieved 16 December 2026 from <a href="https://celestrak.org/NORAD/elements/gp.php?CATNR=51511&amp;FORMAT=json">celestrak.org</a> (public domain).</li>
-    <li id="ref-2">White House National Security Council public confirmation of Russian space-based anti-satellite capability development, 15 February 2024 (primary U.S. government statement).</li>
+    <li id="ref-1">CelesTrak GP &amp; SATCAT records for NORAD <code>51511</code> (<code>COSMOS 2553</code>, <code>2022-011A</code>) and 11 operational groups (<code>13,006</code> active spacecraft), retrieved 16 December 2026 from <a href="https://celestrak.org/NORAD/elements/gp.php?CATNR=51511&amp;FORMAT=json">celestrak.org</a> (public domain).</li>
+    <li id="ref-2">White House National Security Council public briefing confirming U.S. intelligence on a Russian space-based anti-satellite capability under development, 15 February 2024 (primary U.S. government statement).</li>
     <li id="ref-3">Reporting citing unnamed U.S. officials linking Cosmos 2553 to Russia’s nuclear ASAT R&amp;D programme while stating it carries no nuclear weapon (<em>Wall Street Journal</em>, May 2024; <em>Reuters</em>, 25 April 2025 — treated as one originating U.S. government assessment).</li>
     <li id="ref-4">Commercial space-domain-awareness observations (LeoLabs, Slingshot Aerospace) reporting apparent tumbling of Cosmos 2553, <em>Reuters</em>, 25 April 2025.</li>
-    <li id="ref-5">German investigative broadcast reporting on an alleged Russian nuclear satellite programme referred to as “Sputnik-S” (November 2026; denied by Moscow; unverified by public orbital telemetry).</li>
+    <li id="ref-5">WDR, NDR &amp; <em>Süddeutsche Zeitung</em> broadcast reporting on an alleged Russian nuclear satellite programme referred to as “Sputnik-S” (23 November 2026; denied by Moscow; unverified by public orbital telemetry).</li>
     <li id="ref-6">Sawyer, D. M. &amp; Vette, J. I., <em>AP-8 Trapped Proton Environment for Solar Maximum and Solar Minimum</em>, NASA-TM-X-72605 (1976).</li>
     <li id="ref-7">NOAA Space Weather Prediction Center, <em>Observed Solar Cycle Indices</em> (1749–2026, 3,335 monthly records), retrieved 16 December 2026 from <a href="https://services.swpc.noaa.gov/json/solar-cycle/observed-solar-cycle-indices.json">services.swpc.noaa.gov</a> (public domain).</li>
   </ol>

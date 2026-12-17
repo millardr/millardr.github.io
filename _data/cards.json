@@ -212,7 +212,7 @@
  {
   "slug": "orbital-06-sputnik-s-catalog",
   "title": "The Satellite Nobody Can Explain · Project Sputnik-S, Chapter II · Rory Millard",
-  "desc": "Examining the publicly tracked Cosmos 2553 spacecraft (NORAD 51511) against 13,006 live CelesTrak spacecraft, civilian BSTAR controls, and NOAA Solar Cycle 25 records.",
+  "desc": "Auditing Cosmos 2553 (NORAD 51511) against 13,006 live CelesTrak spacecraft, a 12,137-satellite civilian BSTAR control test, NOAA Solar Cycle 25 indices, and the public reporting chain.",
   "kicker": "Project Sputnik-S · Chapter II",
   "theme": "sputnik"
  },
@@ -226,14 +226,14 @@
  {
   "slug": "orbital-08-sputnik-s-shadow-and-watchers",
   "title": "Shadow, Signal, and Silence · Project Sputnik-S, Chapter IV · Rory Millard",
-  "desc": "Testing eclipse thermal balance, S-band oscillator drift, GNSS radio-occultation plasma wakes, and public proximity tracking—and showing strictly where indirect observation stops.",
+  "desc": "Testing eclipse thermal balance, S-band oscillator drift, live SatNOGS database records, and GNSS radio-occultation plasma wakes—and showing strictly where indirect observation stops.",
   "kicker": "Project Sputnik-S · Chapter IV",
   "theme": "sputnik"
  },
  {
   "slug": "orbital-09-sputnik-s-architecture-and-coercion",
   "title": "Archives, Resilience, and the Information Ceiling · Project Sputnik-S, Chapter V · Rory Millard",
-  "desc": "Comparing published 1962 Starfish Prime measurements against simplified belt models, testing dipole coupling across 2026 constellations, running a 24-ordering Shapley resilience audit, and auditing correlated intelligence reporting.",
+  "desc": "Comparing digitised 1962 Telstar 1 and Explorer 15 measurements against simplified belt models, testing dipole coupling across 2026 constellations, auditing correlated intelligence reporting, and stating six falsifiable predictions.",
   "kicker": "Project Sputnik-S · Chapter V",
   "theme": "sputnik"
  },
@@ -243,6 +243,13 @@
   "desc": "A five-part computational physics series examining dual-use satellite constellations, heavy-chunk Kessler criticality across the solar cycle, correlated risk in proposed million-satellite clusters, kinetic attrition, non-Keplerian ice projectiles, and vacuum nuclear radiation belts.",
   "kicker": "Orbital Warfare · Research Series",
   "theme": "orbital-rf"
+ },
+ {
+  "slug": "orbital-sputnik-s",
+  "title": "Project Sputnik-S — What Can Public Evidence Establish About Cosmos 2553?",
+  "desc": "A five-chapter independent scientific investigation into Cosmos 2553 (NORAD 51511), its reported connection to Russia's alleged Sputnik-S programme, historical 1962 radiation measurements, and the limits of open-source inference.",
+  "kicker": "Project Sputnik-S · Five-Chapter Investigation",
+  "theme": "sputnik"
  },
  {
   "slug": "projects",

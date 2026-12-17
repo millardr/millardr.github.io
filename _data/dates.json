@@ -50,9 +50,9 @@
   "sha": "b7fdfda8213393d7"
  },
  "_pages/index.html": {
-  "modified": "2026-12-16",
+  "modified": "2026-12-17",
   "published": "2026-11-21",
-  "sha": "b923dd94d396bc65"
+  "sha": "d7aa750972a94e43"
  },
  "_pages/methodology.html": {
   "modified": "2026-12-15",
@@ -112,7 +112,7 @@
  "_pages/orbital/05-the-magnetic-bottle.html": {
   "modified": "2026-12-17",
   "published": "2026-12-15",
-  "sha": "878f211d4acf8f28"
+  "sha": "1b7ad0d26f736247"
  },
  "_pages/orbital/06-holding-the-sky-hostage.html": {
   "modified": "2026-12-16",
@@ -122,7 +122,7 @@
  "_pages/orbital/06-sputnik-s-catalog.html": {
   "modified": "2026-12-17",
   "published": "2026-12-16",
-  "sha": "339f8c6fde9b6919"
+  "sha": "85233adca83bbd62"
  },
  "_pages/orbital/07-osint-forensics.html": {
   "modified": "2026-12-16",
@@ -132,22 +132,27 @@
  "_pages/orbital/07-sputnik-s-geiger-and-sunlight.html": {
   "modified": "2026-12-17",
   "published": "2026-12-16",
-  "sha": "08f61773cb6bceb4"
+  "sha": "d028b4ef0b741b1d"
  },
  "_pages/orbital/08-sputnik-s-shadow-and-watchers.html": {
   "modified": "2026-12-17",
   "published": "2026-12-16",
-  "sha": "ff77f54c012ebd8e"
+  "sha": "a0d0064bf8163ce5"
  },
  "_pages/orbital/09-sputnik-s-architecture-and-coercion.html": {
   "modified": "2026-12-17",
   "published": "2026-12-16",
-  "sha": "527e52c2f11488a5"
+  "sha": "44f88510daf3698a"
  },
  "_pages/orbital/index.html": {
-  "modified": "2026-12-16",
+  "modified": "2026-12-17",
   "published": "2026-12-14",
-  "sha": "36d8584b4bad2b75"
+  "sha": "d8bcbec63c664cc7"
+ },
+ "_pages/orbital/sputnik-s.html": {
+  "modified": "2026-12-17",
+  "published": "2026-12-17",
+  "sha": "b9a25913dea42173"
  },
  "_pages/projects.html": {
   "modified": "2026-12-16",
@@ -160,9 +165,9 @@
   "sha": "38a690f177b02bfa"
  },
  "_pages/writing.html": {
-  "modified": "2026-12-16",
+  "modified": "2026-12-17",
   "published": "2026-11-21",
-  "sha": "5c507c9e57ce27a1"
+  "sha": "5ac3146339c382db"
  },
  "_series/01-a-tour.html": {
   "modified": "2026-11-23",

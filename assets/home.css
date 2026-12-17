@@ -164,3 +164,31 @@
 .hm-issues strong {font:400 clamp(1.45rem,2.3vw,2.25rem)/1.04 var(--display);letter-spacing:-.02em}
 .hm-issues a:hover strong,.hm-issues a:focus-visible strong {text-decoration:underline;text-underline-offset:.16em}
 @media(max-width:560px){.hm-issues a{display:grid;grid-template-columns:30% 1fr;gap:7px 14px;align-items:center}.hm-issues img{grid-row:span 2;aspect-ratio:1.2}.hm-issues span{align-self:end;font-size:.65rem}.hm-issues strong{align-self:start;font-size:1.25rem}}
+
+/* Project Sputnik-S homepage feature */
+.hm-sputnik { padding: 72px 0 68px; margin-top: 56px; background: #F5F2EA; color: #202226; border-top: 1px solid #D7D4CC; border-bottom: 1px solid #D7D4CC; }
+html[data-theme="dark"] .hm-sputnik { background: #181B20; color: #E6E3DA; border-color: #2E3239; }
+.hm-sp-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; margin-bottom: 32px; }
+.hm-sp-head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.2vw, 54px); line-height: 1.04; letter-spacing: -0.025em; margin: 12px 0 14px; max-width: 18ch; text-wrap: balance; }
+.hm-sp-head h2 em { font-style: italic; color: #315B78; }
+html[data-theme="dark"] .hm-sp-head h2 em { color: #7BA8C7; }
+.hm-sp-head .lede { font-size: 18.5px; line-height: 1.55; color: #55595E; max-width: 40em; margin: 0; }
+html[data-theme="dark"] .hm-sp-head .lede { color: #9FA3A9; }
+.hm-sp-head .more { font-family: var(--sans); font-size: 14px; font-weight: 500; color: #315B78; border-bottom: 1.5px solid #315B78; padding-bottom: 3px; white-space: nowrap; }
+html[data-theme="dark"] .hm-sp-head .more { color: #7BA8C7; border-bottom-color: #7BA8C7; }
+.hm-sp-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid currentColor; }
+.hm-sp-list li { border-bottom: 1px solid #D7D4CC; }
+html[data-theme="dark"] .hm-sp-list li { border-bottom-color: #2E3239; }
+.hm-sp-list li a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: baseline; padding: 16px 0; color: inherit; }
+.hm-sp-list li i { font-style: normal; font-family: var(--display); font-size: 24px; color: #315B78; }
+html[data-theme="dark"] .hm-sp-list li i { color: #7BA8C7; }
+.hm-sp-list li strong { display: block; font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; margin-bottom: 3px; }
+.hm-sp-list li a:hover strong { color: #315B78; text-decoration: underline; text-underline-offset: 3px; }
+html[data-theme="dark"] .hm-sp-list li a:hover strong { color: #7BA8C7; }
+.hm-sp-list li small { display: block; font-family: var(--sans); font-size: 13.5px; line-height: 1.45; color: #62666B; }
+html[data-theme="dark"] .hm-sp-list li small { color: #9FA3A9; }
+@media (max-width: 640px) {
+  .hm-sputnik { padding: 48px 0 44px; margin-top: 36px; }
+  .hm-sp-list li a { grid-template-columns: 32px 1fr; gap: 10px; }
+  .hm-sp-list li strong { font-size: 19px; }
+}

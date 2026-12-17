@@ -2,18 +2,18 @@
 {
   "out": "orbital/08-sputnik-s-shadow-and-watchers.html",
   "title": "Shadow, Signal, and Silence · Project Sputnik-S, Chapter IV · Rory Millard",
-  "desc": "Testing eclipse thermal balance, S-band oscillator drift, GNSS radio-occultation plasma wakes, and public proximity tracking—and showing strictly where indirect observation stops.",
+  "desc": "Testing eclipse thermal balance, S-band oscillator drift, live SatNOGS database records, and GNSS radio-occultation plasma wakes—and showing strictly where indirect observation stops.",
   "active": "part8",
   "layout": "sputnik",
   "maths": true,
-  "crumb": "Chapter IV · Shadow & Signal",
+  "crumb": "Chapter IV · Shadow, Signal, and Silence",
   "chapter_label": "Project Sputnik-S · Chapter IV",
   "card_kicker": "Project Sputnik-S · Chapter IV",
   "h1": "Shadow, Signal, and Silence",
   "dek": "When sunlight and cameras hit their physical limits, can Earth’s shadow, radio-carrier stability, or ionospheric radio occultation tell us more about Cosmos 2553? Each channel answers one narrow engineering question—and leaves the classified interior untouched.",
-  "lead_img": "assets/sputnik-s/ch4_01_eclipse_constraints.webp",
-  "lead_alt": "Two-panel plot showing seasonal eclipse duration versus solar beta angle at 1,997 km on the left and modelled 35-minute radiative cooling curves on the right.",
-  "lead_cap": "<b>What am I looking at?</b> Left: exact geometric eclipse duration per 127.1-minute orbit at 1,997 km as a function of solar beta angle. Right: modelled 35-minute radiative cooling trajectories for 0 W, 250 W, and 2 kW internal dissipation. <b>What should I notice?</b> Above |β| = 49.6°, Cosmos 2553 experiences zero eclipse at all; during eclipse seasons, thermal measurements separate kilowatt-class internal power from passive buses, but cannot distinguish cold structural materials from the ground.",
+  "lead_img": "assets/sputnik-s/ch4_hero_shadow_geometry.svg",
+  "lead_alt": "True-to-scale cross-section of Earth's umbra shadow cone and Cosmos 2553's 1,997 km orbit, contrasting low-beta 35.4-minute eclipses against high-beta continuous sunlight.",
+  "lead_cap": "True-to-scale orbital geometry at 1,997 km altitude (127.1-minute period). When the solar beta angle |β| exceeds 49.6°, the orbit misses Earth’s umbra completely and remains in continuous sunlight for weeks. Illustration: exact spherical-Earth shadow geometry.",
   "assets": ["sputnik-s.css"]
 }
 -->
@@ -22,20 +22,35 @@
 
 <h2 id="thermal"><span class="ch-num">01</span>Thermodynamics in shadow—and seasonal blind spots</h2>
 
-<p>When a spacecraft enters Earth’s shadow, external solar heating drops from 1,361 W/m² to zero, and its bulk temperature evolves according to \(C_{\text{th}}\, dT/dt = P_{\text{int}} - \varepsilon\sigma A_{\text{rad}} T^4\). At 1,997 km, however, orbital geometry imposes an immediate scheduling constraint. Whenever the solar beta angle \(|\beta|\) exceeds \(\arcsin(R_E / (R_E + h)) = 49.6^\circ\), the satellite never touches Earth’s shadow cone and flies in continuous sunlight for weeks at a time.</p>
+<p>When a spacecraft enters Earth’s shadow, external solar heating drops from 1,361 W/m² to zero, and its bulk temperature evolves according to \(C_{\text{th}}\, dT/dt = P_{\text{int}} - \varepsilon\sigma A_{\text{rad}} T^4\). At 1,997 km, however, orbital geometry imposes an immediate seasonal constraint. Whenever the solar beta angle \(|\beta|\) exceeds \(\arcsin(R_E / (R_E + h)) = 49.6^\circ\), the satellite never touches Earth’s shadow cone and flies in continuous sunlight for weeks at a time.</p>
 
-<p>During low-\(\beta\) eclipse seasons (up to 35.4 minutes of shadow per orbit), radiative cooling cleanly separates high-power active nuclear sources—such as a 2 kW thermal RTG exiting near 326 K or a 50 kW space reactor glowing above 570 K—from an ordinary 0–250 W bus exiting near 286–291 K. Subtle differences in passive heat capacity, by contrast, produce exit-temperature shifts of only a few kelvin, sitting below the typical ~4 K atmospheric water-vapour uncertainty of ground-based long-wave infrared telescopes. Thermal photometry can rule an operating space reactor in or out; it cannot identify the internal hardware of a cold spacecraft.</p>
+<figure class="sp-fig wide">
+  <img src="../assets/sputnik-s/ch4_01_eclipse_constraints.webp" width="1600" height="680" loading="lazy" alt="Two-panel plot showing seasonal eclipse duration versus solar beta angle at 1,997 km on the left and modelled 35-minute radiative cooling curves on the right.">
+  <figcaption>Left: exact geometric eclipse duration per 127.1-minute orbit at 1,997 km versus solar beta angle. Right: modelled 35-minute radiative cooling trajectories for 0 W, 250 W, and 2 kW internal dissipation. Thermal photometry separates kilowatt-class active power from passive buses during eclipse seasons, but cannot distinguish cold structural materials from the ground. Model: geometric umbra and lumped-capacitance radiative ODE.</figcaption>
+</figure>
 
-<h2 id="rf"><span class="ch-num">02</span>Radio carriers, Doppler sweeps, and plasma wakes</h2>
+<p>During low-\(\beta\) eclipse seasons (up to 35.4 minutes of umbra per orbit), radiative cooling cleanly separates high-power active nuclear sources—such as a 2 kW thermal RTG exiting near 326 K or a 50 kW space reactor glowing above 570 K—from an ordinary 0–250 W bus exiting near 286–291 K. Subtle differences in passive heat capacity, by contrast, produce exit-temperature shifts of only a few kelvin, sitting below the typical ~4 K atmospheric water-vapour uncertainty of ground-based long-wave infrared telescopes. Thermal photometry can rule an operating space reactor in or out; it cannot identify the internal hardware of a cold spacecraft.</p>
+
+<h2 id="rf"><span class="ch-num">02</span>Radio carriers, SatNOGS silence, and plasma wakes</h2>
 
 <p>What about the radio spectrum? Amateur software-defined radio networks such as SatNOGS have demonstrated that even when telemetry payloads are encrypted, the raw S-band carrier (around 2.2 GHz) can betray oscillator stability during eclipse cooling: a commercial <code>TCXO</code> (±2 ppm) drifts roughly 4,400 Hz, a military <code>OCXO</code> (±0.05 ppm) drifts ~110 Hz, and a space-qualified <code>USO</code> (±0.002 ppm) holds within 4.4 Hz.</p>
 
-<p>Two practical complications immediately narrow that method for Cosmos 2553. First, a live query of the public SatNOGS transmitter database for NORAD <code>51511</code> on 16 December 2026 returned <strong>zero catalogued transmitters</strong>.<sup class="cite"><a href="#ref-1">[1]</a></sup> That absence does not establish radio silence—military spacecraft routinely operate outside amateur bands or transmit only over domestic ground stations—but it means there is no public amateur waterfall archive to analyse today. Second, as Figure 4.2A shows, a 26-minute overhead pass at 1,997 km sweeps nearly <code>±40 kHz</code> in raw Keplerian Doppler shift (slope ~150 Hz/s at closest approach), meaning a one-second TLE timing error completely swamps an <code>OCXO</code> drift unless the ephemeris is co-fitted directly to the carrier.</p>
+<p>Two practical complications immediately narrow that method for Cosmos 2553. First, a live query of the public SatNOGS transmitter database for NORAD <code>51511</code> on 16 December 2026 returned <strong>zero catalogued transmitters</strong>.<sup class="cite"><a href="#ref-1">[1]</a></sup> It is essential not to misread that empty row: a missing database entry is <em>not</em> proof of radio silence. Military spacecraft routinely transmit on allocated S/X/Ka bands outside amateur coverage, use narrow-beam encrypted bursts triggered only over domestic ground stations in Russia, or simply lack volunteer observers who have identified and submitted their downlink frequencies. All the zero-transmitter result establishes is that no public amateur waterfall archive exists to analyse today.</p>
+
+<p>Second, even if a carrier were recorded during an overhead pass, orbital kinematics swamp small oscillator drifts unless handled with care. Across a 26-minute pass at 1,997 km, a 2.2 GHz carrier sweeps nearly <code>±40 kHz</code> in raw Keplerian Doppler shift (slope ~150 Hz/s at closest approach). A one-second TLE timing error introduces a 150 Hz residual—larger than the entire thermal drift of a military <code>OCXO</code>—unless the ephemeris is co-fitted directly to the recorded carrier.</p>
 
 <figure class="sp-fig wide">
   <img src="../assets/sputnik-s/ch4_02_rf_and_gnss_bounds.webp" width="1600" height="660" loading="lazy" alt="Two-panel plot showing the +-40 kHz Keplerian S-band Doppler sweep on the left and modelled L1 GNSS-RO plasma-wake phase advance against the 0.5 mm COSMIC-2 noise floor on the right.">
-  <figcaption><b>What am I looking at?</b> Left: raw 2.2 GHz geometric Doppler shift across a 26-minute pass at 1,997 km. Right: modelled L1 (1.575 GHz) GNSS radio-occultation phase advance for a passive charging wake versus active electric thruster plumes against COSMIC-2’s 0.5 mm noise floor.<sup class="cite"><a href="#ref-2">[2]</a></sup> <b>What should I notice?</b> Passive spacecraft wakes produce ~0.005 mm—two orders of magnitude below the GNSS-RO noise floor—making ionospheric occultation a dead end for passive spacecraft.</figcaption>
+  <figcaption>Left: modelled 2.2 GHz geometric Doppler shift across a 26-minute overhead pass at 1,997 km. Right: modelled L1 (1.575 GHz) GNSS radio-occultation phase advance for a passive charging wake versus active electric thruster plumes compared against COSMIC-2’s 0.5 mm noise floor.<sup class="cite"><a href="#ref-2">[2]</a></sup> Passive spacecraft wakes produce ~0.005 mm—two orders of magnitude below the occultation floor. Model: Keplerian Doppler and ionospheric TEC dispersion.</figcaption>
 </figure>
+
+<details class="sp-tech">
+  <summary>Technical note: radiative cooling, Doppler slope, and GNSS-RO phase advance</summary>
+  <div>
+    <p>In shadow, an isothermal bus of thermal capacitance \(C_{\text{th}}\) and radiating area \(A_{\text{rad}}\) satisfies \(dT/dt = (P_{\text{int}} - \varepsilon\sigma A_{\text{rad}} T^4)/C_{\text{th}}\). For \(A_{\text{rad}} = 12\text{ m}^2\), \(\varepsilon = 0.85\), and \(C_{\text{th}} = 4.5 \times 10^5\text{ J/K}\), changing \(P_{\text{int}}\) from 0 W to 2,000 W raises the 35-minute exit temperature by ~39 K, whereas changing passive structural heat capacity by 25% shifts exit temperature by less than 3 K.</p>
+    <p>For a 2.2 GHz carrier at orbital speed \(v \approx 6.90\text{ km/s}\) and altitude \(h = 1,997\text{ km}\), the maximum Doppler rate at zenith is \(|\dot{f}_D| = f_0 v^2 / (c h) \approx 175\text{ Hz/s}\) (reduced to ~150 Hz/s on typical high-elevation passes). In GNSS radio occultation at \(f_{\text{L1}} = 1.57542\text{ GHz}\), an electron-density perturbation of integrated column \(\Delta \text{TEC}\) produces a phase advance \(\Delta L = 40.3\,\Delta \text{TEC} / f^2\); a passive charging wake (\(\sim 3 \times 10^{11}\text{ e}^-/\text{m}^2\)) yields ~0.005 mm, well below COSMIC-2’s 0.5 mm phase-noise floor.</p>
+  </div>
+</details>
 
 <h2 id="limits"><span class="ch-num">03</span>What indirect sensing actually resolves—and what it leaves open</h2>
 

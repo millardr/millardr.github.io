@@ -2,18 +2,19 @@
 {
   "out": "orbital/09-sputnik-s-architecture-and-coercion.html",
   "title": "Archives, Resilience, and the Information Ceiling · Project Sputnik-S, Chapter V · Rory Millard",
-  "desc": "Comparing published 1962 Starfish Prime measurements against simplified belt models, testing dipole coupling across 2026 constellations, running a 24-ordering Shapley resilience audit, and auditing correlated intelligence reporting.",
+  "desc": "Comparing digitised 1962 Telstar 1 and Explorer 15 measurements against simplified belt models, testing dipole coupling across 2026 constellations, auditing correlated intelligence reporting, and stating six falsifiable predictions.",
   "active": "part9",
   "layout": "sputnik",
   "maths": true,
-  "crumb": "Chapter V · Archives & Limits",
+  "crumb": "Chapter V · Archives, Resilience, and the Information Ceiling",
   "chapter_label": "Project Sputnik-S · Chapter V",
   "card_kicker": "Project Sputnik-S · Chapter V",
   "h1": "Archives, Resilience, and the Information Ceiling",
   "dek": "If public sensors cannot see inside Cosmos 2553 or confirm whether Sputnik-S exists as operational hardware, what can we actually say? Quite a lot—about the 1962 empirical record, the shared vulnerability of modern low Earth orbit, and how easily correlated reporting manufactures false certainty.",
-  "lead_img": "assets/sputnik-s/ch5_01_starfish_1962_comparison.webp",
-  "lead_alt": "Digitised 1962-1963 Starfish Prime trapped electron flux decay points at L=1.25 and L=1.15 with +-25 percent error bars compared against single-exponential decay curves.",
-  "lead_cap": "<b>What am I looking at?</b> Digitised 1962–1963 Starfish Prime trapped electron flux measurements (>0.5 MeV) from Brown et al. (1963) and Hess (1963) with ±25% digitisation/instrument uncertainty bars, overlaid with single-exponential fits. <b>What should I notice?</b> Real artificial-belt decay is non-exponential: steep early loss-cone depletion leaves a longer-lived equatorial tail that diverges from naive single-exponential approximations.",
+  "lead_img": "assets/orbital/archival-telstar-1-nasa-1962.jpg",
+  "lead_photo": true,
+  "lead_alt": "Archival 1962 NASA photograph of Bell Labs' Telstar 1 communications satellite undergoing inspection prior to launch.",
+  "lead_cap": "Bell Labs’ Telstar 1 spacecraft prior to its 10 July 1962 launch—one day after Starfish Prime. NASA, public domain. Telstar 1’s onboard silicon p-n junction detectors recorded the artificial radiation belt directly before command-decoder radiation damage silenced the satellite in November 1962.",
   "assets": ["sputnik-s.css", "sputnik-s-labs.js"]
 }
 -->
@@ -24,18 +25,33 @@
 
 <h2 id="starfish"><span class="ch-num">01</span>What 1962 actually measured—and where modern models remain uncertain</h2>
 
-<p>Any assessment of a nuclear-induced radiation belt rests heavily on a single historical experiment: the 9 July 1962 Starfish Prime detonation (1.4 Mt at 400 km over Johnston Atoll). In the figure at the top of this chapter, I digitised the published trapped-electron decay curves (&gt;0.5 MeV) measured by Bell Labs’ <em>Telstar 1</em><sup class="cite"><a href="#ref-1">[1]</a></sup> and NASA’s <em>Injun 1</em> and <em>Explorer 15</em><sup class="cite"><a href="#ref-2">[2]</a></sup> (±25% digitisation and instrument-calibration uncertainty band) and plotted them directly against single-exponential decay curves.</p>
+<p>Any assessment of a nuclear-induced radiation belt rests heavily on a single historical experiment: the 9 July 1962 Starfish Prime detonation (1.4 Mt at 400 km over Johnston Atoll). Rather than relying on abstract decay constants, I went back to the primary 1963 scientific papers—W. L. Brown, J. D. Gabbe, and W. Rosenzweig’s <em>Bell System Technical Journal</em> analysis of <em>Telstar 1</em><sup class="cite"><a href="#ref-1">[1]</a></sup> and W. N. Hess’s <em>Journal of Geophysical Research</em> synthesis of <em>Injun 1</em> and <em>Explorer 15</em><sup class="cite"><a href="#ref-2">[2]</a></sup>—and digitised their published trapped-electron decay curves (&gt;0.5 MeV) at \(L = 1.25\) and \(L = 1.15\).</p>
 
-<p>That comparison urges humility. A single exponential decay constant \(\tau\) cannot match both the rapid loss-cone clearing of the first month and the slow multi-year equatorial tail simultaneously. Moreover, 1962 spacecraft flew planar bipolar transistors and silicon solar cells, whereas modern constellations use 5–14 nm FinFET processors paired with commercial power MOSFETs and gallium-arsenide arrays. Calling a modern constellation-survival model “calibrated” merely because its peak flux matches Starfish Prime would overstate our precision; exact days-to-failure carry substantial uncertainty. Yet the qualitative lesson of 1962—that a single exoatmospheric burst turns the shared low-Earth-orbit environment hostile to unhardened commercial electronics—survives that uncertainty intact.</p>
+<figure class="sp-fig wide">
+  <img src="../assets/sputnik-s/ch5_01_starfish_1962_comparison.webp" width="1600" height="700" loading="lazy" alt="Digitised 1962-1963 Starfish Prime trapped electron flux decay points at L=1.25 and L=1.15 with +-25 percent error bars compared against single-exponential decay curves.">
+  <figcaption>Digitised 1962–1963 Starfish Prime omnidirectional trapped-electron flux (&gt;0.5 MeV) at \(L = 1.25\) and \(L = 1.15\) with ±25% combined digitisation and instrument-calibration error bars, overlaid with single-exponential fits. Real belt decay is non-exponential: rapid early loss-cone depletion leaves a longer-lived equatorial tail. Historical observations: Brown et al. (1963) and Hess (1963); fits: single-exponential model.</figcaption>
+</figure>
+
+<details class="sp-tech">
+  <summary>Technical note: 1962 archival digitisation procedure and ±25% uncertainty</summary>
+  <div>
+    <p>Flux points were transcribed from the published log-linear decay plots in Brown, Gabbe &amp; Rosenzweig (<em>BSTJ</em> 42(4), 1963, pp. 1505–1559, Figs. 16–22, <em>Telstar 1</em> omnidirectional electron detector) and Hess (<em>JGR</em> 68(3), 1963, pp. 667–683, Figs. 4–8, <em>Injun 1</em> and <em>Explorer 15</em> time histories). Because the original 1963 figures are logarithmic plots with different detector energy thresholds (&gt;0.5 MeV vs &gt;1.0 MeV) and geometric factors that carried ~15–20% absolute calibration uncertainty even in 1963, adding ~10% visual-axis transcription error in quadrature yields a conservative ±25% uncertainty bar on each plotted point.</p>
+    <p>Critically, comparing those points against single-exponential curves (\(\Phi(t) = \Phi_0 e^{-t/\tau}\)) demonstrates why a simplified model should <em>not</em> be described as “calibrated” merely because it passes through the same order of magnitude: early atmospheric scattering at low mirror altitudes decays faster than pitch-angle diffusion at the magnetic equator.</p>
+  </div>
+</details>
+
+<p>That comparison urges humility. A single exponential decay constant \(\tau\) cannot match both the rapid loss-cone clearing of the first month and the slow multi-year equatorial tail simultaneously. Moreover, 1962 spacecraft flew planar bipolar transistors and silicon solar cells, whereas modern constellations use 5–14 nm FinFET processors paired with commercial power MOSFETs and gallium-arsenide arrays. Exact days-to-failure for a modern fleet therefore carry substantial uncertainty. Yet the qualitative lesson of 1962—that a single exoatmospheric burst turns the shared low-Earth-orbit environment hostile to unhardened commercial electronics—survives that uncertainty intact.</p>
 
 <h2 id="dipole"><span class="ch-num">02</span>Dipole coupling and China’s strategic bind</h2>
 
-<p>Because Earth’s geomagnetic field lines arch from mid-latitudes to higher equatorial altitudes (\(L = (R_E + h)/(R_E \cos^2\lambda_m)\)), an artificial belt injected near 400–550 km does not stay confined to one altitude shell. An \(L = 1.20\) field line at 400 km mid-latitude arches straight through 1,274 km at the magnetic equator—slicing directly through China’s rapidly growing <code>Qianfan</code> (1,076 km) and <code>Hulianwang/Guowang</code> (1,156 km) broadband constellations.<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+<p>Because Earth’s geomagnetic field lines arch from mid-latitudes to higher equatorial altitudes (\(L = (R_E + h)/(R_E \cos^2\lambda_m)\)), an artificial belt injected near 400–550 km does not stay confined to one altitude shell. An \(L = 1.20\) field line at 400 km mid-latitude arches straight through 1,274 km at the magnetic equator—slicing directly through China’s rapidly growing <code>Qianfan</code> (1,076 km median altitude) and <code>Hulianwang/Guowang</code> (1,156 km) broadband constellations.<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
 
 <figure class="sp-fig wide">
   <img src="../assets/sputnik-s/ch5_02_dipole_coupling_arch.webp" width="1600" height="760" loading="lazy" alt="True-scale cross-section of Earth's dipole field showing an L=1.20 field line arching from 400 km mid-latitude through 1,274 km at the magnetic equator.">
-  <figcaption><b>What am I looking at?</b> True-scale dipole field-line geometry showing \(L = 1.10\), \(1.20\), and \(1.35\) arches relative to 550 km (Starlink) and 1,156 km (Guowang) shells. <b>What should I notice?</b> Dipole geometry makes a “China-safe” anti-Starlink radiation belt physically implausible—helping explain why China abstained rather than joining Russia’s April 2024 UN Security Council veto on Outer Space Treaty Article IV.<sup class="cite"><a href="#ref-4">[4]</a></sup></figcaption>
+  <figcaption>True-scale dipole field-line geometry showing \(L = 1.10\), \(1.20\), and \(1.35\) arches relative to 550 km (Starlink) and 1,156 km (Guowang) shells. Dipole coupling makes a “China-safe” anti-Starlink radiation belt physically implausible, consistent with Beijing’s abstention on UN Security Council draft resolution S/2024/302 in April 2024.<sup class="cite"><a href="#ref-4">[4]</a></sup> Model: centered geomagnetic dipole geometry; shell altitudes from CelesTrak, 16 December 2026.</figcaption>
 </figure>
+
+<p>That physical coupling sharpens the strategic paradox. Because detonation is indiscriminate—threatening Chinese constellations and crewed stations alongside Western infrastructure—actual peacetime use is deeply self-deterring. The strategic value of an orbital nuclear capability, if pursued, concentrates in <em>deployment without detonation</em>: holding a shared commercial sanctuary at risk to gain coercive leverage without firing the first shot.</p>
 
 <h2 id="resilience"><span class="ch-num">03</span>Testing Western resilience across 24 deployment orders</h2>
 
@@ -43,12 +59,12 @@
 
 <figure class="sp-fig wide">
   <img src="../assets/sputnik-s/ch5_03_shapley_sensitivity.webp" width="1600" height="710" loading="lazy" alt="Horizontal grouped bar chart showing average marginal blackout reduction across all 24 Shapley orderings for VLF remediation, VLEO+MEO, HAPS, and passive hardening.">
-  <figcaption><b>What am I looking at?</b> Average marginal reduction in modelled blackout duration across all 24 orderings of four resilience architectures under 2026 Moderate Solar (blue) and 2030 Solar Minimum (vermilion). <b>What should I notice?</b> In this parameterised model, active VLF remediation and altitude diversification (VLEO/MEO/HAPS) move resilience roughly three to five times more than passive satellite hardening alone.</figcaption>
+  <figcaption>Average marginal reduction in modelled theatre blackout duration across all 24 deployment orderings of four resilience architectures under 2026 Moderate Solar (blue) and 2030 Solar Minimum (vermilion). Within this parameterised model, active VLF remediation and altitude diversification (VLEO/MEO/HAPS) shift resilience three to five times more than passive satellite hardening alone. Model: parameterised Shapley sensitivity analysis.</figcaption>
 </figure>
 
 <h2 id="ensemble"><span class="ch-num">04</span>The Dishonest Ensemble: why ten headlines are still one briefing</h2>
 
-<p>One final methodological trap haunts almost every public discussion of Sputnik-S. When an intelligence assessment leaks in Washington or Berlin, ten news outlets publish variations of the same anonymous briefing within two days. Treating those ten articles as ten independent observations in a Bayesian update turns a modest single-briefing update (from 5% prior to 13.6% posterior at likelihood ratio 3.0) into a spurious <strong>99.9%+ certainty</strong>.</p>
+<p>One final methodological trap haunts almost every public discussion of Sputnik-S. When an intelligence assessment leaks in Washington or Berlin, ten news outlets publish variations of the same anonymous briefing within two days. Treating those ten articles as ten independent observations in a Bayesian update turns a modest single-briefing update (from a 5% prior to a 13.6% posterior at likelihood ratio 3.0) into a spurious <strong>99.9%+ certainty</strong>.</p>
 
 <section id="sp-lab-ensemble" class="sp-lab wide" aria-label="Interactive Dishonest Ensemble Bayesian correlation lab">
   <h3 class="sp-lab-title">How fast do correlated news reports manufacture false certainty?</h3>
