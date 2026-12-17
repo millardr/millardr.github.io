@@ -105,7 +105,7 @@
         <span aria-hidden="true">&middot;</span>
         <time datetime="2026-12-17">December 2026</time>
         <span aria-hidden="true">&middot;</span>
-        <span>18 min read</span>
+        <span>19 min read</span>
       </div>
     </div>
     <div class="sp-lead-wrap"><figure class="sp-lead-fig"><img src="../assets/sputnik-s/ch2_01_catalog_orbit_map.webp" alt="Inclination versus mean altitude scatter plot of more than 12,800 active LEO spacecraft downloaded from CelesTrak on 16 December 2026, showing Cosmos 2553 isolated at 1,997 km and 67.1 degrees." fetchpriority="high"><figcaption>Mean orbital altitude and inclination for over 12,800 active low-Earth-orbit spacecraft downloaded from eleven CelesTrak operational groups on 16 December 2026. Commercial broadband and Earth-observation fleets cluster below 1,250 km; between 1,600 and 2,300 km in this download, only two retired Globalstar disposal satellites (M072 and M077) are tracked alongside Cosmos 2553. Observation: CelesTrak GP catalogue.</figcaption></figure></div>
@@ -339,6 +339,16 @@
   <figcaption>Observed monthly sunspot numbers comparing Solar Cycle 19 (1954–1964, dashed grey) and Solar Cycle 25 (2019–2026, solid blue). Cosmos 2553 operated through the peak of Solar Cycle 25; the approaching 2030–2031 solar minimum reduces thermospheric drag and slows natural clearing of both debris and trapped particles. Observation: NOAA SWPC, 3,335 monthly records, 16 December 2026.</figcaption>
 </figure>
 
+<figure class="sp-fig wide">
+  <img src="../assets/sputnik-s/eng_03_scars_hst_damage.webp" width="1750" height="860" loading="lazy" alt="Two-panel SCARS engine plot showing Hubble WFC3/UVIS2 median dark current rising 23.1x from 2010 to 2025 on the left, and 97.4% pixel recovery/annealing between May 2024 and January 2025 on the right.">
+  <figcaption><strong>SCARS engine — testing whether cumulative dose alone predicts degradation.</strong> Tracking the exact same 1.05M-pixel Hubble WFC3/UVIS2 CCD crop across 15 years (MAST FITS <code>_flt</code>, 2010–2025): median dark current rose 23.1× (2.49 to 57.60 e⁻/hr/pix) yet dipped after May 2024 (61.19 → 57.60 e⁻/hr/pix), and 442 of 454 persistent hot pixels present in both April and May 2024 (97.4%) disappeared by January 2025 following monthly thermal anneals and dark-reference updates. Real degradation depends strongly on thermal history and maintenance, not dose alone.</figcaption>
+</figure>
+
+<figure class="sp-fig wide">
+  <img src="../assets/sputnik-s/eng_04_belt_poes_goes.webp" width="1816" height="850" loading="lazy" alt="Two-panel BELT engine validation showing NOAA-19 quiet baseline missing held-out MetOp-02 storm flux by 103-153x at L=2.98 on the left, and tilted-dipole versus IGRF L-shell error on the right.">
+  <figcaption><strong>BELT engine — testing steady-state and simplified dipole assumptions.</strong> Across 104,457 real NOAA POES-19 and held-out MetOp-02 SEM-2 850 km polar measurements (1 &amp; 8 Sep 2017), a quiet baseline misses the held-out storm flux by a median 3.4× overall and 103×–153× at \(L = 2.98\), whereas live NOAA-19 matches MetOp-02 to 1.14×. Simplified tilted-dipole \(L\) differs from IGRF by median 5.3% (90th percentile 26.6% in the outer belt), while inside the South Atlantic Anomaly 95th-percentile flux is 75× (electrons) and 125× (protons) higher than outside at identical \(L \le 1.8\). (Note: NASA GSFC CDAWeb/SPDF SSL timed out during retrieval and were omitted rather than simulated.)</figcaption>
+</figure>
+
 <div class="sp-note-box">
   <span class="k">Where Chapter II leaves the central question</span>
   <p>The live CelesTrak catalogue and four-epoch TLE audit establish that Cosmos 2553 occupies a sparse, frozen 1,993 × 2,000 km orbit inside the inner proton belt, and that its negative <code>BSTAR</code> is a routine high-altitude SGP4 artefact. Neither the catalogue nor the GFZ storm archive can tell us what hardware is inside the bus, why attitude control failed in 2024, or whether an operational Sputnik-S system exists. In <a href="07-sputnik-s-geiger-and-sunlight.html">Chapter III</a>, we test whether incidental civilian sensors or sunlight perturbations can narrow that gap.</p>
@@ -361,6 +371,7 @@
     <li id="ref-12">Dr. John Plumb, Assistant Secretary of Defense for Space Policy, testimony before the House Armed Services Committee (Strategic Forces Subcommittee), 1 May 2024; Hon. Mallory Stewart, Assistant Secretary of State, CSIS fireside chat “The Nuclear Option: Deciphering Russia’s New Space Threat,” 3 May 2024.</li>
     <li id="ref-13">NASA / USAF Combined Release and Radiation Effects Satellite (CRRES, 1990–1991) mission record: SPACERAD microelectronics testbed in 350 × 33,584 km GTO, terminated 12 October 1991 by onboard battery failure.</li>
     <li id="ref-14">Hendrickx, B., analyses of Russia’s <em>Neitron</em> (14F1) radar satellite programme and Cosmos 2553 in <em>The Space Review</em>; Podvig, P., <em>Russian Strategic Nuclear Forces</em> (2022–2024).</li>
+    <li id="ref-15">STScI MAST HST WFC3/UVIS2 900-s dark calibration FITS exposures (<code>ib918nw1q</code>, <code>if5k51avq</code>, <code>if5k61j7q</code>, <code>ifcy31fxq</code>, 2010–2025) and NOAA NCEI POES-19 / MetOp-02 SEM-2 L1b v01r00 &amp; GOES-13/15 EPEAD 5-min CSVs, retrieved 17 December 2026.</li>
   </ol>
 </section>
 
@@ -378,7 +389,7 @@
           <a href="../orbital/sputnik-s.html">Overview &amp; evidence summary &rarr;</a>
         </div>
         <ol class="sp-toc-list">
-          <li><a href="../orbital/05-the-magnetic-bottle.html"><span class="sp-toc-rm">I</span><span class="sp-toc-title">The Magnetic Bottle</span><span class="sp-toc-time">28 min</span></a></li><li><a href="../orbital/06-sputnik-s-catalog.html" aria-current="page"><span class="sp-toc-rm">II</span><span class="sp-toc-title">The Satellite Nobody Can Explain</span><span class="sp-toc-time">18 min</span></a></li><li><a href="../orbital/07-sputnik-s-geiger-and-sunlight.html"><span class="sp-toc-rm">III</span><span class="sp-toc-title">Incidental Sensors and Sunlight</span><span class="sp-toc-time">6 min</span></a></li><li><a href="../orbital/08-sputnik-s-shadow-and-watchers.html"><span class="sp-toc-rm">IV</span><span class="sp-toc-title">Shadow, Signal, and Silence</span><span class="sp-toc-time">5 min</span></a></li><li><a href="../orbital/09-sputnik-s-architecture-and-coercion.html"><span class="sp-toc-rm">V</span><span class="sp-toc-title">Archives, Resilience, and the Information Ceiling</span><span class="sp-toc-time">8 min</span></a></li>
+          <li><a href="../orbital/05-the-magnetic-bottle.html"><span class="sp-toc-rm">I</span><span class="sp-toc-title">The Magnetic Bottle</span><span class="sp-toc-time">28 min</span></a></li><li><a href="../orbital/06-sputnik-s-catalog.html" aria-current="page"><span class="sp-toc-rm">II</span><span class="sp-toc-title">The Satellite Nobody Can Explain</span><span class="sp-toc-time">19 min</span></a></li><li><a href="../orbital/07-sputnik-s-geiger-and-sunlight.html"><span class="sp-toc-rm">III</span><span class="sp-toc-title">Incidental Sensors and Sunlight</span><span class="sp-toc-time">10 min</span></a></li><li><a href="../orbital/08-sputnik-s-shadow-and-watchers.html"><span class="sp-toc-rm">IV</span><span class="sp-toc-title">Shadow, Signal, and Silence</span><span class="sp-toc-time">5 min</span></a></li><li><a href="../orbital/09-sputnik-s-architecture-and-coercion.html"><span class="sp-toc-rm">V</span><span class="sp-toc-title">Archives, Resilience, and the Information Ceiling</span><span class="sp-toc-time">10 min</span></a></li>
         </ol>
       </div>
     </div>
