@@ -155,8 +155,60 @@
 
 <figure class="sp-plate bleed">
   <img src="../assets/sputnik-s/p1_02_inc_alt_scatter.webp" width="1600" height="850" loading="lazy" alt="Inclination versus mean altitude scatter plot of all live LEO satellites from CelesTrak December 2026 highlighting Cosmos 2553 isolated at 1,997 km and 67.09 degrees.">
-  <figcaption><b>Plate 1.2 — Inclination vs. Altitude Architecture of Live LEO Space.</b> Optical and radar Earth-observation satellites fly below 700 km because ground resolution and radar SNR degrade sharply with slant range (<code>R⁻⁴</code> for active SAR). Parking a military spacecraft at 1,997 km ruins optical resolution by 3.5× and destroys active radar link budgets by 150×—ruling out routine tactical ISR before a single classified report is read.</figcaption>
+  <figcaption><b>Plate 1.2 — Inclination vs. Altitude Architecture of Live LEO Space.</b> Optical and radar Earth-observation satellites fly below 700 km because ground resolution and radar SNR degrade sharply with slant range (<code>R⁻⁴</code> for active SAR). Parking a military spacecraft at 1,997 km ruins optical resolution by 3.5× and degrades active radar link budgets by 174×—ruling out routine tactical ISR before a single classified report is read.</figcaption>
 </figure>
+
+<p>To test whether Cosmos 2553’s orbit is an artefact of a single-angle projection, I checked four more dimensions of the live 16 December 2026 catalog: orbital plane clustering (Right Ascension of the Ascending Node, RAAN), orbital eccentricity, the fine vertical stratification of Starlink’s 11,145-satellite core, and the upper-LEO broadband shelf shared by OneWeb, Qianfan, and Guowang.</p>
+
+<p>In Plate 1.9, plotting RAAN against altitude separates organised mega-constellations from solitary military payloads immediately. Starlink forms a continuous horizontal ribbon across all 360° of RAAN between 450 and 580 km; OneWeb forms twelve neat vertical columns at 1,205 km; Qianfan and Hulianwang/Guowang form emerging plane clusters between 1,070 and 1,175 km. Cosmos 2553 sits alone at <code>RAAN = 95.10°</code> and <code>1,997 km</code> with no co-planar siblings. Nor is it on an elliptical transfer or Molniya-style loitering orbit: Plate 1.10 shows its eccentricity (<code>e = 0.0004161</code>, perigee 1,993 km, apogee 2,000 km) sits comfortably inside the near-circular distribution of active operational constellations—meaning whoever put it at 2,000 km circularised it deliberately there rather than stranding it on a failed transfer burn.</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_01_raan_shell_map.webp" width="1400" height="650" loading="lazy" alt="RAAN versus mean altitude scatter plot of live LEO constellations showing Cosmos 2553 solitary at 1,997 km.">
+    <figcaption><b>Plate 1.9 — Orbital Plane Architecture (RAAN vs. Altitude).</b> Commercial constellations fill evenly spaced RAAN rings; Cosmos 2553 flies solitary at <code>1,997 km</code>.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_02_eccentricity_distribution.webp" width="1400" height="620" loading="lazy" alt="Log10 orbital eccentricity histogram across Starlink, OneWeb, Qianfan, Military, and Cosmos 2553.">
+    <figcaption><b>Plate 1.10 — Eccentricity Distribution.</b> At <code>e = 0.0004161</code> (7 km apogee–perigee spread), Cosmos 2553 was deliberately circularised at 2,000 km.</figcaption>
+  </figure>
+</div>
+
+<p>Zooming into the two crowded altitude bands clarifies what is actually at stake in low Earth orbit today. Plate 1.11 resolves Starlink’s <code>11,145</code> live spacecraft into distinct operational sub-shells peaking near <code>473 km</code>, <code>540 km</code>, <code>550 km</code>, and <code>570 km</code>—a remarkably thin vertical band barely 120 kilometres thick holding more than 85% of the entire tracked catalog. Plate 1.12 zooms into the upper-LEO band (<code>700–1,300 km</code>), where Britain and Europe’s <code>683</code> OneWeb satellites sit at <code>1,205 km</code> right beside China’s rapidly growing <code>275</code> Qianfan (<code>1,076 km</code>) and <code>257</code> Hulianwang/Guowang (<code>1,156 km</code>) fleets. Plates 1.13 and 1.14 complete the map: commercial Earth-observation cameras (<code>133</code> PlanetScope and <code>166</code> Resource EO satellites) cluster tightly along the <code>450–800 km</code> sun-synchronous spine (<code>97°–99°</code>), while all <code>155</code> navigation satellites (<code>GLONASS</code> at <code>19,130 km</code>, <code>GPS</code> at <code>20,200 km</code>, <code>BeiDou-3</code> at <code>21,530 km</code>) fly far outside the inner radiation belt.</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_03_starlink_shells_zoom.webp" width="1400" height="620" loading="lazy" alt="Fine altitude histogram of 11,145 live Starlink spacecraft between 300 and 600 km.">
+    <figcaption><b>Plate 1.11 — Fine Shell Structure of 11,145 Live Starlinks.</b> Over 85% of the live catalog sits inside a single 120 km vertical slice.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_04_chinese_constellations_zoom.webp" width="1400" height="620" loading="lazy" alt="Altitude histogram of Qianfan, Hulianwang/Guowang, and OneWeb between 700 and 1,300 km.">
+    <figcaption><b>Plate 1.12 — Upper-LEO Broadband Band (700–1,300 km).</b> China’s 532 Qianfan and Guowang spacecraft sit directly beside OneWeb.</figcaption>
+  </figure>
+</div>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_05_planet_resource_eo_shells.webp" width="1400" height="620" loading="lazy" alt="Altitude versus inclination scatter of PlanetScope and Resource EO spacecraft along the 97-99 degree sun-synchronous spine.">
+    <figcaption><b>Plate 1.13 — Commercial EO Camera Spine.</b> PlanetScope and Sentinel/Landsat cluster tightly below 800 km—more than 1,200 km beneath Cosmos 2553.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_06_gnss_sanctuary_map.webp" width="1400" height="600" loading="lazy" alt="Altitude versus inclination map of 155 live GNSS spacecraft showing GLONASS, GPS, and BeiDou-3 above 19,000 km.">
+    <figcaption><b>Plate 1.14 — The MEO Navigation Sanctuary.</b> All 155 GNSS spacecraft—including Russia’s GLONASS—sit far outside the inner belt at <code>0.0 krad</code>.</figcaption>
+  </figure>
+</div>
+
+<p>Finally, two geometric properties of Cosmos 2553’s 1,997 km, 67.09° orbit matter directly for the radiation and command analysis that follows. First, Plate 1.15 traces its McIlwain \(L\)-shell excursion over three consecutive orbits (<code>~6 hours</code>): near the magnetic equator it sweeps squarely through the dense inner Van Allen proton core (<code>L = 1.31</code>), and twice per orbit at its <code>67.1°</code> northern and southern turnarounds it punches out into the high-latitude outer radiation-belt electron horns (<code>L &gt; 4–8</code>). Second, Plate 1.16 computes the ground-station visibility horizon radius \(R_h = R_E \arccos(R_E / (R_E + h))\): lifting a satellite from <code>550 km</code> to <code>1,997 km</code> widens its line-of-sight footprint from <code>2,557 km</code> to <strong><code>4,461 km</code></strong>, extending Russian ground-station command passes over Shchyolkovo and Ulan-Ude from ~9 minutes to <strong>25+ minutes</strong> per pass.</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_07_cosmos2553_l_shell_trace.webp" width="1400" height="600" loading="lazy" alt="Six-hour McIlwain L-shell excursion of Cosmos 2553 sweeping through both the inner proton belt and outer electron belt horns.">
+    <figcaption><b>Plate 1.15 — Cosmos 2553’s L-Shell Excursion.</b> Every 127-minute revolution sweeps both the inner proton core (<code>L ≈ 1.31</code>) and the outer electron horns (<code>L &gt; 4</code>).</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_08_cosmos2553_horizon_coverage.webp" width="1400" height="600" loading="lazy" alt="Ground visibility horizon radius versus altitude showing 4,461 km at 1,997 km versus 2,557 km at 550 km.">
+    <figcaption><b>Plate 1.16 — Ground-Station Horizon Radius.</b> At 1,997 km, the 4,461 km horizon yields long 25-minute passes over Russian command centres.</figcaption>
+  </figure>
+</div>
 
 <p>Pause on that engineering deduction. At <code>1,997 km</code> instead of <code>550 km</code>, the two-way radar equation (\(P_r \propto R^{-4}\)) penalises an active synthetic-aperture radar by a factor of \((1997 / 550)^4 = \mathbf{173.8\times}\) (<code>−22.4 dB</code>), while an optical telescope loses <code>3.63×</code> linear ground resolution for the same aperture diameter. Nobody puts a tactical spy camera at <code>2,000 km</code> by accident. Something else is being optimised.</p>
 

@@ -121,13 +121,20 @@
 <div class="sp-pair">
   <figure class="sp-plate">
     <img src="../assets/sputnik-s/p3_02_planck_lwir_spectra.webp" width="1400" height="650" loading="lazy" alt="Planck spectral radiance curves from 3 to 20 microns with the 8-12 micron LWIR atmospheric window shaded.">
-    <figcaption><b>Plate 3.2 — Planck Emission in the 8–12 μm Window.</b> A <code>573 K</code> reactor radiates <code>>15×</code> more in-band flux than a <code>294 K</code> bus; RTGs stand out cleanly by <code>+35–40%</code>.</figcaption>
+    <figcaption><b>Plate 3.2 — Planck Emission in the 8–12 μm Window.</b> A <code>573 K</code> reactor radiates <code>&gt;15×</code> more in-band flux than a <code>294 K</code> bus; RTGs stand out cleanly by <code>+35–40%</code>.</figcaption>
   </figure>
   <figure class="sp-plate">
-    <img src="../assets/sputnik-s/p3_03_ch2b_thermal_inertia_sweep.webp" width="1400" height="620" loading="lazy" alt="Sweep of CH2-B polymer moderator mass from 0 to 400 kg versus eclipse exit temperature delta against space and ground LWIR noise floors.">
-    <figcaption><b>Plate 3.3 — CH₂-B Mass vs. Eclipse Exit Delta.</b> At <code>250 kg</code>, the <code>+3.4 K</code> shift clears space-based LWIR (<code>1 K</code>) cleanly yet stays marginal through Earth’s atmosphere (<code>~4 K</code>).</figcaption>
+    <img src="../assets/sputnik-s/p3_03_ch2b_thermal_inertia_sweep.webp" width="1400" height="620" loading="lazy" alt="Sweep of polymer thermal-mass loading versus eclipse exit temperature delta against space and ground LWIR noise floors.">
+    <figcaption><b>Plate 3.3 — Thermal-Inertia Sensitivity.</b> High-heat-capacity structural materials shift eclipse exit temperature by only <code>+3.4 K</code>—measurable with calibrated space LWIR (<code>~1 K</code>), marginal through Earth’s atmosphere (<code>~4 K</code>).</figcaption>
   </figure>
 </div>
+
+<p>There is an important orbital-geometry catch before anyone tries to measure Cosmos 2553 or a future Sputnik-S bus in Earth’s shadow. At <code>1,997 km</code> and <code>67.09°</code> inclination, Earth’s shadow cone subtends a smaller angle than it does at <code>550 km</code>. As Earth orbits the Sun and Cosmos 2553’s orbital plane precesses under \(J_2\) oblateness, the solar beta angle \(\beta\) swings across the year. Plate 3.9 calculates the exact eclipse duration at <code>1,997 km</code> as a function of \(|\beta|\): when \(|\beta| = 0^\circ\), the spacecraft spends <code>35.4 minutes</code> in shadow per 127.1-minute orbit; whenever \(|\beta|\) exceeds \(\beta^* = \arcsin(R_E / (R_E + h)) = \mathbf{49.6^\circ}\), the satellite flies in <strong>continuous 24-hour sunlight</strong> with zero eclipse at all. Any real thermal campaign on Cosmos 2553 or a Sputnik-S successor therefore has to be timed strictly to low-\(\beta\) eclipse seasons.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/ext_19_eclipse_fraction_vs_beta_angle.webp" width="1600" height="680" loading="lazy" alt="Eclipse duration per 127.1-minute orbit at 1,997 km versus solar beta angle showing zero eclipse above 49.6 degrees.">
+  <figcaption><b>Plate 3.9 — Seasonal Eclipse Geometry at 1,997 km.</b> Above \(|\beta| = 49.6^\circ\), Cosmos 2553 enters full-sunlight seasons with zero shadow pass; eclipse cooling observations must be scheduled during low-\(\beta\) windows.</figcaption>
+</figure>
 
 <section id="sp-lab-eclipse" class="sp-lab bleed" aria-label="Interactive Eclipse Radiative Cooling ODE Lab">
   <div class="sp-lab-head">
@@ -164,6 +171,13 @@
     <figcaption><b>Plate 3.5 — Pass-Geometry Forensics.</b> Downlink sky footprints separate an open R&amp;D testbed from a command-restricted strategic sleeper.</figcaption>
   </figure>
 </div>
+
+<p>In practice, extracting a <code>110 Hz</code> oscillator drift from a real <code>2.2 GHz</code> SatNOGS recording is harder than the clean residual waterfall suggests. Plate 3.10 plots the raw Keplerian Doppler S-curve across a 26-minute overhead pass at <code>1,997 km</code>: the carrier sweeps nearly <strong><code>±40 kHz</code></strong> (<code>80,000 Hz</code> peak-to-peak) with a maximum slope of roughly <code>150 Hz/s</code> at closest approach. That means an along-track TLE timing error of just one second introduces a <code>150 Hz</code> Doppler residual—completely swamping an <code>OCXO</code> signature. Measuring clock grade on a real Sputnik-S or Cosmos 2553 pass therefore requires fitting the pass ephemeris directly to the carrier S-curve before reading the eclipse thermal drift—and note also that our live SatNOGS DB query for NORAD <code>51511</code> returned zero catalogued amateur transmitters, consistent with either radio silence after Cosmos 2553’s 2025 attitude loss or encrypted military bands outside amateur tracking.</p>
+
+<figure class="sp-plate bleed">
+  <img src="../assets/sputnik-s/ext_20_satnogs_doppler_curve_full_pass.webp" width="1600" height="680" loading="lazy" alt="Full 26-minute 2.2 GHz S-band Keplerian Doppler S-curve sweeping +-39.6 kHz at 1,997 km.">
+  <figcaption><b>Plate 3.10 — Full 26-Minute Pass Doppler S-Curve at 1,997 km.</b> Removing an <code>80 kHz</code> geometric Doppler sweep to <code>&lt;10 Hz</code> precision requires sub-50-millisecond ephemeris alignment before oscillator drift can be read.</figcaption>
+</figure>
 
 <p>Alongside clock forensics, I ran a deliberate dead-end stress test on <strong>GNSS Radio Occultation (<code>COSMIC-2</code> / <code>Spire</code>)</strong>: could public GPS-occultation receivers detect the ionised plasma wake of a spacecraft via L1 (<code>1.57542 GHz</code>) excess phase delay \(\Delta L = 40.3\, \Delta\text{TEC} / f^2\) against <code>COSMIC-2</code>’s <code>0.5 mm</code> noise floor? Plate 3.6 delivers the exact split: a <strong>passive sleeper’s charging wake</strong> (<code>n_e ≈ 10¹¹ m⁻³</code>, <code>3 m</code> path) yields <strong><code>0.0049 mm</code></strong> (<code>SNR = 0.01</code>)—a <strong>hard dead end</strong>. By contrast, an <strong>active <code>5–50 kW</code> Hall or nuclear-electric thruster plume</strong> produces <strong><code>4.9–60.9 mm</code></strong> (<code>SNR = 9.7–122</code>)—physically detectable on a direct ray hit, though the geometric probability of a <code>25 m</code> plume intersecting a random GNSS-RO limb ray is tiny (<code>~10⁻⁶</code>), turning it into a serendipitous needle-in-a-haystack rather than a routine monitor.</p>
 

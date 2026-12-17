@@ -144,6 +144,54 @@
   </figure>
 </div>
 
+<p>To make that focal-plane trade-off concrete—and to compare our synthetic CMOS model directly against real measured space-weather variability—Plates 2.9 through 2.16 examine the real background that an accidental observatory has to live inside. First, Plates 2.9, 2.10, and 2.11 unpack our live 7-day NOAA GOES-18 and planetary <code>Kp</code> telemetry (18,464 real readings ending 16 December 2026): across six integral proton channels (<code>≥1</code> through <code>≥100 MeV</code>), the quiet galactic cosmic-ray floor stays remarkably flat, whereas <code>≥2 MeV</code> relativistic electrons exhibit a clean 24-hour magnetospheric diurnal wave modulated by Earth’s compressed dayside dipole and stretched nightside magnetotail. Second, Plate 2.12 uses NOAA’s 1749–2026 historical sunspot archive to lay <strong>Solar Cycle 19</strong> (the 1954–1964 cycle during which Argus and Starfish Prime occurred) directly on top of <strong>Solar Cycle 25</strong> (the 2019–2026 cycle during which Cosmos 2553 flew). Both eras saw unusually strong solar maxima puffing up the upper thermosphere (Plate 2.13), which is why Cosmos 2553’s cumulative natural proton exposure (Plate 2.14) and the approaching 2030–2031 solar minimum matter so much to orbital persistence.</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_09_goes_proton_energy_channels.webp" width="1400" height="630" loading="lazy" alt="Real 7-day GOES-18 integral proton flux across six energy channels from >=1 MeV to >=100 MeV.">
+    <figcaption><b>Plate 2.9 — Real Multi-Channel GOES-18 Proton Spectrum.</b> Six real energy bands showing the quiet cosmic-ray floor above <code>100 MeV</code>.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_10_goes_electron_diurnal_cycle.webp" width="1400" height="620" loading="lazy" alt="Real GOES-18 >=2 MeV electron flux folded modulo 24 hours showing magnetospheric diurnal modulation.">
+    <figcaption><b>Plate 2.10 — Real Electron Diurnal Cycle.</b> Folding 2,014 real readings modulo 24h exposes Earth’s day–night dipole asymmetry.</figcaption>
+  </figure>
+</div>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_11_noaa_kp_real_series.webp" width="1400" height="590" loading="lazy" alt="Real NOAA 1-minute estimated planetary Kp geomagnetic index.">
+    <figcaption><b>Plate 2.11 — Live NOAA Planetary Kp Index.</b> Quiet baseline geomagnetic activity (<code>Kp &lt; 5</code>) during the December 2026 telemetry window.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_12_solar_cycle_comparison_sc19_sc25.webp" width="1400" height="640" loading="lazy" alt="Real NOAA historical sunspot comparison of Solar Cycle 19 (1954-1964) and Solar Cycle 25 (2019-2026).">
+    <figcaption><b>Plate 2.12 — Real NOAA Comparison: 1962 (SC19) vs. 2022–26 (SC25).</b> Starfish Prime occurred on the declining flank of SC19; Cosmos 2553 tumbled near SC25’s peak.</figcaption>
+  </figure>
+</div>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_13_thermospheric_scale_height_swing.webp" width="1400" height="620" loading="lazy" alt="Thermospheric neutral density from 300 to 1,200 km across Solar Maximum, Moderate, and Solar Minimum.">
+    <figcaption><b>Plate 2.13 — The 16× Thermospheric Density Swing.</b> Between SC25 peak and the 2030–31 minimum, neutral density at 550 km drops roughly 16×.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_14_cumulative_dose_sc25_timeline.webp" width="1400" height="600" loading="lazy" alt="Cumulative AP-8 natural proton TID timeline for Cosmos 2553 from Feb 2022 through 2026 versus a 550 km control.">
+    <figcaption><b>Plate 2.14 — Cumulative Exposure Timeline.</b> Cosmos 2553 passed ~220–235 krad by April 2025, versus under 5 krad at Starlink altitude.</figcaption>
+  </figure>
+</div>
+
+<p>Plates 2.15 and 2.16 bring the accidental-observatory question to a visual close. Plate 2.15 lays out a six-panel synthetic CMOS contact sheet comparing an active <code>50 kW</code> reactor at 500 m, 1 km, and 2 km against a <code>3×3</code> median-scrubbed frame, a cold passive payload at 30 m (visually indistinguishable from dark noise), and a natural South Atlantic Anomaly pass (which looks almost identical to a close reactor pass if geomagnetic coordinates are not masked!). Plate 2.16 plots the companion ESA EDAC error-correction upset rate versus altitude, showing why onboard memory bit-flips across civilian fleets map the <em>natural</em> radiation belt cleanly while remaining blind to a cold neighbouring satellite.</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_15_cmos_gallery_6panel.webp" width="1400" height="750" loading="lazy" alt="Six-panel synthetic CMOS focal-plane contact sheet comparing reactor distances, 3x3 median filtering, cold payload at 30 m, and an SAA pass.">
+    <figcaption><b>Plate 2.15 — Six-Panel CMOS Contact Sheet (Synthetic).</b> Notice how an unmasked SAA pass mimics a close reactor pass—and how a cold payload at 30 m vanishes completely.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_16_edac_seu_rate_vs_altitude.webp" width="1400" height="600" loading="lazy" alt="Modelled onboard EDAC single-event upset rate per GiB-day from 350 to 2,500 km.">
+    <figcaption><b>Plate 2.16 — Onboard EDAC Bit-Flip Rate vs. Altitude.</b> Routine memory-correction counters map the inner proton belt cleanly (ESA 2023).</figcaption>
+  </figure>
+</div>
+
 <section id="sp-lab-cmos" class="sp-lab bleed" aria-label="Interactive CMOS Focal-Plane Salt-Noise and Despiking Lab">
   <div class="sp-lab-head">
     <span class="t">Instrument 2.1 · Live 50 ms Commercial CMOS Focal-Plane Simulator</span>
@@ -204,6 +252,19 @@
   <figure class="sp-plate">
     <img src="../assets/sputnik-s/p2_08_polhode_periodogram.webp" width="1400" height="630" loading="lazy" alt="FFT periodogram of simulated optical glint curves showing tight beat sidebands for a hollow bus versus wide polhode sidebands for a dense-core sleeper.">
     <figcaption><b>Plate 2.8 — Glint Periodogram Sidebands.</b> Wide frequency splitting around \(2f_{\text{spin}}\) directly measures low \(I_{\min}/I_{\max}\)—the rigid-body signature of a concentrated dense core.</figcaption>
+  </figure>
+</div>
+
+<p>Plates 2.17 and 2.18 show the underlying geometry of both inversions. In Plate 2.17, plotting the two components of the eccentricity vector \((e_x, e_y) = (e\cos\omega, e\sin\omega)\) over a full year traces a clean SRP precession circle whose radius scales strictly as \(A/m\)—making a <code>450 kg</code> hollow testbed sweep a loop more than three times wider than a <code>1,550 kg</code> dense bus of the same outer size. In Plate 2.18, projecting the torque-free rigid-body spin axis onto the observer’s line of sight illustrates why polhode precession splits the glint spectrum cleanly—though, crucially, <strong>neither SRP mass inversion nor polhode inertia ratios can tell you <em>what</em> dense material sits inside the bus.</strong> A solid tungsten ballast block used to simulate payload mass on a qualification testbed produces the exact same \(A/m\) and \(I_{\min}/I_{\max}\) as a live payload of equal density. That distinction is the first hard information ceiling of the investigation.</p>
+
+<div class="sp-pair">
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_17_srp_seasonal_eccentricity_vector.webp" width="1200" height="1120" loading="lazy" alt="Polar eccentricity-vector SRP precession loops for 450 kg, 950 kg, and 1,550 kg spacecraft at 2,000 km.">
+    <figcaption><b>Plate 2.17 — Annual SRP Eccentricity-Vector Loops.</b> Loop radius scales strictly as \(A/m\); tungsten ballast and a live core of equal mass trace identical circles.</figcaption>
+  </figure>
+  <figure class="sp-plate">
+    <img src="../assets/sputnik-s/ext_18_polhode_3d_inertia_ellipsoid.webp" width="1400" height="620" loading="lazy" alt="Torque-free polhode body-axis projection comparing hollow testbed versus dense-core bus.">
+    <figcaption><b>Plate 2.18 — Polhode Body-Axis Modulation.</b> Constrains mass concentration—never chemical or isotopic identity.</figcaption>
   </figure>
 </div>
 
